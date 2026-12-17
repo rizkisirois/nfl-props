@@ -470,6 +470,13 @@ class Builder:
             index.append(dict(pid=pid, player=name, team=team, pos=pos, role=E.current_role(pid)))
         return files, index
 
+    def team_dates(self):
+        """Game date of every team-week this season, so the app can show dates instead of week numbers."""
+        out = {}
+        for x in self.E.S.itertuples():
+            out.setdefault(str(int(x.season)), {}).setdefault(x.team, {})[int(x.week)] = [x.gameday, x.opp, x.home_away == 'Home']
+        return out
+
     def run(self):
         os.makedirs(os.path.join(self.out, 'game'), exist_ok=True)
         os.makedirs(os.path.join(self.out, 'team'), exist_ok=True)
@@ -490,7 +497,8 @@ class Builder:
         write(os.path.join(self.out, 'players.json'), sorted(index, key=lambda x: x['player']))
         meta = dict(generated=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'), season=E.CUR, week=self.week,
                     data_through_week=self.last_played_week, odds_updated=self.odds.get('updated'),
-                    odds_remaining=self.odds.get('remaining'), odds_enabled=bool(self.odds.get('enabled')))
+                    odds_remaining=self.odds.get('remaining'), odds_enabled=bool(self.odds.get('enabled')),
+                    dates=self.team_dates())
         write(os.path.join(self.out, 'meta.json'), meta)
         print('done', meta)
 

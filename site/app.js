@@ -1,4 +1,4 @@
-import { STAT, STAT_SHORT, WEATHER, score, best, scoreQ1, streakGrade, parlay, fair, implied, fmtOdds, pct, sgn } from './model.js';
+import { STAT, STAT_SHORT, WEATHER, score, best, parlay, fair, implied, fmtOdds, pct, sgn } from './model.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const app = $('#app');
@@ -38,14 +38,23 @@ const ago = iso => {
   return new Date(iso).toLocaleDateString();
 };
 const badge = (v, assumed) => `<span class="badge ${v.v.toLowerCase()}" title="${assumed ? 'No book price yet: edge measured against -110' : ''}">${v.v}${assumed && v.v !== 'PASS' ? '*' : ''}</span>`;
+let DATES = {};
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const shortDate = d => { const [, m, dd] = d.split('-').map(Number); return `${MON[m - 1]} ${dd}`; };
+// Each past game of the player's team as a small box: date on top, result in the middle, opponent below.
+function gameBoxes(team, weeks, valueOf, isHit) {
+  const td = DATES[team] || {};
+  return `<div class="chips">${weeks.filter(w => td[w]).map(w => {
+    const [d, opp, home] = td[w];
+    const v = valueOf(w);
+    const where = `${home ? 'vs' : '@'} ${opp}`;
+    if (v === undefined) return `<span class="chip none" title="${shortDate(d)} ${where}: did not play">${shortDate(d)}<b>DNP</b><i>${where}</i></span>`;
+    return `<span class="chip ${isHit(v) ? 'hit' : 'miss'}" title="${shortDate(d)} ${where}">${shortDate(d)}<b>${v}</b><i>${where}</i></span>`;
+  }).join('')}</div>`;
+}
 function chips(m, line, side, weeks) {
   const by = Object.fromEntries(m.wk.map((w, i) => [w, m.s26[i]]));
-  return `<div class="chips">${weeks.map(w => {
-    const v = by[w];
-    if (v === undefined) return `<span class="chip none" title="Week ${w}: no game">${w}<b>-</b></span>`;
-    const hit = side === 'Over' ? v > line : v < line;
-    return `<span class="chip ${hit ? 'hit' : 'miss'}" title="Week ${w} vs ${esc(m.opps?.[m.wk.indexOf(w)] || '')}">${w}<b>${v}</b></span>`;
-  }).join('')}</div>`;
+  return gameBoxes(m.team, weeks, w => by[w], v => side === 'Over' ? v > line : v < line);
 }
 const flagText = { role_grew: 'Role grew', teammate_out: 'Teammate out', backup_qb: 'Backup QB' };
 const relevant = (role, st) => role.startsWith('QB') ? ['passing_yards', 'rushing_yards'].includes(st) : role.startsWith('RB') ? st !== 'passing_yards' : ['receiving_yards', 'receptions'].includes(st);
@@ -59,6 +68,7 @@ const routes = [
   [/^#\/defense(?:\/([^/]+))?$/, defensePage],
   [/^#\/parlay$/, parlayPage],
   [/^#\/players$/, playersPage],
+  [/^#\/teams$/, teamsPage],
   [/^#\/help$/, helpPage],
 ];
 async function route() {
@@ -96,214 +106,222 @@ async function home() {
         <a class="card game" href="#/game/${g.game_id}">
           <div class="teams"><span>${g.away}</span><span class="at">@</span><span>${g.home}</span></div>
           <div class="muted small">${kickoff(g.kickoff)}</div>
-          <div class="small">${g.spread != null ? `${g.home} ${g.spread > 0 ? '-' : '+'}${Math.abs(g.spread)}` : ''} ${g.total ? `· O/U ${g.total}` : ''}</div>
-          <div class="small muted">${g.implied ? `${g.away} ${g.implied[g.away] ?? '-'} · ${g.home} ${g.implied[g.home] ?? '-'}` : ''}</div>
+          <div class="small">${g.spread != null ? `${g.spread > 0 ? g.home : g.away} favoured by ${Math.abs(g.spread)}` : ''} ${g.total ? `· total ${g.total}` : ''}</div>
+          <div class="small muted">${g.implied ? `Expected points: ${g.away} ${g.implied[g.away] ?? '-'}, ${g.home} ${g.implied[g.home] ?? '-'}` : ''}</div>
           <div class="small">${g.n_props} props · ${g.n_streaks} streaks ${g.odds_fetched ? '· <span class="fd">FanDuel</span>' : ''}</div>
         </a>`).join('') || '<p class="pad">No upcoming games found.</p>'}
     </section>`;
 }
 
-// ---------- game page ----------
-const TABS = [
-  ['top', 'Top 15'], ['passing_yards', 'Pass'], ['rushing_yards', 'Rush'], ['receiving_yards', 'Rec Yds'], ['receptions', 'Catches'],
-  ['td', 'TD'], ['streaks', 'Streaks'], ['q1', '1st Qtr'], ['matchup', 'Matchup'], ['info', 'Injuries & Weather'],
-];
-async function gamePage(gid, tab = 'top') {
+// ---------- game page: Top 20 Props · Streaks · Anytime & First TD · Team View ----------
+const TABS = [['props', 'Top 20 Props'], ['streaks', 'Streaks'], ['td', 'Anytime & First TD'], ['team', 'Team View'], ['info', 'Injuries & Weather']];
+const PROP_FILTERS = [['all', 'All props'], ['passing_yards', 'Pass Yds'], ['rushing_yards', 'Rush Yds'], ['receiving_yards', 'Rec Yds'], ['receptions', 'Receptions']];
+const tier = p => p >= 0.7 ? 'High' : p >= 0.6 ? 'Medium' : 'Low';
+const tierBadge = p => `<span class="badge tier-${tier(p).toLowerCase()}">${pct(p)} ${tier(p)}</span>`;
+
+async function gamePage(gid, tab = 'props') {
+  if (tab === 'top') tab = 'props';
   const [g, meta] = await Promise.all([get(`game/${gid}.json`), get('meta.json')]);
   const wx = weatherOf(g);
   const weeks = weeksUpTo(meta.data_through_week);
+  DATES = (meta.dates || {})[meta.season] || {};
   const opts = key => ({ weather: wx, ov: getOv(gid, key) });
+  const fav = g.spread > 0 ? g.home : g.away;
   app.innerHTML = `
     <section class="pad gamehead">
-      <a href="#/" class="back">‹ Games</a>
+      <a href="#/" class="back">‹ This week's games</a>
       <h1>${g.away} @ ${g.home}</h1>
-      <p class="muted small">${kickoff(g.kickoff)} · ${g.home} ${g.spread > 0 ? '-' : '+'}${Math.abs(g.spread ?? 0)} · O/U ${g.total ?? '-'} · implied ${g.away} ${g.implied[g.away] ?? '-'}, ${g.home} ${g.implied[g.home] ?? '-'}
-      · weather: <b>${esc(WEATHER[wx]?.label || wx)}</b>${g.odds_fetched ? ` · FanDuel lines ${ago(g.odds_fetched)}` : ' · lines are estimates (tap a line to change it)'}</p>
+      <p class="muted small">${kickoff(g.kickoff)} · ${fav} by ${Math.abs(g.spread ?? 0)} · total ${g.total ?? '-'} · expected points ${g.away} ${g.implied[g.away] ?? '-'}, ${g.home} ${g.implied[g.home] ?? '-'}
+      · ${g.odds_fetched ? `<span class="fd">FanDuel lines</span> ${ago(g.odds_fetched)}` : 'lines are estimates until FanDuel posts'}</p>
       ${g.note ? `<p class="note">${esc(g.note)}</p>` : ''}
     </section>
     <nav class="tabs">${TABS.map(([k, l]) => `<a href="#/game/${gid}/${k}" class="${k === tab ? 'on' : ''}">${l}</a>`).join('')}</nav>
     <section id="tab"></section>`;
   const el = $('#tab');
   const draw = () => {
-    if (tab === 'top') return topTab(el, g, opts, weeks);
-    if (STAT[tab]) return propTab(el, g, tab, opts, weeks);
-    if (tab === 'td') return tdTab(el, g, weeks);
+    if (tab === 'props') return propsTab(el, g, opts, weeks);
     if (tab === 'streaks') return streakTab(el, g, opts, weeks);
-    if (tab === 'q1') return q1Tab(el, g, weeks);
-    if (tab === 'matchup') return matchupTab(el, g);
+    if (tab === 'td') return tdTab(el, g, weeks);
+    if (tab === 'team') return teamView(el, [g.away, g.home], meta);
     if (tab === 'info') return infoTab(el, g, () => gamePage(gid, tab));
   };
-  draw();
+  await draw();
   el.addEventListener('change', e => {
     const t = e.target;
     if (!t.dataset.k) return;
     setOv(gid, t.dataset.k, { [t.dataset.f]: t.value === '' ? '' : (t.dataset.f === 'side' ? t.value : Number(t.value)) });
-    setTimeout(draw);
+    const open = t.closest('.row')?.dataset.id;
+    setTimeout(() => { draw(); if (open) el.querySelector(`.row[data-id="${open}"]`)?.classList.add('open'); });
   });
   el.addEventListener('click', e => {
+    const f = e.target.closest('[data-filter]');
+    if (f) { store.set('propFilter', f.dataset.filter); draw(); return; }
     const b = e.target.closest('[data-add]');
-    if (b) { addLeg(JSON.parse(b.dataset.add)); b.textContent = '✓ Added'; b.disabled = true; }
-    const x = e.target.closest('[data-toggle]');
-    if (x) x.closest('.prop').classList.toggle('open');
+    if (b) { addLeg(JSON.parse(b.dataset.add)); b.textContent = '✓ Added to parlay'; b.disabled = true; return; }
+    if (e.target.closest('a, input, select, button, .details')) return;
+    const r = e.target.closest('.row');
+    if (r) r.classList.toggle('open');
   });
 }
+
+function propFilterBar() {
+  const cur = store.get('propFilter', 'all');
+  return `<div class="filters">${PROP_FILTERS.map(([k, l]) => `<button data-filter="${k}" class="${k === cur ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+}
+const passFilter = stat => { const f = store.get('propFilter', 'all'); return f === 'all' || f === stat; };
+const twoTeams = (g, fn) => `<div class="split">${[g.away, g.home].map(t => `<div><h2 class="teamh">${t}${t === g.home ? ' <span class="muted small">home</span>' : ''}</h2>${fn(t)}</div>`).join('')}</div>`;
 
 function legFor(g, m, s) {
   return { gid: g.game_id, game: `${g.away} @ ${g.home}`, pid: m.pid, player: m.player, team: m.team, role: m.role, stat: m.stat, side: s.side, line: s.line, p: +s.final.toFixed(4), label: `${m.player} ${s.side} ${s.line} ${STAT_SHORT[m.stat]}` };
 }
 
-function propCard(g, m, s, weeks, rank) {
+// One prop as a simple row; tap it for the details and to type your own line / odds.
+function propRow(g, m, s, weeks, rank) {
   const ov = getOv(g.game_id, m.key);
-  const line = s.line;
-  const reasons = [...(m.adj_notes || [])];
-  if (s.wx) reasons.push(`Weather ${sgn(s.wx)}`);
-  if (s.user) reasons.push(`Your adjustment ${sgn(s.user)}`);
+  const oddsKey = s.side === 'Over' ? 'over' : 'under';
+  const book = ov[oddsKey] ?? (s.side === 'Over' ? m.over : m.under);
+  const lineSrc = ov.line !== undefined ? 'your line' : m.src === 'FanDuel' ? 'FanDuel' : 'estimated line';
+  const warn = [...(m.flags || []).map(f => flagText[f] || f), m.status].filter(Boolean);
   return `
-  <article class="prop ${s.verdict.v.toLowerCase()}">
-    <div class="row1">
-      ${rank ? `<span class="rank">${rank}</span>` : ''}
-      <div class="who"><a href="#/player/${m.team}/${m.pid}"><b>${esc(m.player)}</b></a> <span class="muted small">${m.team} ${m.role || m.pos} vs ${m.opp}</span>
-        ${m.status ? `<span class="tag inj">${esc(m.status)}</span>` : ''}${(m.flags || []).map(f => `<span class="tag">${flagText[f] || f}</span>`).join('')}</div>
-      ${badge(s.verdict, s.assumed)}
+  <article class="row" data-id="${esc(m.key)}">
+    <div class="r1">
+      <span class="rank">${rank}</span>
+      <div class="who"><b>${esc(m.player)}</b> <span class="muted small">${m.role || m.pos}</span>${warn.map(w => `<span class="tag">${esc(w)}</span>`).join('')}</div>
+      ${tierBadge(s.final)}
     </div>
-    <div class="row2">
-      <span class="stat">${STAT_SHORT[m.stat]}</span>
-      <select data-k="${m.key}" data-f="side" aria-label="Side"><option value="">Best side (${s.side})</option><option ${ov.side === 'Over' ? 'selected' : ''}>Over</option><option ${ov.side === 'Under' ? 'selected' : ''}>Under</option></select>
-      <label>Line <input type="number" step="0.5" inputmode="decimal" data-k="${m.key}" data-f="line" value="${ov.line ?? ''}" placeholder="${m.line}"></label>
-      <span class="src ${m.src === 'FanDuel' && ov.line === undefined ? 'fd' : 'muted'}">${ov.line !== undefined ? 'yours' : m.src === 'FanDuel' ? 'FanDuel' : 'est.'}</span>
-    </div>
-    <div class="nums">
-      <div><small>Final</small><b>${pct(s.final, 1)}</b></div>
-      <div><small>Fair</small><b>${fmtOdds(fair(s.final))}</b></div>
-      <div><small>Book</small><input type="number" inputmode="numeric" data-k="${m.key}" data-f="${s.side === 'Over' ? 'over' : 'under'}" value="${ov[s.side === 'Over' ? 'over' : 'under'] ?? ''}" placeholder="${fmtOdds(s.side === 'Over' ? m.over : m.under) || '-110'}"></div>
-      <div><small>Edge${s.assumed ? ' (vs -110)' : ''}</small><b class="${s.edge >= 0 ? 'pos' : 'neg'}">${sgn(s.edge * 100, 1)}%</b></div>
-      <div><small>Hit 2026</small><b>${s.h26}/${s.n26}</b></div>
-      <div><small>Last 10</small><b>${s.hl}/${s.nl}</b></div>
-    </div>
-    ${chips(m, line, s.side, weeks)}
-    <div class="why small">${esc(s.verdict.why)}${s.assumed ? ' (vs -110: no price yet)' : ''}${reasons.length ? ' · ' + esc(reasons.join(' · ')) : ''}${(m.notes || []).length ? ' · ' + esc(m.notes.join(' · ')) : ''}</div>
-    <div class="actions"><button class="link" data-toggle>Details</button><button class="link" data-add='${esc(JSON.stringify(legFor(g, m, s)))}'>+ Parlay</button></div>
+    <div class="r2"><b>${STAT[m.stat]} ${s.side.toUpperCase()} ${s.line}</b> <span class="muted small">${lineSrc}${book != null && book !== '' ? ` · ${fmtOdds(book)}` : ''}</span></div>
+    <div class="r3 muted small">2026 avg ${m.avg} · hit ${s.h26} of ${s.n26} this season · ${s.hl} of ${s.nl} last 10${s.imp !== null ? ` · <span class="${s.edge >= 0 ? 'pos' : 'neg'}">edge ${sgn(s.edge * 100, 1)}%</span>` : ''}</div>
     <div class="details small">
-      <table>
-        <tr><td>Dashboard model</td><td>${pct(s.dash, 1)}</td><td class="muted">proj ${m.dash[2]}, mean ${m.dash[0].toFixed(1)}, SD ${m.dash[1].toFixed(1)}</td></tr>
-        <tr><td>SOS model</td><td>${pct(s.sos, 1)}</td><td class="muted">${m.sos ? `proj ${m.sos[2]}` : 'no 2026 sample'}</td></tr>
-        <tr><td>Season hit</td><td>${pct(s.h26 / s.n26)}</td><td class="muted">avg ${m.avg}, median ${m.med}</td></tr>
-        <tr><td>Last-10 hit</td><td>${pct(s.hl / s.nl)}</td><td class="muted">${m.l10.join(', ')}</td></tr>
-        <tr><td>Model Score</td><td>${pct(s.model, 1)}</td><td class="muted">0.35 / 0.25 / 0.20 / 0.20</td></tr>
-        <tr><td>Matchup + weather + yours</td><td>${sgn(s.auto + s.wx + s.user)}</td><td class="muted">${m.rm ? `${m.opp} vs ${m.role}: allows ${m.rm.allowed}/g, offenses it faced avg ${m.rm.faced}, league ${m.rm.league} (rank ${m.rm.rank}, 1 = toughest)` : ''}</td></tr>
-        ${s.roleEst !== null ? `<tr><td>Role Estimate</td><td>${pct(s.roleEst, 1)}</td><td class="muted">${s.flipWarn ? 'Warning: flips against both models' : 'replaces the model'}</td></tr>` : ''}
+      ${chips(m, s.line, s.side, weeks)}
+      <table class="kv">
+        <tr><td>Dashboard model</td><td>${pct(s.dash)}</td><td class="muted">projects ${m.dash[2]}</td></tr>
+        <tr><td>SOS model</td><td>${pct(s.sos)}</td><td class="muted">${m.sos ? `projects ${m.sos[2]}` : ''}</td></tr>
+        <tr><td>Model Score</td><td>${pct(s.model)}</td><td class="muted">both models + hit rates</td></tr>
+        <tr><td>Matchup / weather / yours</td><td>${sgn((s.auto + s.wx + s.user) * 100, 1)}%</td><td class="muted">${esc((m.adj_notes || []).join(' · '))}</td></tr>
+        <tr><td><b>Final</b></td><td><b>${pct(s.final, 1)}</b></td><td class="muted">fair odds ${fmtOdds(fair(s.final))}</td></tr>
       </table>
+      ${(m.notes || []).length ? `<p class="muted">${esc(m.notes.join(' · '))}</p>` : ''}
       <div class="edits">
-        <label>Adjust Over by <input type="number" step="0.005" data-k="${m.key}" data-f="adj" value="${ov.adj ?? ''}" placeholder="0.000"></label>
-        <label>Role Estimate % (Over) <input type="number" step="1" data-k="${m.key}" data-f="est" value="${ov.est ?? ''}" placeholder="none"></label>
+        <label>Side <select data-k="${m.key}" data-f="side"><option value="">Best (${s.side})</option><option ${ov.side === 'Over' ? 'selected' : ''}>Over</option><option ${ov.side === 'Under' ? 'selected' : ''}>Under</option></select></label>
+        <label>Line <input type="number" step="0.5" inputmode="decimal" data-k="${m.key}" data-f="line" value="${ov.line ?? ''}" placeholder="${m.line}"></label>
+        <label>Odds <input type="number" inputmode="numeric" data-k="${m.key}" data-f="${oddsKey}" value="${ov[oddsKey] ?? ''}" placeholder="${fmtOdds(s.side === 'Over' ? m.over : m.under) || '-110'}"></label>
+        <label>Role estimate % <input type="number" data-k="${m.key}" data-f="est" value="${ov.est ?? ''}" placeholder="none"></label>
       </div>
+      <p><a href="#/player/${m.team}/${m.pid}">Player page</a> · <button class="link" data-add='${esc(JSON.stringify(legFor(g, m, s)))}'>+ Add to parlay</button></p>
     </div>
   </article>`;
 }
 
-function topTab(el, g, opts, weeks) {
-  const all = g.props.map(k => g.models[k]).map(m => ({ m, s: best(m, opts(m.key)) }));
-  all.sort((a, b) => b.s.final - a.s.final);
-  const top = all.filter(x => !x.s.guard).slice(0, 15);
-  el.innerHTML = `<p class="pad small muted">Best leg from every prop, ranked by Final chance. Edges use FanDuel prices when loaded, otherwise -110. Your edits are saved on this device.</p>
-    <div class="list">${top.map((x, i) => propCard(g, x.m, x.s, weeks, i + 1)).join('')}</div>`;
+function propsTab(el, g, opts, weeks) {
+  const all = g.props.map(k => g.models[k]).filter(m => passFilter(m.stat)).map(m => ({ m, s: best(m, opts(m.key)) }))
+    .filter(x => !x.s.guard).sort((a, b) => b.s.final - a.s.final);
+  const per = store.get('propFilter', 'all') === 'all' ? 10 : 99;
+  el.innerHTML = `${propFilterBar()}
+    <p class="pad small muted hint">Best side of each prop, ranked by the model's chance it hits. Tap a row for details or to enter your own line and odds.</p>
+    ${twoTeams(g, t => {
+      const rows = all.filter(x => x.m.team === t).slice(0, per);
+      return rows.map((x, i) => propRow(g, x.m, x.s, weeks, i + 1)).join('') || '<p class="muted pad">No props for this filter.</p>';
+    })}`;
 }
 
-function propTab(el, g, stat, opts, weeks) {
-  const all = g.props.map(k => g.models[k]).filter(m => m.stat === stat).map(m => ({ m, s: best(m, opts(m.key)) }));
-  all.sort((a, b) => b.s.final - a.s.final);
-  const play = all.filter(x => x.s.verdict.v !== 'PASS').slice(0, 7);
-  const rest = all.filter(x => !play.includes(x));
-  el.innerHTML = `<div class="list">${play.map((x, i) => propCard(g, x.m, x.s, weeks, i + 1)).join('') || '<p class="pad muted">No BET or LEAN plays at current lines and prices.</p>'}</div>
-    <h3 class="pad">Checked, not played (${rest.length})</h3>
-    <div class="list">${rest.map(x => propCard(g, x.m, x.s, weeks)).join('')}</div>`;
+const LADDER = { y: [15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 90, 100, 125, 150, 175, 200, 225, 250, 275, 300], r: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] };
+const ladderFloor = (stat, x) => { const l = LADDER[stat === 'receptions' ? 'r' : 'y']; let out = l[0]; for (const v of l) if (v <= x) out = v; return out; };
+
+function streakTab(el, g, opts, weeks) {
+  const rows = g.streaks.filter(st => passFilter(g.models[st.key].stat)).map(st => {
+    const m = g.models[st.key];
+    const s = score(m, 'Over', st.line, opts(st.key));
+    const avgLine = ladderFloor(m.stat, st.avg);
+    return { st, m, s, avgLine, hitAvg: m.s26.filter(v => v >= avgLine).length, hitAlt: m.s26.filter(v => v >= st.alt).length };
+  }).sort((a, b) => b.s.final - a.s.final);
+  el.innerHTML = `${propFilterBar()}
+    <p class="pad small muted hint">Players who hit a prop in 3+ straight games. The alt line sits on the streak's lowest game. Tap a row for every game this season.</p>
+    ${twoTeams(g, t => rows.filter(x => x.m.team === t).map(({ st, m, s, avgLine, hitAvg, hitAlt }, i) => `
+      <article class="row" data-id="st-${esc(st.key)}">
+        <div class="r1"><span class="rank">${i + 1}</span><div class="who"><b>${esc(m.player)}</b> <span class="muted small">${m.role || m.pos}</span></div>${tierBadge(s.final)}</div>
+        <div class="r2"><b>${st.alt}+ ${STAT[m.stat]}</b> <span class="muted small">· ${st.streak} straight games</span></div>
+        <div class="r3 small">Streak: ${st.vals.join(', ')} <span class="muted">(lowest ${st.floor}, avg ${st.avg})</span></div>
+        <div class="r3 muted small">${hitAlt} of ${m.s26.length} this season at ${st.alt}+ · ${avgLine}+ (avg-based) hit ${hitAvg} of ${m.s26.length} · last 10: ${s.hl} of ${s.nl}</div>
+        <div class="details small">
+          ${chips(m, st.line, 'Over', weeks)}
+          <p class="muted">Season avg ${m.avg}, median ${m.med} · Dashboard model ${pct(s.dash)} · SOS model ${pct(s.sos)}</p>
+          <p><a href="#/player/${m.team}/${m.pid}">Player page</a> · <button class="link" data-add='${esc(JSON.stringify(legFor(g, m, s)))}'>+ Add to parlay</button></p>
+        </div>
+      </article>`).join('') || '<p class="muted pad">No active streaks for this filter.</p>')}`;
 }
 
 function tdTab(el, g, weeks) {
-  const ov = k => getOv(g.game_id, `td:${k}`);
-  const rows = g.td.map(t => {
-    const o = ov(t.pid);
-    const any = o.any ?? t.any_odds, first = o.first ?? t.first_odds;
-    const ea = implied(any) !== null ? t.p_any - implied(any) : null, ef = implied(first) !== null ? t.p_first - implied(first) : null;
-    const by = Object.fromEntries(t.wk.map((w, i) => [w, t.tdw[i]]));
-    return `<tr>
-      <td><a href="#/player/${t.team}/${t.pid}">${esc(t.player)}</a><div class="muted small">${t.team} ${t.pos} · ${t.tds} TD in ${t.g} · i10 ${t.i10c}c/${t.i10t}t</div></td>
-      <td><b>${pct(t.p_any, 1)}</b><div class="muted small">fair ${fmtOdds(fair(t.p_any))}</div></td>
-      <td><input type="number" data-k="td:${t.pid}" data-f="any" value="${o.any ?? ''}" placeholder="${fmtOdds(t.any_odds) || 'odds'}"></td>
-      <td class="${ea == null ? '' : ea >= 0 ? 'pos' : 'neg'}">${ea == null ? '' : sgn(ea * 100, 1) + '%'}</td>
-      <td><b>${pct(t.p_first, 1)}</b><div class="muted small">fair ${fmtOdds(fair(t.p_first))}</div></td>
-      <td><input type="number" data-k="td:${t.pid}" data-f="first" value="${o.first ?? ''}" placeholder="${fmtOdds(t.first_odds) || 'odds'}"></td>
-      <td class="${ef == null ? '' : ef >= 0 ? 'pos' : 'neg'}">${ef == null ? '' : sgn(ef * 100, 1) + '%'}</td>
-      <td><div class="chips">${weeks.map(w => by[w] === undefined ? `<span class="chip none">${w}<b>-</b></span>` : `<span class="chip ${by[w] > 0 ? 'hit' : 'miss'}">${w}<b>${by[w]}</b></span>`).join('')}</div></td>
-      <td><button class="link" data-add='${esc(JSON.stringify({ gid: g.game_id, game: `${g.away} @ ${g.home}`, pid: t.pid, player: t.player, team: t.team, stat: 'anytime_td', side: 'Yes', p: t.p_any, label: `${t.player} anytime TD` }))}'>+ Parlay</button></td>
-    </tr>`;
-  }).join('');
-  el.innerHTML = `<p class="pad small muted">λ = half shrunk recent TD rate, half inside-10 usage (0.30 per carry, 0.361 per target), scaled by game script and the defense's TD factor, then calibrated so each team's total matches implied points × 0.105. P(anytime) = 1 − e^−λ.</p>
-    <div class="scroll"><table class="grid"><thead><tr><th>Player</th><th>Anytime</th><th>Book</th><th>Edge</th><th>First TD</th><th>Book</th><th>Edge</th><th>TDs by week</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  el.innerHTML = `<p class="pad small muted hint">Chance each player scores, from recent touchdowns and red-zone (inside the 10) usage, matched to each team's expected points.</p>
+    <div class="list1">${g.td.map((t, i) => {
+      const by = Object.fromEntries(t.wk.map((w, j) => [w, t.tdw[j]]));
+      const tdGames = t.tdw.filter(x => x > 0).length;
+      const ea = implied(t.any_odds) !== null ? t.p_any - implied(t.any_odds) : null;
+      return `<article class="row" data-id="td-${t.pid}">
+        <div class="r1"><span class="rank">${i + 1}</span><div class="who"><b>${esc(t.player)}</b> <span class="muted small">${t.team} ${t.pos}</span></div>
+          <div class="tdp"><span><small>Anytime</small><b>${pct(t.p_any)}</b></span><span><small>First TD</small><b>${pct(t.p_first)}</b></span></div></div>
+        <div class="r3 muted small">${t.tds} TDs in ${t.g} games (scored in ${tdGames}) · inside-10: ${t.i10c} carries, ${t.i10t} targets${t.any_odds ? ` · FanDuel ${fmtOdds(t.any_odds)} <span class="${ea >= 0 ? 'pos' : 'neg'}">edge ${sgn(ea * 100, 1)}%</span>` : ''}</div>
+        <div class="details small">${gameBoxes(t.team, weeks, w => by[w], v => v > 0)}
+          <p><a href="#/player/${t.team}/${t.pid}">Player page</a> · <button class="link" data-add='${esc(JSON.stringify({ gid: g.game_id, game: `${g.away} @ ${g.home}`, pid: t.pid, player: t.player, team: t.team, stat: 'anytime_td', side: 'Yes', p: t.p_any, label: `${t.player} anytime TD` }))}'>+ Add to parlay</button></p></div>
+      </article>`;
+    }).join('')}</div>`;
 }
 
-function streakTab(el, g, opts, weeks) {
-  const rows = g.streaks.map(st => {
-    const m = g.models[st.key];
-    const s = score(m, 'Over', st.line, opts(st.key));
-    return { st, m, s };
-  }).sort((a, b) => b.s.final - a.s.final).slice(0, 15);
-  el.innerHTML = `<p class="pad small muted">Players who hit a line in 3+ straight games. The alt line sits on the streak floor (rounded to a standard alt step), graded by the model at that line: Strong 80%+, Good 70-79%, Fair 60-69%, Fade risk below 60%.</p>
-  <div class="list">${rows.map(({ st, m, s }) => `
-    <article class="prop">
-      <div class="row1"><div class="who"><a href="#/player/${m.team}/${m.pid}"><b>${esc(m.player)}</b></a> <span class="muted small">${m.team} ${m.role || m.pos} vs ${m.opp}</span></div>
-        <span class="badge grade-${streakGrade(s.final).split(' ')[0].toLowerCase()}">${streakGrade(s.final)}</span></div>
-      <div class="row2"><span class="stat">${st.alt}+ ${STAT_SHORT[m.stat]}</span><span>${st.streak} straight: ${st.vals.join(', ')}</span></div>
-      <div class="nums"><div><small>Model</small><b>${pct(s.final, 1)}</b></div><div><small>Fair</small><b>${fmtOdds(fair(s.final))}</b></div>
-        <div><small>Floor</small><b>${st.floor}</b></div><div><small>Streak avg</small><b>${st.avg}</b></div><div><small>Season</small><b>${s.h26}/${s.n26}</b></div><div><small>Last 10</small><b>${s.hl}/${s.nl}</b></div></div>
-      ${chips(m, st.line, 'Over', weeks)}
-      <div class="actions"><button class="link" data-add='${esc(JSON.stringify(legFor(g, m, s)))}'>+ Parlay</button></div>
-    </article>`).join('') || '<p class="pad muted">No active 3+ game streaks.</p>'}</div>`;
-}
-
-function q1Tab(el, g, weeks) {
-  const rows = g.q1.rows.map(r => {
-    const ov = getOv(g.game_id, `q1:${r.key}`);
-    const line = ov.line !== undefined ? Number(ov.line) : r.line;
-    const allowed = g.q1.allowed[`${r.opp}|${r.pos}|${r.stat}`];
-    const o = scoreQ1(r, 'Over', line, allowed, ov), u = scoreQ1(r, 'Under', line, allowed, ov);
-    const s = ov.side === 'Over' ? o : ov.side === 'Under' ? u : (o.final >= u.final ? o : u);
-    return { r, s, ov, allowed, line };
-  }).sort((a, b) => b.s.final - a.s.final);
-  el.innerHTML = `<p class="pad small muted">1st-quarter splits from play-by-play. Base = average of shrunk hit rates (hits+2)/(n+4) for 2026 and the last 10 games, plus a matchup nudge from what the opponent allows in Q1 vs league (capped at ±3%). Lines are typical estimates: type the real ones.</p>
-  <div class="list">${rows.map(({ r, s, ov, allowed, line }) => `
-    <article class="prop ${s.verdict.v.toLowerCase()}">
-      <div class="row1"><div class="who"><a href="#/player/${r.team}/${r.pid}"><b>${esc(r.player)}</b></a> <span class="muted small">${r.team} ${r.pos} vs ${r.opp}</span></div>${badge(s.verdict)}</div>
-      <div class="row2"><span class="stat">1Q ${STAT_SHORT[r.stat]}</span>
-        <select data-k="q1:${r.key}" data-f="side"><option value="">Best side (${s.side})</option><option ${ov.side === 'Over' ? 'selected' : ''}>Over</option><option ${ov.side === 'Under' ? 'selected' : ''}>Under</option></select>
-        <label>Line <input type="number" step="0.5" data-k="q1:${r.key}" data-f="line" value="${ov.line ?? ''}" placeholder="${r.line}"></label></div>
-      <div class="nums"><div><small>Final</small><b>${pct(s.final, 1)}</b></div><div><small>Fair</small><b>${fmtOdds(fair(s.final))}</b></div>
-        <div><small>Book</small><input type="number" data-k="q1:${r.key}" data-f="${s.side === 'Over' ? 'over' : 'under'}" value="${ov[s.side === 'Over' ? 'over' : 'under'] ?? ''}" placeholder="-110"></div>
-        <div><small>Edge${s.assumed ? ' (vs -110)' : ''}</small><b class="${s.edge >= 0 ? 'pos' : 'neg'}">${sgn(s.edge * 100, 1)}%</b></div>
-        <div><small>Base</small><b>${pct(s.base, 1)}</b></div><div><small>Opp Q1 allowed / league</small><b>${allowed?.[0] ?? '-'} / ${allowed?.[1] ?? '-'}</b></div></div>
-      ${chips({ wk: r.wk, s26: r.s26, opps: [] }, line, s.side, weeks)}
-      <div class="actions"><button class="link" data-add='${esc(JSON.stringify({ gid: g.game_id, game: `${g.away} @ ${g.home}`, pid: r.pid, player: r.player, team: r.team, stat: '1q_' + r.stat, side: s.side, line, p: +s.final.toFixed(4), label: `${r.player} 1Q ${s.side} ${line} ${STAT_SHORT[r.stat]}` }))}'>+ Parlay</button></div>
-    </article>`).join('')}</div>`;
-}
-
-async function matchupTab(el, g) {
-  const D = await get('defense.json');
-  const block = (off, def) => {
-    const d = D[def];
-    const roles = ['QB1', 'RB1', 'RB2', 'WR1', 'WR2', 'WR3', 'TE1'];
-    const stats = ['passing_yards', 'rushing_yards', 'receiving_yards', 'receptions'];
-    const rows = [];
-    for (const role of roles) for (const st of stats) {
-      const x = d?.roles?.[role]?.[st];
-      if (!x || !relevant(role, st)) continue;
-      const vsF = x.faced ? x.allowed / x.faced - 1 : null, vsL = x.allowed / x.league - 1;
-      rows.push(`<tr><td>${role}</td><td>${STAT_SHORT[st]}</td><td>${x.allowed}</td><td>${x.faced ?? ''}</td><td>${x.league}</td>
-        <td class="${vsF > 0 ? 'pos' : 'neg'}">${vsF == null ? '' : sgn(vsF * 100, 0) + '%'}</td><td class="${vsL > 0 ? 'pos' : 'neg'}">${sgn(vsL * 100, 0)}%</td><td><b>${x.rank}</b></td><td class="muted">${x.n}</td></tr>`);
-    }
-    return `<h3 class="pad">${off} offense vs <a href="#/defense/${def}">${def} defense</a></h3>
-      <div class="scroll"><table class="grid"><thead><tr><th>Role</th><th>Stat</th><th>Allowed/g</th><th>Faced avg</th><th>League</th><th>vs Faced</th><th>vs League</th><th>Rank</th><th>G</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+// ---------- Team View: per-player averages and recent games, two teams side by side ----------
+const TV_STATS = [['rec', 'Receptions'], ['rey', 'Receiving yards'], ['ry', 'Rushing yards'], ['py', 'Passing yards'], ['rr', 'Rush + rec yards'], ['td', 'Rush + rec TDs']];
+async function teamView(el, teams, meta) {
+  const f = store.get('teamView', { pos: 'All', seasons: 'cur', stat: 'rec', n: 5 });
+  const allTeams = Object.keys(meta.dates?.[meta.season] || {}).sort();
+  teams = store.get('teamViewTeams', null) && location.hash.startsWith('#/teams') ? store.get('teamViewTeams') : teams;
+  const data = await Promise.all(teams.map(t => get(`team/${t}.json`).catch(() => [])));
+  const sel = (id, opts, cur) => `<select data-tv="${id}">${opts.map(([v, l]) => `<option value="${v}" ${String(v) === String(cur) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+  const section = (team, players) => {
+    const rows = players.filter(p => f.pos === 'All' || p.pos === f.pos).map(p => {
+      let gs = p.games.filter(x => f.seasons === 'all' || x.s === meta.season);
+      gs = gs.map(x => ({ ...x, rr: x.ry + x.rey }));
+      if (!gs.length) return null;
+      const n = gs.length, av = k => gs.reduce((a, x) => a + (x[k] || 0), 0) / n;
+      const vals = gs.map(x => x[f.stat]);
+      const sorted = [...vals].sort((a, b) => a - b);
+      const med = n % 2 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+      const last = gs.slice(-f.n).reverse();
+      const snaps = gs.slice(-3).map(x => x.snap).filter(x => x != null);
+      return { p, n, avg: av(f.stat), l5: vals.slice(-5).reduce((a, b) => a + b, 0) / Math.min(5, n), med, last,
+        lastGame: gs[n - 1], snap: snaps.length ? snaps.reduce((a, b) => a + b) / snaps.length : null,
+        py: av('py'), car: av('car'), ry: av('ry'), tgt: av('tgt'), rec: av('rec'), rey: av('rey'), rr: av('rr'),
+        tds: gs.reduce((a, x) => a + x.td, 0), tdg: gs.filter(x => x.td > 0).length / n };
+    }).filter(Boolean).sort((a, b) => b.avg - a.avg);
+    const statName = TV_STATS.find(s => s[0] === f.stat)[1];
+    const d = x => { const z = meta.dates?.[x.s]?.[x.t]?.[x.w]; return z ? shortDate(z[0]) : `Wk ${x.w}`; };
+    return `<h2 class="teamh">${team}</h2><div class="scroll"><table class="grid tv"><thead><tr>
+      <th class="stick">Player</th><th>${statName} avg</th><th>Last 5 avg</th><th>Median</th>${Array.from({ length: f.n }, (_, i) => `<th>${i === 0 ? 'Last game' : `${i + 1} games ago`}</th>`).join('')}
+      <th>Snap % (last 3)</th><th>Pass yds/g</th><th>Rush att/g</th><th>Rush yds/g</th><th>Targets/g</th><th>Rec/g</th><th>Rec yds/g</th><th>Rush+rec yds/g</th><th>Rush+rec TDs</th><th>Games with a TD</th><th>Last game</th></tr></thead><tbody>
+      ${rows.map(r => `<tr><td class="stick"><a href="#/player/${team}/${r.p.pid}">${esc(r.p.player)}</a> <span class="muted small">${r.p.pos}</span></td>
+        <td><b>${r.avg.toFixed(1)}</b></td><td>${r.l5.toFixed(1)}</td><td>${r.med}</td>
+        ${Array.from({ length: f.n }, (_, i) => r.last[i] ? `<td title="${d(r.last[i])} vs ${r.last[i].o}">${r.last[i][f.stat]}<div class="muted tiny">${d(r.last[i])}</div></td>` : '<td></td>').join('')}
+        <td>${r.snap != null ? pct(r.snap) : ''}</td><td>${r.py.toFixed(0)}</td><td>${r.car.toFixed(1)}</td><td>${r.ry.toFixed(1)}</td><td>${r.tgt.toFixed(1)}</td><td>${r.rec.toFixed(1)}</td><td>${r.rey.toFixed(1)}</td><td>${r.rr.toFixed(1)}</td><td>${r.tds}</td><td>${pct(r.tdg)}</td><td>${d(r.lastGame)}</td></tr>`).join('') || '<tr><td class="muted">No players</td></tr>'}
+      </tbody></table></div>`;
   };
-  el.innerHTML = `<p class="pad small muted">What each defense allows to each depth role, compared with what the offenses it faced normally produce and with the league. Rank 1 = toughest of 32. Green = good for the Over.</p>${block(g.away, g.home)}${block(g.home, g.away)}`;
+  el.innerHTML = `<div class="filters tvf">
+      ${location.hash.startsWith('#/teams') ? `<label>Team ${sel('t0', allTeams.map(t => [t, t]), teams[0])}</label><label>and ${sel('t1', allTeams.map(t => [t, t]), teams[1])}</label>` : ''}
+      <label>Prop ${sel('stat', TV_STATS, f.stat)}</label>
+      <label>Position ${sel('pos', ['All', 'QB', 'RB', 'WR', 'TE'].map(x => [x, x]), f.pos)}</label>
+      <label>Seasons ${sel('seasons', [['cur', String(meta.season)], ['all', `${meta.season - 1} + ${meta.season}`]], f.seasons)}</label>
+      <label>Recent games ${sel('n', [[3, 3], [5, 5], [8, 8]], f.n)}</label>
+    </div>
+    <div class="stack">${teams.map((t, i) => `<div>${section(t, data[i])}</div>`).join('')}</div>`;
+  el.querySelectorAll('[data-tv]').forEach(s => s.addEventListener('change', () => {
+    const k = s.dataset.tv;
+    if (k === 't0' || k === 't1') { const tt = [...teams]; tt[k === 't0' ? 0 : 1] = s.value; store.set('teamViewTeams', tt); }
+    else store.set('teamView', { ...f, [k]: k === 'n' ? Number(s.value) : s.value });
+    setTimeout(() => teamView(el, teams, meta));
+  }));
+}
+
+async function teamsPage() {
+  const meta = await get('meta.json');
+  app.innerHTML = `<section class="pad"><h1>Team View</h1><p class="small muted">Pick two teams to compare.</p></section><section id="tab"></section>`;
+  const saved = store.get('teamViewTeams', null);
+  await teamView($('#tab'), saved || ['BUF', 'KC'], meta);
 }
 
 function infoTab(el, g, redraw) {
@@ -329,6 +347,7 @@ async function playerPage(team, pid) {
   const [players, meta] = await Promise.all([get(`team/${team}.json`), get('meta.json')]);
   const p = players.find(x => x.pid === pid);
   if (!p) throw new Error('player not found');
+  const gameDate = x => { const d = meta.dates?.[x.s]?.[x.t]?.[x.w]; return d ? shortDate(d[0]) + (x.s !== meta.season ? ` '${String(x.s).slice(2)}` : '') : `Wk ${x.w}`; };
   const cur = p.games.filter(x => x.s === meta.season);
   const prev = p.games.filter(x => x.s !== meta.season);
   const isQB = p.pos === 'QB', isRB = p.pos === 'RB';
@@ -338,8 +357,8 @@ async function playerPage(team, pid) {
   const avg = (arr, k) => arr.length ? (arr.reduce((a, x) => a + (x[k] || 0), 0) / arr.length).toFixed(1) : '-';
   const qkeys = isQB ? [['pass_yds', 'Pass yds'], ['rush_yds', 'Rush yds']] : isRB ? [['rush_yds', 'Rush yds'], ['rec_yds', 'Rec yds'], ['rec', 'Rec']] : [['rec_yds', 'Rec yds'], ['rec', 'Rec']];
   const qavg = (k, i) => { const g = cur.filter(x => x.q); return g.length ? (g.reduce((a, x) => a + x.q[k][i], 0) / g.length).toFixed(1) : '-'; };
-  const log = arr => `<div class="scroll"><table class="grid"><thead><tr><th>Wk</th><th>Opp</th><th>Role</th><th>Snap</th>${cols.map(c => `<th>${c[1]}</th>`).join('')}<th>Q1-Q4 (${qkeys[0][1]})</th></tr></thead><tbody>
-    ${arr.slice().reverse().map(x => `<tr><td>${x.w}</td><td><a href="#/defense/${x.o}">${x.o}</a></td><td>${x.role || ''}</td><td>${x.snap != null ? pct(x.snap) : ''}</td>${cols.map(c => `<td>${x[c[0]]}</td>`).join('')}<td class="muted">${x.q ? x.q[qkeys[0][0]].join(' / ') : ''}</td></tr>`).join('')}</tbody></table></div>`;
+  const log = arr => `<div class="scroll"><table class="grid"><thead><tr><th>Date</th><th>Opp</th><th>Role</th><th>Snap</th>${cols.map(c => `<th>${c[1]}</th>`).join('')}<th>Q1-Q4 (${qkeys[0][1]})</th></tr></thead><tbody>
+    ${arr.slice().reverse().map(x => `<tr><td>${gameDate(x)}</td><td><a href="#/defense/${x.o}">${x.o}</a></td><td>${x.role || ''}</td><td>${x.snap != null ? pct(x.snap) : ''}</td>${cols.map(c => `<td>${x[c[0]]}</td>`).join('')}<td class="muted">${x.q ? x.q[qkeys[0][0]].join(' / ') : ''}</td></tr>`).join('')}</tbody></table></div>`;
   // current streaks at standard lines
   const ladders = isQB ? [['py', [150, 175, 200, 225, 250, 275, 300]]] : isRB ? [['ry', [20, 30, 40, 50, 60, 70, 80, 100]], ['rec', [2, 3, 4]]] : [['rey', [20, 30, 40, 50, 60, 70, 80, 100]], ['rec', [2, 3, 4, 5, 6, 7]]];
   const streaks = [];
@@ -445,7 +464,7 @@ function helpPage() {
     <h1>How it works</h1>
     <p><b>Final</b> = Model Score + matchup + weather + your adjustment. Model Score = 0.35 Dashboard model + 0.25 SOS model + 0.20 season hit rate + 0.20 last-10 hit rate.</p>
     <p><b>Matchup</b>: depth-role rank of the defense (1 = toughest): ranks 1-5 / 28-32 move the Over by ∓/±0.03, ranks 6-10 / 23-27 by ∓/±0.015. A likely backup QB takes 0.03 off receiving Overs.</p>
-    <p><b>Verdict</b>: BET when the edge over the book's implied chance is 5%+, LEAN at 2-5%, otherwise PASS. Without a book price the edge is measured against -110.</p>
+    <p><b>Tier</b>: High = 70%+ chance, Medium = 60-69%, Low = under 60%. When a FanDuel price is loaded (or you type one), the row also shows the edge: the model's chance minus the chance the price implies.</p>
     <p><b>Guardrails</b>: no Unders when a player's role just grew (usage jump or a teammate at his position is out). A Role Estimate that flips against both models is flagged.</p>
     <p><b>Lines</b>: FanDuel when the odds feed is on; otherwise an estimate from the player's last-10 median. Type the real line and price in any card; it's saved on this device only.</p>
     <p><b>Data</b>: nflverse stats, snaps, play-by-play and injury reports, refreshed automatically several times a day.</p>
