@@ -1,0 +1,82 @@
+name: Update data and publish app
+
+on:
+  schedule:
+    # every 3 hours (times are UTC): stats, injury reports and FanDuel lines
+    - cron: '15 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      odds_game:
+        description: 'Optional: fetch FanDuel lines now for one game id, e.g. 2026_15_BAL_PIT (uses about 6 odds credits)'
+        required: false
+        default: ''
+  push:
+    branches: [main]
+    paths: ['site/**', 'pipeline/**', 'config/**', '.github/workflows/update.yml']
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-and-publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Download nflverse data
+        run: python -m pipeline.fetch --data data/raw
+
+      - name: FanDuel lines (skipped until the ODDS_API_KEY secret is added)
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          if [ -n "${{ github.event.inputs.odds_game }}" ]; then
+            python -m pipeline.odds --data data/raw --state state/odds.json --game "${{ github.event.inputs.odds_game }}"
+          else
+            python -m pipeline.odds --data data/raw --state state/odds.json
+          fi
+
+      - name: Save FanDuel lines to the repo
+        run: |
+          if [ -n "$(git status --porcelain state/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state/
+            git commit -m "Update FanDuel lines"
+            git push || echo "push skipped"
+          fi
+
+      - name: Run the models
+        run: python -m pipeline.build --data data/raw --out _site/data --config config/overrides.json --odds state/odds.json
+
+      - name: Assemble site
+        run: cp -r site/. _site/ && touch _site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
