@@ -101,3 +101,36 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
   .nums { grid-template-columns: repeat(3, 1fr); }
   .pad { padding: 0.6rem 0.75rem; }
 }
+
+/* ---------- simplified game page ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.2rem 1rem 0.4rem; }
+.filters button { background: none; color: var(--text); border: 1px solid var(--line); border-radius: 14px; padding: 0.25rem 0.7rem; font: inherit; font-size: 0.82rem; cursor: pointer; }
+.filters button.on { background: var(--blue); border-color: var(--blue); }
+.filters label { font-size: 0.82rem; color: var(--muted); display: flex; align-items: center; gap: 0.3rem; }
+.hint { padding-top: 0; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 0 1rem 1rem; }
+.split > div { min-width: 0; }
+.teamh { font-size: 1.1rem; margin: 0.4rem 0; padding-bottom: 0.25rem; border-bottom: 2px solid var(--line); }
+.list1 { display: flex; flex-direction: column; gap: 0.4rem; padding: 0 1rem 1rem; max-width: 760px; }
+.row { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.55rem 0.7rem; margin-bottom: 0.4rem; cursor: pointer; }
+.row:hover { border-color: #3a4b5e; }
+.row .r1 { display: flex; align-items: center; gap: 0.5rem; }
+.row .r2 { margin: 0.25rem 0 0.1rem; font-size: 0.92rem; }
+.row .r3 { margin-top: 0.15rem; }
+.row .details { display: none; margin-top: 0.5rem; border-top: 1px solid var(--line); padding-top: 0.4rem; cursor: default; }
+.row.open .details { display: block; }
+.kv { border-collapse: collapse; width: 100%; margin: 0.3rem 0; }
+.kv td { padding: 2px 4px; border-bottom: 1px solid var(--line); }
+.badge.tier-high { background: var(--green); color: #000; }
+.badge.tier-medium { background: var(--amber); color: #000; }
+.badge.tier-low { background: var(--line); color: var(--text); }
+.tdp { display: flex; gap: 0.6rem; text-align: right; }
+.tdp small { display: block; font-size: 0.65rem; color: var(--muted); }
+.tiny { font-size: 0.62rem; }
+.grid.tv td, .grid.tv th { text-align: right; }
+.grid.tv td.stick, .grid.tv th.stick { text-align: left; position: sticky; left: 0; background: var(--bg); z-index: 1; }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .split, .list1 { padding: 0 0.5rem 1rem; } .filters { padding: 0.2rem 0.5rem 0.4rem; } }
+.row .r1 .who { flex: 1; min-width: 0; }
+.stack { padding: 0 1rem 1rem; } .stack > div { margin-bottom: 1rem; }
+@media (max-width: 520px) { .stack { padding: 0 0.5rem 1rem; } }
