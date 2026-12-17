@@ -51,18 +51,22 @@ jobs:
             python -m pipeline.odds --data data/raw --state state/odds.json
           fi
 
-      - name: Save FanDuel lines to the repo
+      - name: Look-back (grade past weeks, learn from them)
+        run: python -m pipeline.lookback --data data/raw --out _site/data --picks state/picks --cards state/cards
+
+      - name: Run the models
+        run: python -m pipeline.build --data data/raw --out _site/data --config config/overrides.json --odds state/odds.json --learn _site/data/lookback/learn.json --picks state/picks
+
+      - name: Save FanDuel lines and this week's picks to the repo
         run: |
           if [ -n "$(git status --porcelain state/)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add state/
-            git commit -m "Update FanDuel lines"
+            git commit -m "Update FanDuel lines and saved picks"
+            git pull --rebase --autostash || true
             git push || echo "push skipped"
           fi
-
-      - name: Run the models
-        run: python -m pipeline.build --data data/raw --out _site/data --config config/overrides.json --odds state/odds.json
 
       - name: Assemble site
         run: cp -r site/. _site/ && touch _site/.nojekyll

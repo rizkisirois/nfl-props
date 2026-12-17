@@ -9,6 +9,14 @@ A free web app (works on phone and computer) that runs R's NFL player-prop model
 
 Every prop card lets you type the real line and price; Final %, fair odds, edge and BET / LEAN / PASS update instantly. Your edits stay on your own device.
 
+## Look-back (how past picks did)
+
+The **Look-back** page replays every finished week: the models are rebuilt with only the games before that week, the app's picks are recorded exactly as the game page would have shown them, and each pick is graded against the box score. It shows hit rates by prop type, tier and week, whether the chances held up, the likely reason each pick hit or missed (usage, efficiency, limited snaps, close call, blowout), Anytime TD and streak accuracy, and your own game cards (`state/cards/`).
+
+It also **learns**: a small correction (at most 6 points) fitted on the graded picks, switched on only while a week-by-week test (learn from earlier weeks, predict the next) shows it beats the plain model. It appears as "Look-back learning" in each prop's details and can be turned off on the What it learned tab.
+
+From Week 15 of 2026 on, each game's picks and FanDuel lines are frozen in `state/picks/` before kickoff, so later look-backs grade the real lines too.
+
 ## How it stays up to date (free)
 
 A scheduled GitHub job runs every 3 hours. It downloads nflverse stats, snaps, play-by-play and injury reports, runs the models in `pipeline/`, and republishes the site on GitHub Pages. Once an Odds API key is added it also pulls FanDuel lines for games starting within the next 10 hours, once per game, which keeps it inside the free 500 credits a month (about 100 a week).
@@ -41,7 +49,8 @@ Weather options: `rain`, `wind`, `cold`, `dome`, `clear`. The site republishes a
 ```bash
 pip install -r requirements.txt
 python -m pipeline.fetch --data data/raw            # nflverse files (~50 MB)
-python -m pipeline.build --data data/raw --out _site/data
+python -m pipeline.lookback --data data/raw --out _site/data     # about 2 minutes
+python -m pipeline.build --data data/raw --out _site/data --learn _site/data/lookback/learn.json --picks state/picks
 cp -r site/. _site/ && python -m http.server -d _site 8000
 python -m pytest -q tests
 ```
@@ -49,6 +58,7 @@ python -m pytest -q tests
 - `pipeline/engine.py`: Dashboard Normal model, SOS model, defense factors, depth roles (port of the original `engine.py`, same results)
 - `pipeline/quarters.py`: quarter splits, inside-10 usage, team defense stats from play-by-play
 - `pipeline/build.py`: per-game props, TD model, streaks, 1Q, matchup and injuries → JSON in `_site/data`
+- `pipeline/lookback.py`: replays past weeks, grades picks, explains hits and misses; `pipeline/learn.py`: the learned correction; `pipeline/score.py`: Python twin of the browser's scoring
 - `pipeline/odds.py`: FanDuel lines from The Odds API, with a credit budget
 - `site/`: the app (plain HTML/JS, no build step). `site/model.js` recomputes the model in the browser when a line changes.
 - `reference/original-scripts/`: the original workbook scripts, kept for reference

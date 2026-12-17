@@ -134,3 +134,18 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
 .row .r1 .who { flex: 1; min-width: 0; }
 .stack { padding: 0 1rem 1rem; } .stack > div { margin-bottom: 1rem; }
 @media (max-width: 520px) { .stack { padding: 0 0.5rem 1rem; } }
+
+/* look-back */
+.lbt > div small:last-child { font-size: 0.66rem; }
+.lbt b { font-size: 1.25rem; }
+table.lb td.wbar { width: 40%; min-width: 120px; }
+.meter { position: relative; display: block; height: 10px; background: #0b1218; border-radius: 4px; }
+.meter > span { position: absolute; left: 0; top: 0; bottom: 0; background: var(--blue); border-radius: 4px; }
+.meter > i { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); }
+.lbrows { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0.4rem; }
+.lbrow { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 8px; padding: 0.45rem 0.6rem; }
+.lbrow.hit { border-left-color: var(--green); }
+.lbrow.miss { border-left-color: var(--red); }
+.lbrow .r1 { display: flex; justify-content: space-between; gap: 0.5rem; }
+.badge.res-hit { background: var(--green); color: #000; }
+.badge.res-miss { background: var(--red); color: #fff; }

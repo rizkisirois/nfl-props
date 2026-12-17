@@ -47,7 +47,16 @@ export function weatherAdj(w, stat, side) {
 }
 
 // Score one side of one prop. m = model row from the game JSON; ov = user overrides.
-export function score(m, side, line, { weather = 'clear', ov = {} } = {}) {
+// Look-back learning (pipeline/learn.py): a small correction learned from how past picks actually did, capped at 6 points.
+export const LEARN_CAP = 0.06;
+export function learnAdj(learn, pOver) {
+  if (!learn) return 0;
+  const p = Math.min(0.98, Math.max(0.02, pOver));
+  const q = 1 / (1 + Math.exp(-((1 + learn.b) * Math.log(p / (1 - p)) + learn.z)));
+  return Math.max(-LEARN_CAP, Math.min(LEARN_CAP, q - p));
+}
+
+export function score(m, side, line, { weather = 'clear', ov = {}, learn = true } = {}) {
   const d = pOver(m.dash, line);
   const s = m.sos ? pOver(m.sos, line) : d;
   const dp = side === 'Over' ? d : 1 - d;
@@ -57,7 +66,10 @@ export function score(m, side, line, { weather = 'clear', ov = {} } = {}) {
   const auto = side === 'Over' ? m.adj : -m.adj;
   const wx = weatherAdj(weather, m.stat, side);
   const user = Number(ov.adj || 0) * (side === 'Over' ? 1 : -1);
-  let final = model + auto + wx + user;
+  const pre = model + auto + wx + user;
+  const la = learn && m.learn ? learnAdj(m.learn, side === 'Over' ? pre : 1 - pre) : 0;
+  const lb = side === 'Over' ? la : -la;
+  let final = pre + lb;
   let roleEst = null, flipWarn = false;
   if (ov.est !== undefined && ov.est !== null && ov.est !== '') {
     roleEst = Number(ov.est) / 100;
@@ -70,7 +82,7 @@ export function score(m, side, line, { weather = 'clear', ov = {} } = {}) {
   const edge = final - (imp ?? implied(-110));
   const guard = side === 'Under' && (m.flags || []).some(f => f === 'role_grew' || f === 'teammate_out');
   return {
-    side, line, dash: dp, sos: sp, h26, n26: m.s26.length, hl, nl: m.l10.length, model, auto, wx, user,
+    side, line, dash: dp, sos: sp, h26, n26: m.s26.length, hl, nl: m.l10.length, model, auto, wx, user, lb,
     final, roleEst, flipWarn, bookOdds, imp, edge, assumed: imp === null, guard, verdict: verdict(final, edge, guard, flipWarn),
   };
 }

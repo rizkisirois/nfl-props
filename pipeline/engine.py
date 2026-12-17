@@ -38,14 +38,20 @@ def _read(path, **kw):
 
 
 class Engine:
-    def __init__(self, dl, cur=None):
+    def __init__(self, dl, cur=None, through_week=None):
+        """through_week: rebuild the models as they stood before a past week (look-back). Games and stats of the
+        current season after that week are hidden, so nothing from the future leaks into the prediction."""
         self.dl = dl
+        self.through_week = through_week
         G = pd.read_csv(os.path.join(dl, 'games.csv'))
         if cur is None:
             yrs = [int(m.group(1)) for f in os.listdir(dl) if (m := re.match(r'stats_player_week_(\d{4})\.csv$', f))]
             cur = max(yrs)
         self.CUR, self.PREV = cur, cur - 1
         self.games = G[(G.season >= self.PREV) & (G.game_type == 'REG')].copy()
+        if through_week is not None:
+            later = (self.games.season == cur) & (self.games.week > through_week)
+            self.games.loc[later, ['home_score', 'away_score']] = np.nan
         self._schedule()
         self._players()
         self.DF = self.build_def_factors()
@@ -76,7 +82,10 @@ class Engine:
             x = _read(os.path.join(self.dl, f'stats_player_week_{yr}.csv'))
             if x is None:
                 continue
-            frames.append(x[(x.season_type == 'REG') & x.position.isin(POS)].copy())
+            x = x[(x.season_type == 'REG') & x.position.isin(POS)]
+            if self.through_week is not None and yr == self.CUR:
+                x = x[x.week <= self.through_week]
+            frames.append(x.copy())
         X = pd.concat(frames)
         X['player'] = X.player_display_name
         X['rush_rec_yards'] = X.rushing_yards.fillna(0) + X.receiving_yards.fillna(0)
@@ -86,6 +95,8 @@ class Engine:
             X[c] = X[c].fillna(0)
         sn = pd.concat([s for yr in (self.PREV, self.CUR) if (s := _read(os.path.join(self.dl, f'snap_counts_{yr}.csv'))) is not None])
         sn = sn[sn.game_type == 'REG'].copy()
+        if self.through_week is not None:
+            sn = sn[~((sn.season == self.CUR) & (sn.week > self.through_week))]
         sn['nm'] = sn.player.map(norm_name)
         sn = sn.groupby(['game_id', 'team', 'nm']).offense_pct.max().reset_index()
         X['nm'] = X.player.map(norm_name)
