@@ -1,0 +1,6 @@
+{
+  "_help": "Hand overrides that everyone using the app sees. out: player names to treat as OUT. weather: game_id -> rain | wind | cold | dome | clear. notes: game_id -> a short note shown on the game page.",
+  "out": [],
+  "weather": {},
+  "notes": {}
+}
