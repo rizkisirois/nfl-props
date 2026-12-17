@@ -38,14 +38,23 @@ const ago = iso => {
   return new Date(iso).toLocaleDateString();
 };
 const badge = (v, assumed) => `<span class="badge ${v.v.toLowerCase()}" title="${assumed ? 'No book price yet: edge measured against -110' : ''}">${v.v}${assumed && v.v !== 'PASS' ? '*' : ''}</span>`;
+let DATES = {};
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const shortDate = d => { const [, m, dd] = d.split('-').map(Number); return `${MON[m - 1]} ${dd}`; };
+// Each past game of the player's team as a small box: date on top, result in the middle, opponent below.
+function gameBoxes(team, weeks, valueOf, isHit) {
+  const td = DATES[team] || {};
+  return `<div class="chips">${weeks.filter(w => td[w]).map(w => {
+    const [d, opp, home] = td[w];
+    const v = valueOf(w);
+    const where = `${home ? 'vs' : '@'} ${opp}`;
+    if (v === undefined) return `<span class="chip none" title="${shortDate(d)} ${where}: did not play">${shortDate(d)}<b>DNP</b><i>${where}</i></span>`;
+    return `<span class="chip ${isHit(v) ? 'hit' : 'miss'}" title="${shortDate(d)} ${where}">${shortDate(d)}<b>${v}</b><i>${where}</i></span>`;
+  }).join('')}</div>`;
+}
 function chips(m, line, side, weeks) {
   const by = Object.fromEntries(m.wk.map((w, i) => [w, m.s26[i]]));
-  return `<div class="chips">${weeks.map(w => {
-    const v = by[w];
-    if (v === undefined) return `<span class="chip none" title="Week ${w}: no game">${w}<b>-</b></span>`;
-    const hit = side === 'Over' ? v > line : v < line;
-    return `<span class="chip ${hit ? 'hit' : 'miss'}" title="Week ${w} vs ${esc(m.opps?.[m.wk.indexOf(w)] || '')}">${w}<b>${v}</b></span>`;
-  }).join('')}</div>`;
+  return gameBoxes(m.team, weeks, w => by[w], v => side === 'Over' ? v > line : v < line);
 }
 const flagText = { role_grew: 'Role grew', teammate_out: 'Teammate out', backup_qb: 'Backup QB' };
 const relevant = (role, st) => role.startsWith('QB') ? ['passing_yards', 'rushing_yards'].includes(st) : role.startsWith('RB') ? st !== 'passing_yards' : ['receiving_yards', 'receptions'].includes(st);
@@ -112,6 +121,7 @@ async function gamePage(gid, tab = 'top') {
   const [g, meta] = await Promise.all([get(`game/${gid}.json`), get('meta.json')]);
   const wx = weatherOf(g);
   const weeks = weeksUpTo(meta.data_through_week);
+  DATES = (meta.dates || {})[meta.season] || {};
   const opts = key => ({ weather: wx, ov: getOv(gid, key) });
   app.innerHTML = `
     <section class="pad gamehead">
@@ -234,7 +244,7 @@ function tdTab(el, g, weeks) {
       <td><b>${pct(t.p_first, 1)}</b><div class="muted small">fair ${fmtOdds(fair(t.p_first))}</div></td>
       <td><input type="number" data-k="td:${t.pid}" data-f="first" value="${o.first ?? ''}" placeholder="${fmtOdds(t.first_odds) || 'odds'}"></td>
       <td class="${ef == null ? '' : ef >= 0 ? 'pos' : 'neg'}">${ef == null ? '' : sgn(ef * 100, 1) + '%'}</td>
-      <td><div class="chips">${weeks.map(w => by[w] === undefined ? `<span class="chip none">${w}<b>-</b></span>` : `<span class="chip ${by[w] > 0 ? 'hit' : 'miss'}">${w}<b>${by[w]}</b></span>`).join('')}</div></td>
+      <td>${gameBoxes(t.team, weeks, w => by[w], v => v > 0)}</td>
       <td><button class="link" data-add='${esc(JSON.stringify({ gid: g.game_id, game: `${g.away} @ ${g.home}`, pid: t.pid, player: t.player, team: t.team, stat: 'anytime_td', side: 'Yes', p: t.p_any, label: `${t.player} anytime TD` }))}'>+ Parlay</button></td>
     </tr>`;
   }).join('');
@@ -281,7 +291,7 @@ function q1Tab(el, g, weeks) {
         <div><small>Book</small><input type="number" data-k="q1:${r.key}" data-f="${s.side === 'Over' ? 'over' : 'under'}" value="${ov[s.side === 'Over' ? 'over' : 'under'] ?? ''}" placeholder="-110"></div>
         <div><small>Edge${s.assumed ? ' (vs -110)' : ''}</small><b class="${s.edge >= 0 ? 'pos' : 'neg'}">${sgn(s.edge * 100, 1)}%</b></div>
         <div><small>Base</small><b>${pct(s.base, 1)}</b></div><div><small>Opp Q1 allowed / league</small><b>${allowed?.[0] ?? '-'} / ${allowed?.[1] ?? '-'}</b></div></div>
-      ${chips({ wk: r.wk, s26: r.s26, opps: [] }, line, s.side, weeks)}
+      ${chips({ team: r.team, wk: r.wk, s26: r.s26 }, line, s.side, weeks)}
       <div class="actions"><button class="link" data-add='${esc(JSON.stringify({ gid: g.game_id, game: `${g.away} @ ${g.home}`, pid: r.pid, player: r.player, team: r.team, stat: '1q_' + r.stat, side: s.side, line, p: +s.final.toFixed(4), label: `${r.player} 1Q ${s.side} ${line} ${STAT_SHORT[r.stat]}` }))}'>+ Parlay</button></div>
     </article>`).join('')}</div>`;
 }
@@ -329,6 +339,7 @@ async function playerPage(team, pid) {
   const [players, meta] = await Promise.all([get(`team/${team}.json`), get('meta.json')]);
   const p = players.find(x => x.pid === pid);
   if (!p) throw new Error('player not found');
+  const gameDate = x => { const d = meta.dates?.[x.s]?.[x.t]?.[x.w]; return d ? shortDate(d[0]) + (x.s !== meta.season ? ` '${String(x.s).slice(2)}` : '') : `Wk ${x.w}`; };
   const cur = p.games.filter(x => x.s === meta.season);
   const prev = p.games.filter(x => x.s !== meta.season);
   const isQB = p.pos === 'QB', isRB = p.pos === 'RB';
@@ -338,8 +349,8 @@ async function playerPage(team, pid) {
   const avg = (arr, k) => arr.length ? (arr.reduce((a, x) => a + (x[k] || 0), 0) / arr.length).toFixed(1) : '-';
   const qkeys = isQB ? [['pass_yds', 'Pass yds'], ['rush_yds', 'Rush yds']] : isRB ? [['rush_yds', 'Rush yds'], ['rec_yds', 'Rec yds'], ['rec', 'Rec']] : [['rec_yds', 'Rec yds'], ['rec', 'Rec']];
   const qavg = (k, i) => { const g = cur.filter(x => x.q); return g.length ? (g.reduce((a, x) => a + x.q[k][i], 0) / g.length).toFixed(1) : '-'; };
-  const log = arr => `<div class="scroll"><table class="grid"><thead><tr><th>Wk</th><th>Opp</th><th>Role</th><th>Snap</th>${cols.map(c => `<th>${c[1]}</th>`).join('')}<th>Q1-Q4 (${qkeys[0][1]})</th></tr></thead><tbody>
-    ${arr.slice().reverse().map(x => `<tr><td>${x.w}</td><td><a href="#/defense/${x.o}">${x.o}</a></td><td>${x.role || ''}</td><td>${x.snap != null ? pct(x.snap) : ''}</td>${cols.map(c => `<td>${x[c[0]]}</td>`).join('')}<td class="muted">${x.q ? x.q[qkeys[0][0]].join(' / ') : ''}</td></tr>`).join('')}</tbody></table></div>`;
+  const log = arr => `<div class="scroll"><table class="grid"><thead><tr><th>Date</th><th>Opp</th><th>Role</th><th>Snap</th>${cols.map(c => `<th>${c[1]}</th>`).join('')}<th>Q1-Q4 (${qkeys[0][1]})</th></tr></thead><tbody>
+    ${arr.slice().reverse().map(x => `<tr><td>${gameDate(x)}</td><td><a href="#/defense/${x.o}">${x.o}</a></td><td>${x.role || ''}</td><td>${x.snap != null ? pct(x.snap) : ''}</td>${cols.map(c => `<td>${x[c[0]]}</td>`).join('')}<td class="muted">${x.q ? x.q[qkeys[0][0]].join(' / ') : ''}</td></tr>`).join('')}</tbody></table></div>`;
   // current streaks at standard lines
   const ladders = isQB ? [['py', [150, 175, 200, 225, 250, 275, 300]]] : isRB ? [['ry', [20, 30, 40, 50, 60, 70, 80, 100]], ['rec', [2, 3, 4]]] : [['rey', [20, 30, 40, 50, 60, 70, 80, 100]], ['rec', [2, 3, 4, 5, 6, 7]]];
   const streaks = [];

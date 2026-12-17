@@ -63,8 +63,9 @@ input, select { background: #0b1218; color: var(--text); border: 1px solid var(-
 .row2 input { width: 5.5rem; }
 input[type=search] { width: 100%; padding: 0.5rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 2px; margin: 0.35rem 0; }
-.chip { display: inline-flex; flex-direction: column; align-items: center; min-width: 26px; font-size: 0.6rem; color: var(--muted); border-radius: 4px; padding: 1px 2px; background: #0f1720; }
-.chip b { font-size: 0.75rem; color: var(--text); }
+.chip { display: inline-flex; flex-direction: column; align-items: center; min-width: 40px; font-size: 0.6rem; color: var(--muted); border-radius: 4px; padding: 1px 2px; background: #0f1720; }
+.chip b { font-size: 0.78rem; color: var(--text); }
+.chip i { font-style: normal; font-size: 0.55rem; }
 .chip.hit { background: #14532d; }
 .chip.miss { background: #4c1d1d; }
 .chip.none b { color: var(--muted); }
