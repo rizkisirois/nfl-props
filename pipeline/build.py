@@ -7,11 +7,14 @@ import datetime as dt
 import json
 import math
 import os
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
 
 from .engine import Engine, PROP_STATS, norm_name
+from .learn import linear_part, situation
+from .score import proposals
 from .quarters import QS, inside10, load_pbp, quarter_splits, team_defense
 
 STAT_LABEL = {'passing_yards': 'Passing Yards', 'rushing_yards': 'Rushing Yards', 'receiving_yards': 'Receiving Yards', 'receptions': 'Receptions'}
@@ -80,16 +83,22 @@ def role_adj(rank, side):
 
 
 class Builder:
-    def __init__(self, data, out, config=None, odds=None):
+    def __init__(self, data, out, config=None, odds=None, through_week=None, pbp=None):
+        """through_week: replay a past week for the look-back (models see only games up to that week).
+        pbp: play-by-play already loaded by the caller, so a replay of many weeks reads it once."""
         self.data, self.out = data, out
+        self.beta = None  # look-back learning coefficients, set by run() when switched on
         self.cfg = json.load(open(config)) if config and os.path.exists(config) else {}
         self.odds = json.load(open(odds)) if odds and os.path.exists(odds) else {}
-        self.E = Engine(data)
+        self.E = Engine(data, through_week=through_week)
         E = self.E
-        P = load_pbp(data, (E.PREV, E.CUR))
-        self.Q = quarter_splits(P, E.D) if P is not None else None
+        P = pbp if pbp is not None else load_pbp(data, (E.PREV, E.CUR))
+        if P is not None and through_week is not None:
+            P = P[~((P.season == E.CUR) & (P.week > through_week))]
+        replay = through_week is not None
+        self.Q = quarter_splits(P, E.D) if P is not None and not replay else None
         self.I10 = inside10(P, E.CUR) if P is not None else {'car': {}, 'tgt': {}}
-        self.TD = team_defense(P, E.CUR) if P is not None else None
+        self.TD = team_defense(P, E.CUR) if P is not None and not replay else None
         self.week_games, self.week = E.next_games()
         self.inj = self._injuries()
         self.manual_out = {norm_name(n) for n in self.cfg.get('out', [])}
@@ -170,7 +179,11 @@ class Builder:
         book = ctx['book'].get((norm_name(name), stat))
         if book:
             line, src, o_over, o_under = book['line'], 'FanDuel', book.get('over'), book.get('under')
-        return dict(key=f'{pid}|{stat}', pid=pid, player=name, team=team, opp=opp, pos=pos, role=role, stat=stat,
+        spread, home = ctx['side'].get(team, (None, None))
+        sit = situation(stat, rm['rank'] if rm else int(rk), spread, home, ctx.get('total'), flags, self.status(pid, name),
+                        len(h26), line, float(h26[stat].mean()))
+        return dict(sit=sit, learn=dict(b=r(self.beta[0], 4), z=r(linear_part(sit, self.beta), 4)) if self.beta is not None else None,
+                    key=f'{pid}|{stat}', pid=pid, player=name, team=team, opp=opp, pos=pos, role=role, stat=stat,
                     line=line, src=src, over=o_over, under=o_under,
                     dash=[r(dp['mu']), r(dp['sd']), r(dp['proj'], 1)],
                     sos=[r(sp['mu']), r(sp['sd']), r(sp['proj'], 1)] if sp else None,
@@ -187,7 +200,8 @@ class Builder:
         home = rows[rows.home_away == 'Home'].iloc[0]
         teams = {home.team: home.opp, home.opp: home.team}
         implied = {t: r(rows[rows.team == t].team_implied.iloc[0], 2) for t in teams}
-        ctx = dict(out={}, backup_qb={}, book=self._book(gid))
+        ctx = dict(out={}, backup_qb={}, book=self._book(gid), total=r(home.total, 1),
+                   side={x.team: (r(x.spread, 1), x.home_away == 'Home') for x in rows.itertuples()})
         players = {t: self.team_players(t) for t in teams}
         for t in teams:  # always include the starting QB, even with a short sample
             qb1 = self._qb1(t)
@@ -477,7 +491,10 @@ class Builder:
             out.setdefault(str(int(x.season)), {}).setdefault(x.team, {})[int(x.week)] = [x.gameday, x.opp, x.home_away == 'Home']
         return out
 
-    def run(self):
+    def run(self, learn=None, picks=None):
+        """learn: look-back learning file (pipeline.lookback). picks: folder where each game's picks are frozen before kickoff."""
+        lf = json.load(open(learn)) if learn and os.path.exists(learn) else {}
+        self.beta = lf.get('beta') if lf.get('active') else None
         os.makedirs(os.path.join(self.out, 'game'), exist_ok=True)
         os.makedirs(os.path.join(self.out, 'team'), exist_ok=True)
         E = self.E
@@ -486,6 +503,8 @@ class Builder:
             for gid in self.week_games.sort_values(['gameday', 'gametime', 'game_id']).game_id.unique():
                 g = self.game(gid)
                 write(os.path.join(self.out, 'game', f'{gid}.json'), g)
+                if picks:
+                    self.save_picks(g, picks)
                 games.append({k: g[k] for k in ('game_id', 'week', 'away', 'home', 'kickoff', 'implied', 'spread', 'total', 'roof', 'stadium', 'weather', 'odds_fetched')}
                              | dict(n_props=len(g['props']), n_streaks=len(g['streaks'])))
                 print('game', gid, len(g['props']), 'props', len(g['streaks']), 'streaks', len(g['td']), 'td')
@@ -498,9 +517,40 @@ class Builder:
         meta = dict(generated=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'), season=E.CUR, week=self.week,
                     data_through_week=self.last_played_week, odds_updated=self.odds.get('updated'),
                     odds_remaining=self.odds.get('remaining'), odds_enabled=bool(self.odds.get('enabled')),
+                    learning=bool(self.beta is not None),
                     dates=self.team_dates())
         write(os.path.join(self.out, 'meta.json'), meta)
         print('done', meta)
+
+
+    def save_picks(self, g, folder):
+        """Freeze what the game page proposes (with the real FanDuel lines) so the look-back can grade it later.
+        Rewritten on every run until kickoff, then left alone."""
+        if kicked_off(g['kickoff']):
+            return
+        d = os.path.join(folder, str(self.E.CUR))
+        os.makedirs(d, exist_ok=True)
+        keep = ('pid', 'player', 'team', 'opp', 'pos', 'role', 'stat', 'side', 'line', 'src', 'odds', 'p', 'p_over', 'learn',
+                'dash', 'sos', 'h26', 'n26', 'hl', 'nl', 'avg', 'flags', 'status', 'sit', 'guard', 'top')
+        rows = [{k: x[k] for k in keep if k in x} for x in proposals(g)]
+        new = dict(game_id=g['game_id'], week=g['week'], kickoff=g['kickoff'], weather=g.get('weather'),
+                   props=[x for x in rows if not x['guard']])
+        f = os.path.join(d, f"{g['game_id']}.json")
+        old = json.load(open(f)) if os.path.exists(f) else None
+        if old and {k: v for k, v in old.items() if k != 'saved'} == new:
+            return  # unchanged: keep the file (and the repo) as it is
+        new['saved'] = dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes')
+        with open(f, 'w') as fh:
+            json.dump(new, fh, indent=0, separators=(',', ':'), default=_default)
+
+
+def kicked_off(kickoff, now=None):
+    """nflverse kickoff times are US Eastern."""
+    try:
+        t = dt.datetime.strptime(kickoff, '%Y-%m-%d %H:%M').replace(tzinfo=ZoneInfo('America/New_York'))
+    except (TypeError, ValueError):
+        return False
+    return (now or dt.datetime.now(dt.timezone.utc)) >= t
 
 
 def write(path, obj):
@@ -524,8 +574,10 @@ def main(argv=None):
     ap.add_argument('--out', default='_site/data')
     ap.add_argument('--config', default='config/overrides.json')
     ap.add_argument('--odds', default='state/odds.json')
+    ap.add_argument('--learn', default=None, help='learn.json written by pipeline.lookback')
+    ap.add_argument('--picks', default=None, help='folder to freeze each game\'s picks before kickoff, e.g. state/picks')
     a = ap.parse_args(argv)
-    Builder(a.data, a.out, a.config, a.odds).run()
+    Builder(a.data, a.out, a.config, a.odds).run(a.learn, a.picks)
 
 
 if __name__ == '__main__':

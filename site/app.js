@@ -70,6 +70,7 @@ const routes = [
   [/^#\/players$/, playersPage],
   [/^#\/teams$/, teamsPage],
   [/^#\/help$/, helpPage],
+  [/^#\/lookback(?:\/([a-z]+))?(?:\/(\d+))?$/, lookbackPage],
 ];
 async function route() {
   const h = location.hash || '#/';
@@ -125,7 +126,7 @@ async function gamePage(gid, tab = 'props') {
   const wx = weatherOf(g);
   const weeks = weeksUpTo(meta.data_through_week);
   DATES = (meta.dates || {})[meta.season] || {};
-  const opts = key => ({ weather: wx, ov: getOv(gid, key) });
+  const opts = key => ({ weather: wx, ov: getOv(gid, key), learn: store.get('useLearn', true) });
   const fav = g.spread > 0 ? g.home : g.away;
   app.innerHTML = `
     <section class="pad gamehead">
@@ -198,6 +199,7 @@ function propRow(g, m, s, weeks, rank) {
         <tr><td>SOS model</td><td>${pct(s.sos)}</td><td class="muted">${m.sos ? `projects ${m.sos[2]}` : ''}</td></tr>
         <tr><td>Model Score</td><td>${pct(s.model)}</td><td class="muted">both models + hit rates</td></tr>
         <tr><td>Matchup / weather / yours</td><td>${sgn((s.auto + s.wx + s.user) * 100, 1)}%</td><td class="muted">${esc((m.adj_notes || []).join(' · '))}</td></tr>
+        ${m.learn ? `<tr><td>Look-back learning</td><td>${s.lb ? sgn(s.lb * 100, 1) + '%' : 'off'}</td><td class="muted"><a href="#/lookback/learned">what past weeks taught it</a></td></tr>` : ''}
         <tr><td><b>Final</b></td><td><b>${pct(s.final, 1)}</b></td><td class="muted">fair odds ${fmtOdds(fair(s.final))}</td></tr>
       </table>
       ${(m.notes || []).length ? `<p class="muted">${esc(m.notes.join(' · '))}</p>` : ''}
@@ -467,9 +469,178 @@ function helpPage() {
     <p><b>Tier</b>: High = 70%+ chance, Medium = 60-69%, Low = under 60%. When a FanDuel price is loaded (or you type one), the row also shows the edge: the model's chance minus the chance the price implies.</p>
     <p><b>Guardrails</b>: no Unders when a player's role just grew (usage jump or a teammate at his position is out). A Role Estimate that flips against both models is flagged.</p>
     <p><b>Lines</b>: FanDuel when the odds feed is on; otherwise an estimate from the player's last-10 median. Type the real line and price in any card; it's saved on this device only.</p>
+    <p><b>Look-back</b>: every finished week is replayed with only the games before it, and the app's picks are checked against what happened, with the likely reason each one hit or missed. A small learned correction (at most 6 points) is added to Final only while it proves more accurate than the plain model on weeks it had not seen.</p>
     <p><b>Data</b>: nflverse stats, snaps, play-by-play and injury reports, refreshed automatically several times a day.</p>
     <p><b>Add to your phone</b>: in Safari tap Share → Add to Home Screen; in Chrome tap ⋮ → Add to Home screen.</p>
   </section>`;
+}
+
+// ---------- look-back: how past picks did, why, and what the app learned ----------
+const LB_TABS = [['summary', 'How it did'], ['weeks', 'Week by week'], ['learned', 'What it learned'], ['cards', 'Your game cards']];
+const REASON_SHORT = { dnp: 'Did not play', snaps: 'Limited snaps', near: 'Close call', volume: 'Usage changed', efficiency: 'Efficiency changed', script: 'Blowout', variance: 'Normal swing' };
+const rateCell = r => r && r.n ? `<b>${pct(r.rate)}</b> <span class="muted small">${r.hits} of ${r.n}</span>` : '<span class="muted">-</span>';
+const saidCell = r => r && r.n && r.exp != null ? pct(r.exp) : '';
+const diffCell = r => r && r.n && r.exp != null ? `<span class="${r.rate >= r.exp ? 'pos' : 'neg'}">${sgn((r.rate - r.exp) * 100, 1)}</span>` : '';
+// Bar of the actual hit rate with a tick where the app's promised chance sits (values are also written out).
+const meter = (rate, exp) => `<span class="meter" title="hit ${pct(rate)}${exp != null ? `, app said ${pct(exp)}` : ''}"><span style="width:${(100 * rate).toFixed(1)}%"></span>${exp != null ? `<i style="left:${(100 * exp).toFixed(1)}%"></i>` : ''}</span>`;
+function weekLabel(meta, w) {
+  const ds = Object.values((meta.dates || {})[meta.season] || {}).map(t => t[w]?.[0]).filter(Boolean).sort();
+  return ds.length ? `${shortDate(ds[0])}${ds.at(-1) !== ds[0] ? ` - ${shortDate(ds.at(-1))}` : ''}` : `Week ${w}`;
+}
+
+async function lookbackPage(tab = 'summary', week) {
+  const [S, meta] = await Promise.all([get('lookback/summary.json'), get('meta.json')]);
+  DATES = (meta.dates || {})[meta.season] || {};
+  const R = S.replay;
+  const first = S.weeks[0], last = S.weeks.at(-1);
+  app.innerHTML = `
+    <section class="pad">
+      <h1>Look-back</h1>
+      <p class="muted small">Every finished game from ${weekLabel(meta, first).split(' - ')[0]} to ${weekLabel(meta, last).split(' - ').at(-1)} was replayed with only the games before it, so the app never saw the result. Its picks were then checked against the box score. Lines for those games are the app's own estimates (the player's recent median), because real FanDuel lines are only saved from ${S.saved_weeks.length ? weekLabel(meta, S.saved_weeks[0]) : 'this week'} on. Updated ${ago(S.generated)}.</p>
+    </section>
+    <nav class="tabs">${LB_TABS.map(([k, l]) => `<a href="#/lookback/${k}" class="${k === tab ? 'on' : ''}">${l}</a>`).join('')}</nav>
+    <section id="tab" class="pad"></section>`;
+  const el = $('#tab');
+  if (tab === 'weeks') return lbWeeks(el, S, meta, Number(week) || last);
+  if (tab === 'learned') return lbLearned(el, S);
+  if (tab === 'cards') return lbCards(el, S, meta);
+  lbSummary(el, S, meta);
+}
+
+function lbSummary(el, S, meta) {
+  const R = S.replay;
+  const tile = (label, r, sub) => `<div><small>${label}</small><b>${r && r.n ? pct(r.rate) : '-'}</b><small>${r && r.n ? `${r.hits} of ${r.n}${r.exp != null ? ` · app said ${pct(r.exp)}` : ''}` : ''}${sub ? ` · ${sub}` : ''}</small></div>`;
+  const statRows = Object.entries(R.by_stat).map(([k, v]) => `<tr><td>${STAT[k]}</td><td>${rateCell(v.top)}</td><td>${rateCell(v.Over)} <span class="muted small">said ${saidCell(v.Over)}</span></td><td>${rateCell(v.Under)} <span class="muted small">said ${saidCell(v.Under)}</span></td></tr>`).join('');
+  const calRow = c => `<tr><td>${pct(c.lo)}-${pct(c.hi)}</td><td>${c.n}</td><td>${pct(c.exp)}</td><td><b>${pct(c.rate)}</b></td><td class="wbar">${meter(c.rate, c.exp)}</td></tr>`;
+  const why = list => list.map(x => `<tr><td>${esc(x.label)}</td><td>${x.n}</td><td><b>${pct(x.share)}</b></td><td class="wbar">${meter(x.share)}</td></tr>`).join('');
+  const T = S.td, ST = S.streaks;
+  const lw = S.learning;
+  el.innerHTML = `
+    ${S.saved ? `<h3>Saved picks with real FanDuel lines</h3><div class="nums wide lbt">${tile('Top 20 picks', S.saved.top)}${tile('All picks', S.saved.all)}</div>` : ''}
+    <h3>Replayed picks (Top 20 tab of each game)</h3>
+    <div class="nums wide lbt">
+      ${tile('Top 20 picks', R.top)}
+      ${tile('Best 5 per team', R.top5)}
+      ${tile('High tier (70%+)', R.by_tier_top.High)}
+      ${tile('Medium tier (60-69%)', R.by_tier_top.Medium)}
+      ${tile('Every prop, best side', R.all)}
+      ${tile('Anytime TD, top 3 per game', T.top3)}
+    </div>
+    <p class="small muted">Break-even at the usual -110 price is 52.4%. Picks where the player did not play are left out (books void them): ${R.top.void} of the Top 20 picks.</p>
+
+    <h3>Did the chances hold up?</h3>
+    <p class="small muted">Each band groups picks by the chance the app gave them. The bar is how often they actually hit; the white tick is what the app said. Bar short of the tick = the app was too confident there.</p>
+    <div class="scroll"><table class="grid lb"><thead><tr><th>App's chance</th><th>Picks</th><th>App said</th><th>Hit</th><th></th></tr></thead><tbody>${R.calib.map(calRow).join('')}</tbody></table></div>
+
+    <h3>By prop type</h3>
+    <div class="scroll"><table class="grid lb"><thead><tr><th>Prop</th><th>Top 20 picks</th><th>Overs (all)</th><th>Unders (all)</th></tr></thead><tbody>${statRows}</tbody></table></div>
+
+    <h3>Week by week (Top 20 picks)</h3>
+    <div class="scroll"><table class="grid lb"><thead><tr><th>Games</th><th>Top 20 picks</th><th>App said</th><th>High tier</th><th>Every prop</th></tr></thead><tbody>
+      ${R.by_week.map(w => `<tr><td><a href="#/lookback/weeks/${w.w}">${weekLabel(meta, w.w)}</a></td><td>${rateCell(w.top)}</td><td>${saidCell(w.top)}</td><td>${rateCell(w.high)}</td><td>${rateCell(w.all)}</td></tr>`).join('')}</tbody></table></div>
+
+    <h3>Why picks missed</h3>
+    <p class="small muted">The main reason for each miss, from the box score compared with the player's usual game. "Usage changed" = fewer targets, carries or attempts than normal (or more, on an Under).</p>
+    <div class="scroll"><table class="grid lb"><thead><tr><th>Reason</th><th>Misses</th><th>Share</th><th></th></tr></thead><tbody>${why(R.reasons.miss)}</tbody></table></div>
+    <h3>Why picks hit</h3>
+    <div class="scroll"><table class="grid lb"><thead><tr><th>Reason</th><th>Hits</th><th>Share</th><th></th></tr></thead><tbody>${why(R.reasons.hit)}</tbody></table></div>
+
+    <h3>Anytime TD: chance vs reality</h3>
+    <div class="scroll"><table class="grid lb"><thead><tr><th>App's chance</th><th>Players</th><th>App said</th><th>Scored</th><th></th></tr></thead><tbody>${T.calib.map(calRow).join('')}</tbody></table></div>
+
+    <h3>Streaks: did they keep going?</h3>
+    <p class="small muted">How often a 3+ game streak cleared its alt line (the streak's lowest game) again the next week.</p>
+    <div class="scroll"><table class="grid lb"><thead><tr><th>Streak</th><th>Next game hit</th><th>App said</th></tr></thead><tbody>
+      ${[...ST.by_len, ...ST.by_grade].map(x => `<tr><td>${x.label}</td><td>${rateCell(x)}</td><td>${saidCell(x)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small"><a href="#/lookback/learned">What the app learned from this ›</a> ${lw.active ? '<span class="muted">(learning is on)</span>' : ''}</p>`;
+}
+
+async function lbWeeks(el, S, meta, w) {
+  const W = await get(`lookback/week_${w}.json`);
+  const f = store.get('lbFilter', { set: 'top', stat: 'all', res: 'all' });
+  const sel = (id, opts, cur) => `<select data-lb="${id}">${opts.map(([v, l]) => `<option value="${v}" ${String(v) === String(cur) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+  let rows = (W.saved && W.saved.length && f.set !== 'all' ? W.saved : W.props);
+  const savedMode = rows === W.saved;
+  if (f.set === 'top') rows = rows.filter(x => x.top);
+  if (f.stat !== 'all') rows = rows.filter(x => x.stat === f.stat);
+  if (f.res !== 'all') rows = rows.filter(x => x.res === f.res);
+  const games = [...new Set(rows.map(x => x.gid))];
+  const graded = rows.filter(x => x.res === 'hit' || x.res === 'miss');
+  const hits = graded.filter(x => x.res === 'hit').length;
+  const resBadge = x => x.res === 'hit' ? '<span class="badge res-hit">HIT</span>' : x.res === 'miss' ? '<span class="badge res-miss">MISS</span>' : x.res === 'push' ? '<span class="badge">PUSH</span>' : '<span class="badge">DNP</span>';
+  el.innerHTML = `
+    <div class="filters tvf">
+      <label>Games ${sel('w', S.week_files.map(x => [x, weekLabel(meta, x)]), w)}</label>
+      <label>Picks ${sel('set', [['top', 'Top 20 per game'], ['all', 'Every prop']], f.set)}</label>
+      <label>Prop ${sel('stat', [['all', 'All'], ...Object.entries(STAT)], f.stat)}</label>
+      <label>Result ${sel('res', [['all', 'All'], ['hit', 'Hits'], ['miss', 'Misses'], ['void', 'Did not play']], f.res)}</label>
+    </div>
+    <p class="small"><b>${graded.length ? pct(hits / graded.length) : '-'}</b> hit (${hits} of ${graded.length})${savedMode ? ' · <span class="fd">saved before kickoff with FanDuel lines</span>' : ' · lines are the app\'s estimates'}</p>
+    ${games.map(gid => {
+      const g = rows.filter(x => x.gid === gid).sort((a, b) => b.p - a.p);
+      const [, , a, h] = gid.split('_');
+      return `<h3>${a} @ ${h}</h3><div class="lbrows">${g.map(x => `
+        <div class="lbrow ${x.res}">
+          <div class="r1"><div class="who"><b>${esc(x.player)}</b> <span class="muted small">${x.team} ${x.role || x.pos}</span></div>${resBadge(x)}</div>
+          <div class="small">${STAT[x.stat]} <b>${x.side} ${x.line}</b> · app ${pct(x.p)} ${tier(x.p)} · actual <b>${x.actual ?? '-'}</b></div>
+          ${(x.notes || []).length ? `<div class="small muted">${x.notes.map(esc).join(' · ')}</div>` : ''}
+        </div>`).join('')}</div>`;
+    }).join('') || '<p class="muted">Nothing for this filter.</p>'}`;
+  el.querySelectorAll('[data-lb]').forEach(s => s.addEventListener('change', () => {
+    if (s.dataset.lb === 'w') { location.hash = `#/lookback/weeks/${s.value}`; return; }
+    store.set('lbFilter', { ...f, [s.dataset.lb]: s.value });
+    setTimeout(() => lbWeeks(el, S, meta, w));
+  }));
+}
+
+function lbLearned(el, S) {
+  const L = S.learning;
+  const on = store.get('useLearn', true);
+  const shrink = Math.round(-L.slope * 100);
+  const eff = L.effects.filter(e => Math.abs(e.over_pts) >= 0.01).sort((a, b) => Math.abs(b.over_pts) - Math.abs(a.over_pts));
+  el.innerHTML = `
+    <h3>Learning is ${L.active ? (on ? '<span class="pos">on</span>' : 'available but switched off on this device') : '<span class="neg">not used yet</span>'}</h3>
+    <p class="small">${L.active
+      ? `It was tested the fair way: for each week from ${L.weeks_tested[0]} on, it learned only from the weeks before and then predicted that week. With the correction the chances were more accurate (accuracy score ${L.brier_learned} vs ${L.brier_raw}, lower is better) and the side it favoured hit ${pct(L.pick_learned, 1)} of the time vs ${pct(L.pick_raw, 1)} without it.`
+      : `In the week-by-week test the correction did not beat the plain model${L.brier_raw ? ` (accuracy score ${L.brier_learned} vs ${L.brier_raw}, lower is better)` : ''}, so game pages use the plain model. It re-checks after every week.`}
+      Each prop's correction is capped at ${Math.round(L.cap * 100)} points and shows as "Look-back learning" in the prop's details.</p>
+    ${L.active ? `<label class="small"><input type="checkbox" id="useLearn" ${on ? 'checked' : ''}> Use look-back learning on game pages (this device)</label>` : ''}
+
+    <h3>What it changed</h3>
+    <ul class="small">
+      ${shrink > 0 ? `<li><b>The app was a little too sure of itself.</b> Its chances now get pulled about ${shrink}% of the way back toward 50/50 before the corrections below.</li>` : shrink < 0 ? `<li><b>The app was too cautious.</b> Its chances now get pushed about ${-shrink}% further from 50/50.</li>` : ''}
+      ${eff.map(e => `<li>${esc(e.label)}: <b>${e.over_pts > 0 ? 'Overs' : 'Unders'} +${(Math.abs(e.over_pts) * 100).toFixed(1)} pts</b>, ${e.over_pts > 0 ? 'Unders' : 'Overs'} -${(Math.abs(e.over_pts) * 100).toFixed(1)} pts</li>`).join('')}
+    </ul>
+    <p class="small muted">Learned from ${L.n_train} graded props. Small effects (under 1 point) are left out of this list.</p>
+
+    <h3>Lessons from the results</h3>
+    ${S.lessons.length ? `<ul class="small">${S.lessons.map(l => `<li class="${l.diff > 0 ? 'pos' : 'neg'}"><span style="color:var(--text)">${esc(l.text)}</span></li>`).join('')}</ul>` : '<p class="small muted">No situation stands out clearly from the normal ups and downs yet.</p>'}
+    <p class="small muted">Only situations with 40+ picks and a gap too big to be luck (about 2 standard errors) are listed.</p>
+
+    <h3>Every situation</h3>
+    <div class="scroll"><table class="grid lb"><thead><tr><th>Situation</th><th>Picks</th><th>App said</th><th>Hit</th><th>Gap (pts)</th></tr></thead><tbody>
+      ${S.segments.map(t => `<tr><td>${esc(t.name)}</td><td>${t.n}</td><td>${pct(t.exp)}</td><td><b>${pct(t.rate)}</b></td><td>${diffCell(t)}</td></tr>`).join('')}</tbody></table></div>`;
+  $('#useLearn', el)?.addEventListener('change', e => store.set('useLearn', e.target.checked));
+}
+
+async function lbCards(el, S, meta) {
+  if (!S.cards) { el.innerHTML = '<p class="muted">No game cards loaded yet.</p>'; return; }
+  const C = S.cards;
+  const weeks = [...new Set(S.week_files)];
+  const all = (await Promise.all(weeks.map(w => get(`lookback/week_${w}.json`)))).flatMap(W => W.cards || []);
+  const bySrc = {};
+  all.forEach(x => (bySrc[x.source] ||= []).push(x));
+  el.innerHTML = `
+    <p class="small">Your hand-built game cards, graded against the box score: <b>${pct(C.all.rate)}</b> hit (${C.all.hits} of ${C.all.n})${C.all.exp != null ? `, the cards said ${pct(C.all.exp)} on average` : ''}.</p>
+    <div class="scroll"><table class="grid lb"><thead><tr><th>Prop</th><th>Hit</th><th>Card said</th></tr></thead><tbody>
+      ${Object.entries(C.by_stat).filter(([, v]) => v.n).map(([k, v]) => `<tr><td>${STAT[k]}</td><td>${rateCell(v)}</td><td>${saidCell(v)}</td></tr>`).join('')}</tbody></table></div>
+    ${Object.entries(bySrc).map(([src, rs]) => {
+      const h = rs.filter(x => x.res === 'hit').length, n = rs.filter(x => x.res === 'hit' || x.res === 'miss').length;
+      return `<h3>${esc(src.replaceAll('_', ' '))} <span class="muted small">${h} of ${n}</span></h3><div class="lbrows">${rs.map(x => `
+        <div class="lbrow ${x.res}"><div class="r1"><div class="who"><b>${esc(x.player)}</b> <span class="muted small">${x.team}</span></div><span class="badge res-${x.res}">${x.res.toUpperCase()}</span></div>
+        <div class="small">${STAT[x.stat]} <b>${x.side} ${x.line}</b>${x.p != null ? ` · card ${pct(x.p)}` : ''}${x.odds ? ` · ${fmtOdds(x.odds)}` : ''} · actual <b>${x.actual ?? '-'}</b></div>
+        ${(x.notes || []).length ? `<div class="small muted">${x.notes.map(esc).join(' · ')}</div>` : ''}</div>`).join('')}</div>`;
+    }).join('')}`;
 }
 
 updateParlayCount();
