@@ -11,7 +11,7 @@ Every prop card lets you type the real line and price; Final %, fair odds, edge 
 
 ## Look-back (how past picks did)
 
-The **Look-back** page replays every finished week: the models are rebuilt with only the games before that week, the app's picks are recorded exactly as the game page would have shown them, and each pick is graded against the box score. It shows hit rates by prop type, tier and week, whether the chances held up, the likely reason each pick hit or missed (usage, efficiency, limited snaps, close call, blowout), Anytime TD and streak accuracy, and your own game cards (`state/cards/`).
+The **Look-back** page replays every finished game, adding each one on the first update after nflverse posts its box score (usually the morning after it's played), so a week fills in game by game and games not yet played never show: the models are rebuilt with only the games before that week, the app's picks are recorded exactly as the game page would have shown them, and each pick is graded against the box score. It shows hit rates by prop type, tier and week, whether the chances held up, the likely reason each pick hit or missed (usage, efficiency, limited snaps, close call, blowout), Anytime TD and streak accuracy, and your own game cards (`state/cards/`).
 
 It also **learns**: a small correction (at most 6 points) fitted on the graded picks, switched on only while a week-by-week test (learn from earlier weeks, predict the next) shows it beats the plain model. It appears as "Look-back learning" in each prop's details and can be turned off on the What it learned tab.
 

@@ -99,3 +99,22 @@ def test_build_weather_priority():
     assert b.weather('g1')['weather'] == 'rain' and b.weather('g1')['wx_source'] == 'hand'
     assert b.weather('g2')['weather'] == 'wind' and b.weather('g2')['wx_source'] == 'forecast'
     assert b.weather('g3')['weather'] is None
+
+
+def test_lookback_only_counts_games_with_posted_box_scores(tmp_path):
+    """A week fills in game by game: a game counts once it has a final score and its stats are posted."""
+    from types import SimpleNamespace
+    import pandas as pd
+    from pipeline.lookback import Actuals
+    games = pd.DataFrame(dict(season=2026, week=15, game_id=['2026_15_SF_LAC', '2026_15_SEA_PHI', '2026_15_NE_KC'],
+                              home_team=['LAC', 'PHI', 'KC'], away_team=['SF', 'SEA', 'NE'],
+                              home_score=[21, 17, None], away_score=[31, 20, None], roof='outdoors', temp=40, wind=5))
+    # SF@LAC has box scores; SEA@PHI is final but nflverse has not posted its stats yet; NE@KC not played
+    D = pd.DataFrame(dict(season=2026, week=15, game_id='2026_15_SF_LAC', player_id='p1', player='A Player', team='SF',
+                          receptions=5.0, snap_pct=0.8), index=[0])
+    pd.DataFrame(columns=['game_type', 'offense_snaps', 'player', 'team', 'week', 'offense_pct']).to_csv(tmp_path / 'snap_counts_2026.csv', index=False)
+    A = Actuals(SimpleNamespace(D=D, games=games, CUR=2026, dl=str(tmp_path)))
+    assert A.done == {'2026_15_SF_LAC'}
+    assert A.played_weeks == [15]
+    assert A.week_games[15] == (1, 3)
+    assert A.gid_of[(15, 'SF')] == '2026_15_SF_LAC'

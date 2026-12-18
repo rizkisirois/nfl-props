@@ -488,7 +488,7 @@ function helpPage() {
     <p><b>Tier</b>: High = 70%+ chance, Medium = 60-69%, Low = under 60%. When a FanDuel price is loaded (or you type one), the row also shows the edge: the model's chance minus the chance the price implies.</p>
     <p><b>Guardrails</b>: no Unders when a player's role just grew (usage jump or a teammate at his position is out). A Role Estimate that flips against both models is flagged.</p>
     <p><b>Lines</b>: FanDuel when the odds feed is on; otherwise an estimate from the player's last-10 median. Type the real line and price in any card; it's saved on this device only.</p>
-    <p><b>Look-back</b>: every finished week is replayed with only the games before it, and the app's picks are checked against what happened, with the likely reason each one hit or missed. A small learned correction (at most 6 points) is added to Final only while it proves more accurate than the plain model on weeks it had not seen.</p>
+    <p><b>Look-back</b>: every finished game is replayed with only the games before its week, and is added the morning after it's played (once nflverse posts the box scores); and the app's picks are checked against what happened, with the likely reason each one hit or missed. A small learned correction (at most 6 points) is added to Final only while it proves more accurate than the plain model on weeks it had not seen.</p>
     <p><b>Data</b>: nflverse stats, snaps, play-by-play and injury reports, refreshed automatically several times a day.</p>
     <p><b>Add to your phone</b>: in Safari tap Share → Add to Home Screen; in Chrome tap ⋮ → Add to Home screen.</p>
   </section>`;
@@ -507,6 +507,12 @@ function weekLabel(meta, w) {
   return ds.length ? `${shortDate(ds[0])}${ds.at(-1) !== ds[0] ? ` - ${shortDate(ds.at(-1))}` : ''}` : `Week ${w}`;
 }
 
+// "1 of 16 games so far" while a week is still being played (games are graded the morning after they finish)
+function soFar(S, w) {
+  const g = (S.week_games || {})[w];
+  return g && g[0] < g[1] ? `${g[0]} of ${g[1]} games so far` : '';
+}
+
 async function lookbackPage(tab = 'summary', week) {
   const [S, meta] = await Promise.all([get('lookback/summary.json'), get('meta.json')]);
   DATES = (meta.dates || {})[meta.season] || {};
@@ -515,7 +521,7 @@ async function lookbackPage(tab = 'summary', week) {
   app.innerHTML = `
     <section class="pad">
       <h1>Look-back</h1>
-      <p class="muted small">Every finished game from ${weekLabel(meta, first).split(' - ')[0]} to ${weekLabel(meta, last).split(' - ').at(-1)} was replayed with only the games before it, so the app never saw the result. Its picks were then checked against the box score. Lines for those games are the app's own estimates (the player's recent median), because real FanDuel lines are only saved from ${S.saved_weeks.length ? weekLabel(meta, S.saved_weeks[0]) : 'this week'} on. Updated ${ago(S.generated)}.</p>
+      <p class="muted small">Every finished game (added the morning after it's played) from ${weekLabel(meta, first).split(' - ')[0]} to ${weekLabel(meta, last).split(' - ').at(-1)} was replayed with only the games before it, so the app never saw the result. Its picks were then checked against the box score. Lines for those games are the app's own estimates (the player's recent median), because real FanDuel lines are only saved from ${S.saved_weeks.length ? weekLabel(meta, S.saved_weeks[0]) : 'this week'} on. Updated ${ago(S.generated)}.</p>
     </section>
     <nav class="tabs">${LB_TABS.map(([k, l]) => `<a href="#/lookback/${k}" class="${k === tab ? 'on' : ''}">${l}</a>`).join('')}</nav>
     <section id="tab" class="pad"></section>`;
@@ -556,7 +562,7 @@ function lbSummary(el, S, meta) {
 
     <h3>Week by week (Top 20 picks)</h3>
     <div class="scroll"><table class="grid lb"><thead><tr><th>Games</th><th>Top 20 picks</th><th>App said</th><th>High tier</th><th>Every prop</th></tr></thead><tbody>
-      ${R.by_week.map(w => `<tr><td><a href="#/lookback/weeks/${w.w}">${weekLabel(meta, w.w)}</a></td><td>${rateCell(w.top)}</td><td>${saidCell(w.top)}</td><td>${rateCell(w.high)}</td><td>${rateCell(w.all)}</td></tr>`).join('')}</tbody></table></div>
+      ${R.by_week.map(w => `<tr><td><a href="#/lookback/weeks/${w.w}">${weekLabel(meta, w.w)}</a>${soFar(S, w.w) ? `<br><span class="muted small">${soFar(S, w.w)}</span>` : ''}</td><td>${rateCell(w.top)}</td><td>${saidCell(w.top)}</td><td>${rateCell(w.high)}</td><td>${rateCell(w.all)}</td></tr>`).join('')}</tbody></table></div>
 
     <h3>Why picks missed</h3>
     <p class="small muted">The main reason for each miss, from the box score compared with the player's usual game. "Usage changed" = fewer targets, carries or attempts than normal (or more, on an Under).</p>
@@ -589,11 +595,12 @@ async function lbWeeks(el, S, meta, w) {
   const resBadge = x => x.res === 'hit' ? '<span class="badge res-hit">HIT</span>' : x.res === 'miss' ? '<span class="badge res-miss">MISS</span>' : x.res === 'push' ? '<span class="badge">PUSH</span>' : '<span class="badge">DNP</span>';
   el.innerHTML = `
     <div class="filters tvf">
-      <label>Games ${sel('w', S.week_files.map(x => [x, weekLabel(meta, x)]), w)}</label>
+      <label>Games ${sel('w', S.week_files.map(x => [x, weekLabel(meta, x) + (soFar(S, x) ? ` (${soFar(S, x)})` : '')]), w)}</label>
       <label>Picks ${sel('set', [['top', 'Top 20 per game'], ['all', 'Every prop']], f.set)}</label>
       <label>Prop ${sel('stat', [['all', 'All'], ...Object.entries(STAT)], f.stat)}</label>
       <label>Result ${sel('res', [['all', 'All'], ['hit', 'Hits'], ['miss', 'Misses'], ['void', 'Did not play']], f.res)}</label>
     </div>
+    ${soFar(S, w) ? `<p class="small muted">${soFar(S, w)}: each game is added the morning after it's played, once the box scores are out.</p>` : ''}
     <p class="small"><b>${graded.length ? pct(hits / graded.length) : '-'}</b> hit (${hits} of ${graded.length})${savedMode ? ' · <span class="fd">saved before kickoff with FanDuel lines</span>' : ' · lines are the app\'s estimates'}</p>
     ${games.map(gid => {
       const g = rows.filter(x => x.gid === gid).sort((a, b) => b.p - a.p);
