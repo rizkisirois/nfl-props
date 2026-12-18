@@ -5,7 +5,7 @@ A free web app (works on phone and computer) that runs R's NFL player-prop model
 - **Top 15** best legs, plus one tab per prop type (passing, rushing, receiving yards, receptions) with the top plays and the ones checked but not played
 - **Anytime & First TD**, **Streaks** (3+ straight games, floor-anchored alt lines), **1st Quarter** props
 - **Matchup** (what each defense allows to each depth role vs offenses faced vs league), **Injuries & Weather**
-- **Player pages** (game logs, quarter splits, roles, streaks), **Defense pages**, and a **Parlay builder**
+- **Player pages** (game logs, quarter splits, roles, streaks), **Defense pages**, and a **Parlay Builder** (every prop with a 65%+ chance this week, filtered by team and prop type, including Anytime TD)
 
 Every prop card lets you type the real line and price; Final %, fair odds, edge and BET / LEAN / PASS update instantly. Your edits stay on your own device.
 

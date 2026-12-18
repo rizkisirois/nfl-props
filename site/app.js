@@ -455,16 +455,75 @@ function addLeg(l) {
   cur.push(l);
   setLegs(cur);
 }
-function parlayPage() {
+// The Parlay Builder lists every prop this week the model gives MIN_PARLAY or better, across all games,
+// filtered by team and prop type; tap + Add to put a leg in your parlay below.
+const MIN_PARLAY = 0.65;
+const PB_PROPS = [['passing_yards', 'Pass Yds'], ['rushing_yards', 'Rush Yds'], ['receiving_yards', 'Rec Yds'], ['receptions', 'Receptions'], ['anytime_td', 'Anytime TD']];
+async function parlayPage() {
+  const [meta, games] = await Promise.all([get('meta.json'), get('games.json')]);
+  const full = await Promise.all(games.map(x => get(`game/${x.game_id}.json`).catch(() => null)));
+  const learn = store.get('useLearn', true);
+  const cands = [];
+  for (const g of full.filter(Boolean)) {
+    const game = `${g.away} @ ${g.home}`, wx = weatherOf(g);
+    for (const k of g.props) {
+      const m = g.models[k];
+      const s = best(m, { weather: wx, ov: getOv(g.game_id, k), learn });
+      if (s.guard) continue;
+      cands.push({ g, game, team: m.team, stat: m.stat, p: s.final, who: m.role || m.pos, status: m.status, what: `${STAT[m.stat]} ${s.side.toUpperCase()} ${s.line}`, leg: legFor(g, m, s) });
+    }
+    for (const t of g.td || []) {
+      cands.push({ g, game, team: t.team, stat: 'anytime_td', p: t.p_any, who: t.pos, what: 'Anytime TD',
+        leg: { gid: g.game_id, game, pid: t.pid, player: t.player, team: t.team, stat: 'anytime_td', side: 'Yes', p: t.p_any, label: `${t.player} anytime TD` } });
+    }
+  }
+  cands.sort((a, b) => b.p - a.p);
+  const allProps = PB_PROPS.map(x => x[0]);
+  let picked = store.get('pbProps', allProps).filter(k => allProps.includes(k));
+  if (!picked.length) picked = allProps;
+  const team = store.get('pbTeam', 'all');
+  const teamOk = c => team === 'all' || (team.startsWith('g:') ? c.g.game_id === team.slice(2) : c.team === team);
+  const pool = cands.filter(c => picked.includes(c.stat) && teamOk(c));
+  const shown = pool.filter(c => c.p >= MIN_PARLAY);
+  // A prop type with nothing at 65%+ (often Anytime TD) shows its three closest picks instead, marked as under 65%.
+  const near = picked.filter(k => !shown.some(c => c.stat === k)).flatMap(k => pool.filter(c => c.stat === k).slice(0, 3));
+  const listed = [...shown, ...near];
+  const allOn = picked.length === allProps.length;
   const L = legs();
+  const inParlay = c => L.some(l => l.gid === c.leg.gid && l.label === c.leg.label);
+  const teams = [...new Set(full.filter(Boolean).flatMap(g => [g.away, g.home]))].sort();
   const odds = store.get('parlay_odds', '');
   const r = L.length ? parlay(L) : null;
   const imp = implied(odds);
+  const notIn = shown.filter(c => !inParlay(c));
+  const card = (c, i) => `<article class="row pb">
+      <div class="r1"><span class="rank">${i + 1}</span>
+        <div class="who"><b>${esc(c.leg.player)}</b> <span class="muted small">${c.team} ${c.who || ''}</span>${c.status ? `<span class="tag">${esc(c.status)}</span>` : ''}</div>
+        ${tierBadge(c.p)}</div>
+      <div class="r2"><b>${esc(c.what)}</b> <span class="muted small">· ${esc(c.game)} · ${kickoff(c.g.kickoff)}</span></div>
+      <div class="r3">${inParlay(c) ? '<span class="muted small">✓ In your parlay</span>' : `<button class="link" data-pbadd="${i}">+ Add to parlay</button>`} · <a class="small" href="#/game/${c.g.game_id}/${c.stat === 'anytime_td' ? 'td' : 'props'}">Game page</a></div>
+    </article>`;
   app.innerHTML = `<section class="pad">
-    <h1>Parlay builder</h1>
-    <p class="small muted">Add legs with "+ Parlay" on any prop. Legs multiply as independent; known pairs (both lead backs, both WR1s in one game) get the measured adjustment.</p>
+    <h1>Parlay Builder</h1>
+    <p class="small muted">Every player prop this week with a ${pct(MIN_PARLAY)} or better chance to hit, best side of each line. Pick a team and the prop types you want, then tap + Add.</p>
+    ${L.length ? `<p class="small"><a href="#" id="tolegs">Your parlay: ${L.length} leg${L.length === 1 ? '' : 's'}, ${pct(r.adj, 1)} chance ↓</a></p>` : ''}
+  </section>
+  <div class="filters">
+    <label>Team <select id="pbteam"><option value="all">All teams</option>
+      <optgroup label="Both teams in a game">${full.filter(Boolean).map(g => `<option value="g:${g.game_id}" ${team === 'g:' + g.game_id ? 'selected' : ''}>${g.away} @ ${g.home}</option>`).join('')}</optgroup>
+      <optgroup label="One team">${teams.map(t => `<option ${t === team ? 'selected' : ''}>${t}</option>`).join('')}</optgroup></select></label>
+  </div>
+  <div class="filters"><button data-pb="all" class="${allOn ? 'on' : ''}">All props</button>${PB_PROPS.map(([k, l]) => `<button data-pb="${k}" class="${!allOn && picked.includes(k) ? 'on' : ''}">${l}</button>`).join('')}</div>
+  <div class="list1">
+    <p class="small muted">${shown.length} prop${shown.length === 1 ? '' : 's'} at ${pct(MIN_PARLAY)}+${notIn.length > 1 ? ` · <button class="link" id="addall">+ Add all ${notIn.length}</button>` : ''}</p>
+    ${shown.map(card).join('') || `<p class="muted">Nothing at ${pct(MIN_PARLAY)} or better for this team and prop type.</p>`}
+    ${near.length ? `<h3>Closest picks under ${pct(MIN_PARLAY)}</h3><p class="small muted">No ${[...new Set(near.map(c => c.stat))].map(k => PB_PROPS.find(x => x[0] === k)[1]).join(' or ')} prop reaches ${pct(MIN_PARLAY)} for this filter, so here are the nearest ones.</p>${near.map((c, i) => card(c, shown.length + i)).join('')}` : ''}
+  </div>
+  <section class="pad">
+    <h2 id="legs">Your parlay${L.length ? ` <span class="muted small">${L.length} leg${L.length === 1 ? '' : 's'}</span>` : ''}</h2>
+    <p class="small muted">Legs multiply as independent; known pairs (both lead backs, both WR1s in one game) get the measured adjustment.</p>
     <div class="list">${L.map((l, i) => `<div class="leg"><div><b>${esc(l.label)}</b><div class="muted small">${esc(l.game)}</div></div>
-      <label>Chance <input type="number" step="0.1" data-i="${i}" value="${(l.p * 100).toFixed(1)}">%</label><button class="link" data-del="${i}">Remove</button></div>`).join('') || '<p class="muted">No legs yet.</p>'}</div>
+      <label>Chance <input type="number" step="0.1" data-i="${i}" value="${(l.p * 100).toFixed(1)}">%</label><button class="link" data-del="${i}">Remove</button></div>`).join('') || '<p class="muted">No legs yet. Tap + Add on a prop above.</p>'}</div>
     ${r ? `<div class="nums wide">
       <div><small>Independent</small><b>${pct(r.indep, 1)}</b></div>
       <div><small>Adjusted</small><b>${pct(r.adj, 1)}</b></div>
@@ -474,10 +533,22 @@ function parlayPage() {
       ${r.notes.length ? `<ul class="small">${[...new Set(r.notes)].map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
       <button id="clear" class="link">Clear all legs</button>` : ''}
   </section>`;
-  app.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => { const x = legs(); x.splice(+b.dataset.del, 1); setLegs(x); setTimeout(parlayPage); }));
-  app.querySelectorAll('[data-i]').forEach(b => b.addEventListener('change', () => { const x = legs(); x[+b.dataset.i].p = Math.max(0.01, Math.min(0.99, b.value / 100)); setLegs(x); setTimeout(parlayPage); }));
-  $('#podds')?.addEventListener('change', e => { store.set('parlay_odds', e.target.value); setTimeout(parlayPage); });
-  $('#clear')?.addEventListener('click', () => { setLegs([]); setTimeout(parlayPage); });
+  const redraw = () => { const y = window.scrollY; parlayPage().then(() => window.scrollTo(0, y)); };
+  $('#tolegs')?.addEventListener('click', e => { e.preventDefault(); $('#legs').scrollIntoView({ behavior: 'smooth' }); });
+  $('#pbteam').addEventListener('change', e => { store.set('pbTeam', e.target.value); redraw(); });
+  app.querySelectorAll('[data-pb]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.pb;
+    // "All props" turns every type on; with all on, tapping one type shows just that type; otherwise each tap toggles.
+    let next = k === 'all' ? allProps : allOn ? [k] : picked.includes(k) ? picked.filter(x => x !== k) : [...picked, k];
+    if (!next.length) next = allProps;
+    store.set('pbProps', next); redraw();
+  }));
+  app.querySelectorAll('[data-pbadd]').forEach(b => b.addEventListener('click', () => { addLeg(listed[+b.dataset.pbadd].leg); redraw(); }));
+  $('#addall')?.addEventListener('click', () => { notIn.forEach(c => addLeg(c.leg)); redraw(); });
+  app.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => { const x = legs(); x.splice(+b.dataset.del, 1); setLegs(x); redraw(); }));
+  app.querySelectorAll('[data-i]').forEach(b => b.addEventListener('change', () => { const x = legs(); x[+b.dataset.i].p = Math.max(0.01, Math.min(0.99, b.value / 100)); setLegs(x); redraw(); }));
+  $('#podds')?.addEventListener('change', e => { store.set('parlay_odds', e.target.value); redraw(); });
+  $('#clear')?.addEventListener('click', () => { setLegs([]); redraw(); });
 }
 
 function helpPage() {
