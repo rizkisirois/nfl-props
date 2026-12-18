@@ -2,7 +2,7 @@
 "game_id":"2026_15_MIA_GB",
 "week":15,
 "kickoff":"2026-12-20 13:00",
-"weather":"clear",
+"weather":"wind",
 "props":[
 {
 "pid":"00-0033858",
@@ -1286,5 +1286,5 @@
 "guard":false
 }
 ],
-"saved":"2026-12-18T01:06+00:00"
+"saved":"2026-12-18T03:55+00:00"
 }
