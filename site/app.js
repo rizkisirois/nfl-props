@@ -481,8 +481,10 @@ async function parlayPage() {
   const allProps = PB_PROPS.map(x => x[0]);
   let picked = store.get('pbProps', allProps).filter(k => allProps.includes(k));
   if (!picked.length) picked = allProps;
-  const team = store.get('pbTeam', 'all');
-  const teamOk = c => team === 'all' || (team.startsWith('g:') ? c.g.game_id === team.slice(2) : c.team === team);
+  const teams = [...new Set(full.filter(Boolean).flatMap(g => [g.away, g.home]))];
+  // Teams you've tapped (any number, from any games); none tapped = all teams.
+  const myTeams = store.get('pbTeams', []).filter(t => teams.includes(t));
+  const teamOk = c => !myTeams.length || myTeams.includes(c.team);
   const pool = cands.filter(c => picked.includes(c.stat) && teamOk(c));
   const shown = pool.filter(c => c.p >= MIN_PARLAY);
   // A prop type with nothing at 65%+ (often Anytime TD) shows its three closest picks instead, marked as under 65%.
@@ -491,7 +493,6 @@ async function parlayPage() {
   const allOn = picked.length === allProps.length;
   const L = legs();
   const inParlay = c => L.some(l => l.gid === c.leg.gid && l.label === c.leg.label);
-  const teams = [...new Set(full.filter(Boolean).flatMap(g => [g.away, g.home]))].sort();
   const odds = store.get('parlay_odds', '');
   const r = L.length ? parlay(L) : null;
   const imp = implied(odds);
@@ -505,18 +506,16 @@ async function parlayPage() {
     </article>`;
   app.innerHTML = `<section class="pad">
     <h1>Parlay Builder</h1>
-    <p class="small muted">Every player prop this week with a ${pct(MIN_PARLAY)} or better chance to hit, best side of each line. Pick a team and the prop types you want, then tap + Add.</p>
+    <p class="small muted">Every player prop this week with a ${pct(MIN_PARLAY)} or better chance to hit, best side of each line. Tap the teams and prop types you want, then tap + Add.</p>
     ${L.length ? `<p class="small"><a href="#" id="tolegs">Your parlay: ${L.length} leg${L.length === 1 ? '' : 's'}, ${pct(r.adj, 1)} chance ↓</a></p>` : ''}
   </section>
-  <div class="filters">
-    <label>Team <select id="pbteam"><option value="all">All teams</option>
-      <optgroup label="Both teams in a game">${full.filter(Boolean).map(g => `<option value="g:${g.game_id}" ${team === 'g:' + g.game_id ? 'selected' : ''}>${g.away} @ ${g.home}</option>`).join('')}</optgroup>
-      <optgroup label="One team">${teams.map(t => `<option ${t === team ? 'selected' : ''}>${t}</option>`).join('')}</optgroup></select></label>
+  <div class="filters pbteams"><span class="flabel">Teams</span><button data-pbt="all" class="${myTeams.length ? '' : 'on'}">All teams</button>
+    ${full.filter(Boolean).map(g => `<span class="pbgame">${[g.away, g.home].map(t => `<button data-pbt="${t}" class="${myTeams.includes(t) ? 'on' : ''}">${t}</button>`).join('<i>@</i>')}</span>`).join('')}
   </div>
-  <div class="filters"><button data-pb="all" class="${allOn ? 'on' : ''}">All props</button>${PB_PROPS.map(([k, l]) => `<button data-pb="${k}" class="${!allOn && picked.includes(k) ? 'on' : ''}">${l}</button>`).join('')}</div>
+  <div class="filters"><span class="flabel">Props</span><button data-pb="all" class="${allOn ? 'on' : ''}">All props</button>${PB_PROPS.map(([k, l]) => `<button data-pb="${k}" class="${!allOn && picked.includes(k) ? 'on' : ''}">${l}</button>`).join('')}</div>
   <div class="list1">
     <p class="small muted">${shown.length} prop${shown.length === 1 ? '' : 's'} at ${pct(MIN_PARLAY)}+${notIn.length > 1 ? ` · <button class="link" id="addall">+ Add all ${notIn.length}</button>` : ''}</p>
-    ${shown.map(card).join('') || `<p class="muted">Nothing at ${pct(MIN_PARLAY)} or better for this team and prop type.</p>`}
+    ${shown.map(card).join('') || `<p class="muted">Nothing at ${pct(MIN_PARLAY)} or better for these teams and prop types.</p>`}
     ${near.length ? `<h3>Closest picks under ${pct(MIN_PARLAY)}</h3><p class="small muted">No ${[...new Set(near.map(c => c.stat))].map(k => PB_PROPS.find(x => x[0] === k)[1]).join(' or ')} prop reaches ${pct(MIN_PARLAY)} for this filter, so here are the nearest ones.</p>${near.map((c, i) => card(c, shown.length + i)).join('')}` : ''}
   </div>
   <section class="pad">
@@ -535,7 +534,10 @@ async function parlayPage() {
   </section>`;
   const redraw = () => { const y = window.scrollY; parlayPage().then(() => window.scrollTo(0, y)); };
   $('#tolegs')?.addEventListener('click', e => { e.preventDefault(); $('#legs').scrollIntoView({ behavior: 'smooth' }); });
-  $('#pbteam').addEventListener('change', e => { store.set('pbTeam', e.target.value); redraw(); });
+  app.querySelectorAll('[data-pbt]').forEach(b => b.addEventListener('click', () => {
+    const t = b.dataset.pbt;
+    store.set('pbTeams', t === 'all' ? [] : myTeams.includes(t) ? myTeams.filter(x => x !== t) : [...myTeams, t]); redraw();
+  }));
   app.querySelectorAll('[data-pb]').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.pb;
     // "All props" turns every type on; with all on, tapping one type shows just that type; otherwise each tap toggles.
