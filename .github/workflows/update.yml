@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       odds_game:
-        description: 'Optional: fetch FanDuel lines now for one game id, e.g. 2026_15_BAL_PIT (uses about 6 odds credits)'
+        description: 'Optional: fetch FanDuel lines now for one game id, e.g. 2026_15_BAL_PIT (uses about 5 odds credits)'
         required: false
         default: ''
   push:

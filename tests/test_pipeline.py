@@ -118,3 +118,31 @@ def test_lookback_only_counts_games_with_posted_box_scores(tmp_path):
     assert A.played_weeks == [15]
     assert A.week_games[15] == (1, 3)
     assert A.gid_of[(15, 'SF')] == '2026_15_SF_LAC'
+
+
+def test_odds_plan_paces_credits():
+    import datetime as dt
+    from pipeline.odds import plan, merge
+    t = dt.datetime(2026, 12, 18, 12, tzinfo=dt.timezone.utc)
+    up = {f'g{i}': t + dt.timedelta(hours=50 + i) for i in range(10)}
+    st = {'games': {}}
+    # not posted yet / never opened: always try (empty checks are free)
+    assert plan('g0', 50, {}, st, 300, up, t) == 'open'
+    assert plan('g0', 120, {}, st, 300, up, t) is None
+    assert plan('g0', 50, {'have': ['player_receptions']}, st, 300, up, t) == 'open'  # keeps looking for the rest
+    # plenty of credits: daily refresh and a final
+    op = {'opened': True, 'fetched': (t - dt.timedelta(hours=25)).isoformat()}
+    st = {'games': {g: dict(op) for g in up}}
+    assert plan('g0', 50, st['games']['g0'], st, 300, up, t) == 'refresh'
+    assert plan('g0', 3, st['games']['g0'], st, 300, up, t) == 'final'
+    assert plan('g0', 3, st['games']['g0'], st, 300, up, t) is None  # final decided once
+    # short on credits: no daily refresh, finals spread out (share 0.5 -> every other game)
+    st = {'games': {g: dict(op) for g in up}}
+    left, got = 25 + 20, []
+    for g in up:
+        got.append(plan(g, 3, st['games'][g], st, left, up, t))
+        left -= 4 if got[-1] == 'final' else 0
+    assert 'refresh' not in got and 4 <= got.count('final') <= 6
+    props, td = merge({'props': [{'player': 'A', 'stat': 'receptions', 'line': 1.5}], 'td': [{'player': 'A', 'anytime': 200}]},
+                      [{'player': 'A', 'stat': 'receptions', 'line': 2.5}], [])
+    assert props == [{'player': 'A', 'stat': 'receptions', 'line': 2.5}] and td == [{'player': 'A', 'anytime': 200}]
