@@ -47,12 +47,15 @@ REASON_TEXT = {
 
 
 # ---------------------------------------------------------------- replay one week
-def replay_week(data, pbp, week):
+def replay_week(data, pbp, week, only=None):
+    """only: game ids to replay (the finished ones); None replays every game of the week."""
     B = Builder(data, None, through_week=week - 1, pbp=pbp)
     if B.week != week:
         return None
     out = dict(props=[], streaks=[], td=[])
     for gid in B.week_games.sort_values(['gameday', 'gametime', 'game_id']).game_id.unique():
+        if only is not None and gid not in only:
+            continue
         g = B.game(gid)
         rows = [dict(x, w=week, gid=gid) for x in proposals(g, learn=False)]
         out['props'] += rows
@@ -77,6 +80,14 @@ class Actuals:
         for x in D[['player_id', 'player', 'team']].drop_duplicates().itertuples():
             self.names[norm_name(x.player)].append((x.player_id, x.team))
         G = E.games[E.games.season == E.CUR]
+        # a game counts as finished once it has a final score AND nflverse has posted its box scores (usually the
+        # morning after); games still to play, or played but not yet in the stats, are left out of the look-back
+        posted = set(D.game_id.dropna())
+        self.done = {g.game_id for g in G.itertuples() if pd.notna(g.home_score) and g.game_id in posted}
+        self.week_games = {int(w): (int(x.game_id.isin(self.done).sum()), len(x)) for w, x in G.groupby('week')}
+        self.gid_of = {}
+        for g in G.itertuples():
+            self.gid_of[(int(g.week), g.home_team)] = self.gid_of[(int(g.week), g.away_team)] = g.game_id
         self.margin, self.wx = {}, {}
         for g in G.itertuples():
             if pd.isna(g.home_score):
@@ -84,7 +95,7 @@ class Actuals:
             self.margin[(g.game_id, g.home_team)] = g.home_score - g.away_score
             self.margin[(g.game_id, g.away_team)] = g.away_score - g.home_score
             self.wx[g.game_id] = (g.roof, g.temp, g.wind)
-        self.played_weeks = sorted({int(w) for w in G[G.home_score.notna()].week})
+        self.played_weeks = sorted({int(w) for w in G[G.game_id.isin(self.done)].week})
         # players who were on the field but have no stats row (0 catches, 0 carries) still count as played
         sn = pd.read_csv(os.path.join(E.dl, f'snap_counts_{E.CUR}.csv'), low_memory=False)
         sn = sn[(sn.game_type == 'REG') & (sn.offense_snaps > 0)]
@@ -370,7 +381,7 @@ def load_saved(picks_dir, season, A):
     rows = []
     for f in sorted(glob.glob(os.path.join(picks_dir or '', str(season), '*.json'))):
         g = json.load(open(f))
-        if g.get('week') not in A.played_weeks:
+        if g.get('game_id') not in A.done:
             continue
         for x in g.get('props', []):
             rows.append(dict(x, w=g['week'], gid=g['game_id'], kind='saved', saved_at=g.get('saved')))
@@ -381,12 +392,13 @@ def load_cards(cards_dir, season, A):
     rows = []
     for f in sorted(glob.glob(os.path.join(cards_dir or '', f'{season}*.json'))):
         for x in json.load(open(f)):
-            if x['w'] not in A.played_weeks:
+            gid = A.gid_of.get((x['w'], x['team']))
+            if gid not in A.done:
                 continue
             pid = A.find(x['player'], x['team'])
             if pid is None:
                 continue
-            rows.append(dict(x, pid=pid, kind='card'))
+            rows.append(dict(x, pid=pid, gid=gid, kind='card'))
     return rows
 
 
@@ -421,13 +433,13 @@ def run(data, out, picks=None, cards=None, weeks=None):
     weeks = weeks or [w for w in A.played_weeks if w >= FIRST_WEEK]
     props, streaks, td = [], [], []
     for w in weeks:
-        rp = replay_week(data, pbp, w)
+        rp = replay_week(data, pbp, w, only=A.done)  # only games already finished
         if rp is None:
             continue
         props += [grade(dict(x, kind='replay'), A) for x in rp['props']]
         streaks += rp['streaks']
         td += rp['td']
-        print('week', w, len(rp['props']), 'props', len(rp['streaks']), 'streaks', len(rp['td']), 'td')
+        print('week', w, f'{A.week_games[w][0]} of {A.week_games[w][1]} games', len(rp['props']), 'props', len(rp['streaks']), 'streaks', len(rp['td']), 'td')
     saved = [grade(x, A) for x in load_saved(picks, E.CUR, A)]
     card_rows = [grade(x, A) for x in load_cards(cards, E.CUR, A)]
     shown = [x for x in props if not x['guard'] and x['p'] >= 0.5]  # a side under 50% (guardrail-forced) is not a pick
@@ -449,6 +461,8 @@ def run(data, out, picks=None, cards=None, weeks=None):
             saved=[slim(x) for x in saved if x['w'] == w], cards=[slim(x) for x in card_rows if x['w'] == w],
             streaks=[s for s in streaks if s['w'] == w], td=[t for t in td if t['w'] == w and t['rank'] <= 12]))
     summary['week_files'] = sorted({x['w'] for x in props + saved + card_rows})
+    # games finished and graded so far in each week, e.g. {"15": [1, 16]} while a week is still being played
+    summary['week_games'] = {str(w): list(A.week_games[w]) for w in summary['week_files']}
     write(os.path.join(d, 'summary.json'), summary)
     write(os.path.join(d, 'learn.json'), dict(active=lrn['active'], beta=lrn['beta']))
     print('look-back', summary['replay']['top'], 'learning active' if lrn['active'] else 'learning off',
