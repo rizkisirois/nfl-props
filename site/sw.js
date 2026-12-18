@@ -1,5 +1,5 @@
 // Offline support: app files are cached; data is always fetched fresh first, cached copy used when offline.
-const SHELL = 'shell-v4';
+const SHELL = 'shell-v5';
 const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'model.js', 'manifest.webmanifest', 'icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== SHELL && k !== 'data').map(k => caches.delete(k))))); self.clients.claim(); });
