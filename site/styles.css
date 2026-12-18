@@ -149,3 +149,9 @@ table.lb td.wbar { width: 40%; min-width: 120px; }
 .lbrow .r1 { display: flex; justify-content: space-between; gap: 0.5rem; }
 .badge.res-hit { background: var(--green); color: #000; }
 .badge.res-miss { background: var(--red); color: #fff; }
+
+/* ---------- Parlay Builder filters ---------- */
+.filters .flabel { font-size: 0.82rem; color: var(--muted); align-self: center; min-width: 3.2rem; }
+.pbgame { display: inline-flex; align-items: center; gap: 0.15rem; border: 1px dashed var(--line); border-radius: 16px; padding: 1px 2px; }
+.pbgame i { font-style: normal; font-size: 0.7rem; color: var(--muted); }
+.pbgame button { padding: 0.2rem 0.55rem; }
