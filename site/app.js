@@ -192,22 +192,9 @@ function legFor(g, m, s) {
 }
 
 // One prop as a simple row; tap it for the details and to type your own line / odds.
-function propRow(g, m, s, weeks, rank) {
-  const ov = getOv(g.game_id, m.key);
-  const oddsKey = s.side === 'Over' ? 'over' : 'under';
-  const book = ov[oddsKey] ?? (s.side === 'Over' ? m.over : m.under);
-  const lineSrc = ov.line !== undefined ? 'your line' : m.src === 'FanDuel' ? 'FanDuel' : 'estimated line';
-  const warn = [...(m.flags || []).map(f => flagText[f] || f), m.status].filter(Boolean);
+// Week-by-week results, both models' projections and how the final chance is built (game page and Parlay Builder).
+function propDetails(m, s, weeks) {
   return `
-  <article class="row" data-id="${esc(m.key)}">
-    <div class="r1">
-      <span class="rank">${rank}</span>
-      <div class="who"><b>${esc(m.player)}</b> <span class="muted small">${m.role || m.pos}</span>${warn.map(w => `<span class="tag">${esc(w)}</span>`).join('')}</div>
-      ${tierBadge(s.final)}
-    </div>
-    <div class="r2"><b>${STAT[m.stat]} ${s.side.toUpperCase()} ${s.line}</b> <span class="muted small">${lineSrc}${book != null && book !== '' ? ` · ${fmtOdds(book)}` : ''}</span></div>
-    <div class="r3 muted small">2026 avg ${m.avg} · hit ${s.h26} of ${s.n26} this season · ${s.hl} of ${s.nl} last 10${s.imp !== null ? ` · <span class="${s.edge >= 0 ? 'pos' : 'neg'}">edge ${sgn(s.edge * 100, 1)}%</span>` : ''}</div>
-    <div class="details small">
       ${chips(m, s.line, s.side, weeks)}
       <table class="kv">
         <tr><td>Dashboard model</td><td>${pct(s.dash)}</td><td class="muted">projects ${m.dash[2]}</td></tr>
@@ -217,7 +204,28 @@ function propRow(g, m, s, weeks, rank) {
         ${m.learn ? `<tr><td>Look-back learning</td><td>${s.lb ? sgn(s.lb * 100, 1) + '%' : 'off'}</td><td class="muted"><a href="#/lookback/learned">what past weeks taught it</a></td></tr>` : ''}
         <tr><td><b>Final</b></td><td><b>${pct(s.final, 1)}</b></td><td class="muted">fair odds ${fmtOdds(fair(s.final))}</td></tr>
       </table>
-      ${(m.notes || []).length ? `<p class="muted">${esc(m.notes.join(' · '))}</p>` : ''}
+      ${(m.notes || []).length ? `<p class="muted">${esc(m.notes.join(' · '))}</p>` : ''}`;
+}
+const lineSource = (g, m) => getOv(g.game_id, m.key).line !== undefined ? 'your line' : m.src === 'FanDuel' ? 'FanDuel' : 'estimated line';
+const propSummary = (m, s) => `2026 avg ${m.avg} · hit ${s.h26} of ${s.n26} this season · ${s.hl} of ${s.nl} last 10${s.imp !== null ? ` · <span class="${s.edge >= 0 ? 'pos' : 'neg'}">edge ${sgn(s.edge * 100, 1)}%</span>` : ''}`;
+
+function propRow(g, m, s, weeks, rank) {
+  const ov = getOv(g.game_id, m.key);
+  const oddsKey = s.side === 'Over' ? 'over' : 'under';
+  const book = ov[oddsKey] ?? (s.side === 'Over' ? m.over : m.under);
+  const lineSrc = lineSource(g, m);
+  const warn = [...(m.flags || []).map(f => flagText[f] || f), m.status].filter(Boolean);
+  return `
+  <article class="row" data-id="${esc(m.key)}">
+    <div class="r1">
+      <span class="rank">${rank}</span>
+      <div class="who"><b>${esc(m.player)}</b> <span class="muted small">${m.role || m.pos}</span>${warn.map(w => `<span class="tag">${esc(w)}</span>`).join('')}</div>
+      ${tierBadge(s.final)}
+    </div>
+    <div class="r2"><b>${STAT[m.stat]} ${s.side.toUpperCase()} ${s.line}</b> <span class="muted small">${lineSrc}${book != null && book !== '' ? ` · ${fmtOdds(book)}` : ''}</span></div>
+    <div class="r3 muted small">${propSummary(m, s)}</div>
+    <div class="details small">
+      ${propDetails(m, s, weeks)}
       <div class="edits">
         <label>Side <select data-k="${m.key}" data-f="side"><option value="">Best (${s.side})</option><option ${ov.side === 'Over' ? 'selected' : ''}>Over</option><option ${ov.side === 'Under' ? 'selected' : ''}>Under</option></select></label>
         <label>Line <input type="number" step="0.5" inputmode="decimal" data-k="${m.key}" data-f="line" value="${ov.line ?? ''}" placeholder="${m.line}"></label>
@@ -267,17 +275,19 @@ function streakTab(el, g, opts, weeks) {
       </article>`).join('') || '<p class="muted pad">No active streaks for this filter.</p>')}`;
 }
 
+const tdBoxes = (t, weeks) => { const by = Object.fromEntries(t.wk.map((w, j) => [w, t.tdw[j]])); return gameBoxes(t.team, weeks, w => by[w], v => v > 0); };
+function tdSummary(t) {
+  const ea = implied(t.any_odds) !== null ? t.p_any - implied(t.any_odds) : null;
+  return `${t.tds} TDs in ${t.g} games (scored in ${t.tdw.filter(x => x > 0).length}) · inside-10: ${t.i10c} carries, ${t.i10t} targets${t.any_odds ? ` · FanDuel ${fmtOdds(t.any_odds)} <span class="${ea >= 0 ? 'pos' : 'neg'}">edge ${sgn(ea * 100, 1)}%</span>` : ''}`;
+}
 function tdTab(el, g, weeks) {
   el.innerHTML = `<p class="pad small muted hint">Chance each player scores, from recent touchdowns and red-zone (inside the 10) usage, matched to each team's expected points.</p>
     <div class="list1">${g.td.map((t, i) => {
-      const by = Object.fromEntries(t.wk.map((w, j) => [w, t.tdw[j]]));
-      const tdGames = t.tdw.filter(x => x > 0).length;
-      const ea = implied(t.any_odds) !== null ? t.p_any - implied(t.any_odds) : null;
       return `<article class="row" data-id="td-${t.pid}">
         <div class="r1"><span class="rank">${i + 1}</span><div class="who"><b>${esc(t.player)}</b> <span class="muted small">${t.team} ${t.pos}</span></div>
           <div class="tdp"><span><small>Anytime</small><b>${pct(t.p_any)}</b></span><span><small>First TD</small><b>${pct(t.p_first)}</b></span></div></div>
-        <div class="r3 muted small">${t.tds} TDs in ${t.g} games (scored in ${tdGames}) · inside-10: ${t.i10c} carries, ${t.i10t} targets${t.any_odds ? ` · FanDuel ${fmtOdds(t.any_odds)} <span class="${ea >= 0 ? 'pos' : 'neg'}">edge ${sgn(ea * 100, 1)}%</span>` : ''}</div>
-        <div class="details small">${gameBoxes(t.team, weeks, w => by[w], v => v > 0)}
+        <div class="r3 muted small">${tdSummary(t)}</div>
+        <div class="details small">${tdBoxes(t, weeks)}
           <p><a href="#/player/${t.team}/${t.pid}">Player page</a> · <button class="link" data-add='${esc(JSON.stringify({ gid: g.game_id, game: `${g.away} @ ${g.home}`, pid: t.pid, player: t.player, team: t.team, stat: 'anytime_td', side: 'Yes', p: t.p_any, label: `${t.player} anytime TD` }))}'>+ Add to parlay</button></p></div>
       </article>`;
     }).join('')}</div>`;
@@ -458,6 +468,7 @@ function addLeg(l) {
 // The Parlay Builder lists every prop this week the model gives MIN_PARLAY or better, across all games,
 // filtered by team and prop type; tap + Add to put a leg in your parlay below.
 const MIN_PARLAY = 0.65;
+const pbOpen = new Set();
 const PB_PROPS = [['passing_yards', 'Pass Yds'], ['rushing_yards', 'Rush Yds'], ['receiving_yards', 'Rec Yds'], ['receptions', 'Receptions'], ['anytime_td', 'Anytime TD']];
 async function parlayPage() {
   const [meta, games] = await Promise.all([get('meta.json'), get('games.json')]);
@@ -470,10 +481,10 @@ async function parlayPage() {
       const m = g.models[k];
       const s = best(m, { weather: wx, ov: getOv(g.game_id, k), learn });
       if (s.guard) continue;
-      cands.push({ g, game, team: m.team, stat: m.stat, p: s.final, who: m.role || m.pos, status: m.status, what: `${STAT[m.stat]} ${s.side.toUpperCase()} ${s.line}`, leg: legFor(g, m, s) });
+      cands.push({ g, m, s, game, team: m.team, stat: m.stat, p: s.final, who: m.role || m.pos, status: m.status, what: `${STAT[m.stat]} ${s.side.toUpperCase()} ${s.line}`, leg: legFor(g, m, s) });
     }
     for (const t of g.td || []) {
-      cands.push({ g, game, team: t.team, stat: 'anytime_td', p: t.p_any, who: t.pos, what: 'Anytime TD',
+      cands.push({ g, t, game, team: t.team, stat: 'anytime_td', p: t.p_any, who: t.pos, what: 'Anytime TD',
         leg: { gid: g.game_id, game, pid: t.pid, player: t.player, team: t.team, stat: 'anytime_td', side: 'Yes', p: t.p_any, label: `${t.player} anytime TD` } });
     }
   }
@@ -488,7 +499,10 @@ async function parlayPage() {
   const pool = cands.filter(c => picked.includes(c.stat) && teamOk(c));
   const shown = pool.filter(c => c.p >= MIN_PARLAY);
   // A prop type with nothing at 65%+ (often Anytime TD) shows its three closest picks instead, marked as under 65%.
-  const near = picked.filter(k => !shown.some(c => c.stat === k)).flatMap(k => pool.filter(c => c.stat === k).slice(0, 3));
+  const near = picked.filter(k => !shown.some(c => c.stat === k)).flatMap(k => pool.filter(c => c.stat === k).slice(0, 3)).sort((a, b) => b.p - a.p);
+  DATES = (meta.dates || {})[meta.season] || {};
+  const weeks = weeksUpTo(meta.data_through_week);
+  const idOf = c => `${c.leg.gid}|${c.leg.label}`;
   const listed = [...shown, ...near];
   const allOn = picked.length === allProps.length;
   const L = legs();
@@ -497,11 +511,14 @@ async function parlayPage() {
   const r = L.length ? parlay(L) : null;
   const imp = implied(odds);
   const notIn = shown.filter(c => !inParlay(c));
-  const card = (c, i) => `<article class="row pb">
+  const card = (c, i) => `<article class="row pb ${pbOpen.has(idOf(c)) ? 'open' : ''}" data-pbid="${esc(idOf(c))}">
       <div class="r1"><span class="rank">${i + 1}</span>
         <div class="who"><b>${esc(c.leg.player)}</b> <span class="muted small">${c.team} ${c.who || ''}</span>${c.status ? `<span class="tag">${esc(c.status)}</span>` : ''}</div>
         ${tierBadge(c.p)}</div>
-      <div class="r2"><b>${esc(c.what)}</b> <span class="muted small">· ${esc(c.game)} · ${kickoff(c.g.kickoff)}</span></div>
+      <div class="r2"><b>${esc(c.what)}</b> <span class="muted small">· ${esc(c.game)} · ${kickoff(c.g.kickoff)}${c.m ? ` · ${lineSource(c.g, c.m)}${c.s.bookOdds != null && c.s.bookOdds !== '' ? ` ${fmtOdds(c.s.bookOdds)}` : ''}` : ''}</span></div>
+      <div class="r3 muted small">${c.m ? propSummary(c.m, c.s) : tdSummary(c.t)}</div>
+      <div class="details small">${c.m ? propDetails(c.m, c.s, weeks) : `${tdBoxes(c.t, weeks)}<table class="kv"><tr><td>Anytime TD</td><td><b>${pct(c.t.p_any, 1)}</b></td><td class="muted">fair odds ${fmtOdds(fair(c.t.p_any))}</td></tr></table>`}
+        <p><a href="#/player/${c.team}/${c.leg.pid}">Player page</a></p></div>
       <div class="r3">${inParlay(c) ? '<span class="muted small">✓ In your parlay</span>' : `<button class="link" data-pbadd="${i}">+ Add to parlay</button>`} · <a class="small" href="#/game/${c.g.game_id}/${c.stat === 'anytime_td' ? 'td' : 'props'}">Game page</a></div>
     </article>`;
   app.innerHTML = `<section class="pad">
@@ -544,6 +561,13 @@ async function parlayPage() {
     let next = k === 'all' ? allProps : allOn ? [k] : picked.includes(k) ? picked.filter(x => x !== k) : [...picked, k];
     if (!next.length) next = allProps;
     store.set('pbProps', next); redraw();
+  }));
+  // Tap a prop to open its week-by-week results and projections; it stays open while you change filters or add legs.
+  app.querySelectorAll('[data-pbid]').forEach(row => row.addEventListener('click', e => {
+    if (e.target.closest('a, button, input, select, .details')) return;
+    const id = row.dataset.pbid;
+    pbOpen.has(id) ? pbOpen.delete(id) : pbOpen.add(id);
+    row.classList.toggle('open');
   }));
   app.querySelectorAll('[data-pbadd]').forEach(b => b.addEventListener('click', () => { addLeg(listed[+b.dataset.pbadd].leg); redraw(); }));
   $('#addall')?.addEventListener('click', () => { notIn.forEach(c => addLeg(c.leg)); redraw(); });
