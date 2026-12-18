@@ -192,11 +192,25 @@ function legFor(g, m, s) {
 }
 
 // One prop as a simple row; tap it for the details and to type your own line / odds.
+// Current run of hits (latest games first; games he missed don't break it) and the longest run this season.
+function streakOf(vals, hit) {
+  let cur = 0, run = 0, best = 0;
+  for (let i = vals.length - 1; i >= 0 && hit(vals[i]); i--) cur++;
+  for (const v of vals) { run = hit(v) ? run + 1 : 0; best = Math.max(best, run); }
+  return { cur, best };
+}
+function streakRow(vals, hit) {
+  if (!vals.length) return '';
+  const { cur, best } = streakOf(vals, hit);
+  const now = cur ? `<b class="pos">Hit ${cur} straight game${cur === 1 ? '' : 's'}</b>` : '<b class="neg">Missed his last game</b>';
+  return `<tr><td>Streak</td><td colspan="2">${now} <span class="muted">· longest this season ${best}</span></td></tr>`;
+}
 // Week-by-week results, both models' projections and how the final chance is built (game page and Parlay Builder).
 function propDetails(m, s, weeks) {
   return `
       ${chips(m, s.line, s.side, weeks)}
       <table class="kv">
+        ${streakRow(m.s26, v => s.side === 'Over' ? v > s.line : v < s.line)}
         <tr><td>Dashboard model</td><td>${pct(s.dash)}</td><td class="muted">projects ${m.dash[2]}</td></tr>
         <tr><td>SOS model</td><td>${pct(s.sos)}</td><td class="muted">${m.sos ? `projects ${m.sos[2]}` : ''}</td></tr>
         <tr><td>Model Score</td><td>${pct(s.model)}</td><td class="muted">both models + hit rates</td></tr>
@@ -287,7 +301,7 @@ function tdTab(el, g, weeks) {
         <div class="r1"><span class="rank">${i + 1}</span><div class="who"><b>${esc(t.player)}</b> <span class="muted small">${t.team} ${t.pos}</span></div>
           <div class="tdp"><span><small>Anytime</small><b>${pct(t.p_any)}</b></span><span><small>First TD</small><b>${pct(t.p_first)}</b></span></div></div>
         <div class="r3 muted small">${tdSummary(t)}</div>
-        <div class="details small">${tdBoxes(t, weeks)}
+        <div class="details small">${tdBoxes(t, weeks)}<table class="kv">${streakRow(t.tdw, v => v > 0)}</table>
           <p><a href="#/player/${t.team}/${t.pid}">Player page</a> · <button class="link" data-add='${esc(JSON.stringify({ gid: g.game_id, game: `${g.away} @ ${g.home}`, pid: t.pid, player: t.player, team: t.team, stat: 'anytime_td', side: 'Yes', p: t.p_any, label: `${t.player} anytime TD` }))}'>+ Add to parlay</button></p></div>
       </article>`;
     }).join('')}</div>`;
@@ -517,7 +531,7 @@ async function parlayPage() {
         ${tierBadge(c.p)}</div>
       <div class="r2"><b>${esc(c.what)}</b> <span class="muted small">· ${esc(c.game)} · ${kickoff(c.g.kickoff)}${c.m ? ` · ${lineSource(c.g, c.m)}${c.s.bookOdds != null && c.s.bookOdds !== '' ? ` ${fmtOdds(c.s.bookOdds)}` : ''}` : ''}</span></div>
       <div class="r3 muted small">${c.m ? propSummary(c.m, c.s) : tdSummary(c.t)}</div>
-      <div class="details small">${c.m ? propDetails(c.m, c.s, weeks) : `${tdBoxes(c.t, weeks)}<table class="kv"><tr><td>Anytime TD</td><td><b>${pct(c.t.p_any, 1)}</b></td><td class="muted">fair odds ${fmtOdds(fair(c.t.p_any))}</td></tr></table>`}
+      <div class="details small">${c.m ? propDetails(c.m, c.s, weeks) : `${tdBoxes(c.t, weeks)}<table class="kv">${streakRow(c.t.tdw, v => v > 0)}<tr><td>Anytime TD</td><td><b>${pct(c.t.p_any, 1)}</b></td><td class="muted">fair odds ${fmtOdds(fair(c.t.p_any))}</td></tr></table>`}
         <p><a href="#/player/${c.team}/${c.leg.pid}">Player page</a></p></div>
       <div class="r3">${inParlay(c) ? '<span class="muted small">✓ In your parlay</span>' : `<button class="link" data-pbadd="${i}">+ Add to parlay</button>`} · <a class="small" href="#/game/${c.g.game_id}/${c.stat === 'anytime_td' ? 'td' : 'props'}">Game page</a></div>
     </article>`;
