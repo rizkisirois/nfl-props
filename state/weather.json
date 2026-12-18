@@ -3,31 +3,31 @@
   "2026_15_ATL_WAS": {
    "chance": 0,
    "feels": 38,
-   "fetched": "2026-12-18T17:15+00:00",
+   "fetched": "2026-12-18T17:28+00:00",
    "gust": 18,
    "precip": 0.0,
    "roof": "outdoors",
    "setting": "clear",
    "snow": 0.0,
-   "temp": 48,
+   "temp": 47,
    "wind": 8
   },
   "2026_15_BAL_PIT": {
    "chance": 0,
-   "feels": 34,
-   "fetched": "2026-12-18T17:15+00:00",
+   "feels": 33,
+   "fetched": "2026-12-18T17:28+00:00",
    "gust": 23,
    "precip": 0.0,
    "roof": "outdoors",
    "setting": "clear",
    "snow": 0.0,
    "temp": 42,
-   "wind": 10
+   "wind": 11
   },
   "2026_15_CHI_BUF": {
    "chance": 15,
    "feels": 20,
-   "fetched": "2026-12-18T17:15+00:00",
+   "fetched": "2026-12-18T17:28+00:00",
    "gust": 29,
    "precip": 0.0,
    "roof": "outdoors",
@@ -38,32 +38,32 @@
   },
   "2026_15_CIN_CAR": {
    "chance": 0,
-   "feels": 44,
-   "fetched": "2026-12-18T17:15+00:00",
+   "feels": 43,
+   "fetched": "2026-12-18T17:28+00:00",
    "gust": 11,
    "precip": 0.0,
    "roof": "outdoors",
    "setting": "clear",
    "snow": 0.0,
-   "temp": 51,
+   "temp": 50,
    "wind": 7
   },
   "2026_15_CLE_NYG": {
    "chance": 0,
    "feels": 34,
-   "fetched": "2026-12-18T17:15+00:00",
+   "fetched": "2026-12-18T17:28+00:00",
    "gust": 18,
    "precip": 0.0,
    "roof": "outdoors",
    "setting": "clear",
    "snow": 0.0,
    "temp": 43,
-   "wind": 11
+   "wind": 10
   },
   "2026_15_DAL_LA": {
    "chance": 0,
    "feels": 66,
-   "fetched": "2026-12-18T17:15+00:00",
+   "fetched": "2026-12-18T17:28+00:00",
    "gust": 10,
    "precip": 0.0,
    "roof": "dome",
@@ -74,8 +74,8 @@
   },
   "2026_15_DEN_LV": {
    "chance": 0,
-   "feels": 51,
-   "fetched": "2026-12-18T17:15+00:00",
+   "feels": 52,
+   "fetched": "2026-12-18T17:28+00:00",
    "gust": 6,
    "precip": 0.0,
    "roof": "dome",
@@ -86,50 +86,50 @@
   },
   "2026_15_DET_MIN": {
    "chance": 0,
-   "feels": 27,
-   "fetched": "2026-12-18T17:15+00:00",
+   "feels": 25,
+   "fetched": "2026-12-18T17:28+00:00",
    "gust": 3,
    "precip": 0.0,
    "roof": "dome",
    "setting": "dome",
    "snow": 0.0,
-   "temp": 33,
+   "temp": 32,
    "wind": 3
   },
   "2026_15_IND_TEN": {
    "chance": 0,
    "feels": 45,
-   "fetched": "2026-12-18T17:15+00:00",
+   "fetched": "2026-12-18T17:28+00:00",
    "gust": 16,
    "precip": 0.0,
    "roof": "outdoors",
    "setting": "clear",
    "snow": 0.0,
-   "temp": 53,
+   "temp": 52,
    "wind": 9
   },
   "2026_15_JAX_HOU": {
    "chance": 70,
-   "feels": 57,
-   "fetched": "2026-12-18T17:15+00:00",
+   "feels": 56,
+   "fetched": "2026-12-18T17:28+00:00",
    "gust": 20,
    "precip": 0.19,
    "roof": "closed",
    "setting": "dome",
    "snow": 0.0,
-   "temp": 60,
-   "wind": 9
+   "temp": 59,
+   "wind": 8
   },
   "2026_15_MIA_GB": {
    "chance": 23,
-   "feels": 29,
-   "fetched": "2026-12-18T17:15+00:00",
+   "feels": 28,
+   "fetched": "2026-12-18T17:28+00:00",
    "gust": 24,
    "precip": 0.0,
    "roof": "outdoors",
    "setting": "clear",
    "snow": 0.0,
-   "temp": 38,
+   "temp": 37,
    "wind": 10
   },
   "2026_15_NE_KC": {
@@ -146,32 +146,32 @@
   },
   "2026_15_NO_TB": {
    "chance": 0,
-   "feels": 61,
-   "fetched": "2026-12-18T17:15+00:00",
+   "feels": 59,
+   "fetched": "2026-12-18T17:28+00:00",
    "gust": 7,
    "precip": 0.0,
    "roof": "outdoors",
    "setting": "clear",
    "snow": 0.0,
-   "temp": 64,
-   "wind": 5
+   "temp": 63,
+   "wind": 6
   },
   "2026_15_NYJ_ARI": {
    "chance": 0,
    "feels": 64,
-   "fetched": "2026-12-18T17:15+00:00",
+   "fetched": "2026-12-18T17:28+00:00",
    "gust": 5,
    "precip": 0.0,
    "roof": "closed",
    "setting": "dome",
    "snow": 0.0,
    "temp": 71,
-   "wind": 4
+   "wind": 5
   },
   "2026_15_SEA_PHI": {
    "chance": 0,
    "feels": 30,
-   "fetched": "2026-12-18T17:15+00:00",
+   "fetched": "2026-12-18T17:28+00:00",
    "gust": 14,
    "precip": 0.0,
    "roof": "outdoors",
@@ -193,5 +193,5 @@
    "wind": 7
   }
  },
- "updated": "2026-12-18T17:15+00:00"
+ "updated": "2026-12-18T17:29+00:00"
 }
