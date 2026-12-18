@@ -17,7 +17,20 @@ const store = {
 const ovKey = (gid, key) => `ov:${gid}:${key}`;
 const getOv = (gid, key) => store.get(ovKey(gid, key), {});
 const setOv = (gid, key, patch) => { const o = { ...getOv(gid, key), ...patch }; for (const k in o) if (o[k] === '' || o[k] === null) delete o[k]; store.set(ovKey(gid, key), o); };
-const weatherOf = g => store.get(`wx:${g.game_id}`, null) || g.weather || (g.roof === 'dome' || g.roof === 'closed' ? 'dome' : 'clear');
+// Weather: your own pick on this device wins, then the hand setting in config/overrides.json, then the kickoff forecast.
+const weatherOf = g => store.get(`wx2:${g.game_id}`, null) || g.weather || (g.roof === 'dome' || g.roof === 'closed' ? 'dome' : 'clear');
+function forecastText(f) {
+  if (!f) return '';
+  if (f.temp == null) return '';
+  const bits = [`${f.temp}°F`];
+  if (f.feels != null && Math.abs(f.feels - f.temp) >= 5) bits.push(`feels like ${f.feels}°F`);
+  if (f.wind != null) bits.push(`wind ${f.wind} mph${f.gust != null && f.gust - f.wind >= 5 ? ` (gusts ${f.gust})` : ''}`);
+  if (f.snow >= 0.1) bits.push(`${f.snow} in of snow`);
+  else if (f.precip >= 0.01) bits.push(`${f.precip} in of rain`);
+  else if (f.chance != null) bits.push(`${f.chance}% chance of rain`);
+  return bits.join(', ');
+}
+const wxLabel = g => WEATHER[weatherOf(g)]?.label || '';
 const legs = () => store.get('parlay', []);
 const setLegs = l => { store.set('parlay', l); updateParlayCount(); };
 
@@ -109,6 +122,7 @@ async function home() {
           <div class="muted small">${kickoff(g.kickoff)}</div>
           <div class="small">${g.spread != null ? `${g.spread > 0 ? g.home : g.away} favoured by ${Math.abs(g.spread)}` : ''} ${g.total ? `· total ${g.total}` : ''}</div>
           <div class="small muted">${g.implied ? `Expected points: ${g.away} ${g.implied[g.away] ?? '-'}, ${g.home} ${g.implied[g.home] ?? '-'}` : ''}</div>
+          <div class="small muted">${g.roof === 'dome' || g.roof === 'closed' ? 'Indoors' : g.forecast ? `${esc(WEATHER[g.weather]?.label || '')}${forecastText(g.forecast) ? ': ' + esc(forecastText(g.forecast)) : ''}` : 'Forecast comes a week out'}</div>
           <div class="small">${g.n_props} props · ${g.n_streaks} streaks ${g.odds_fetched ? '· <span class="fd">FanDuel</span>' : ''}</div>
         </a>`).join('') || '<p class="pad">No upcoming games found.</p>'}
     </section>`;
@@ -134,6 +148,7 @@ async function gamePage(gid, tab = 'props') {
       <h1>${g.away} @ ${g.home}</h1>
       <p class="muted small">${kickoff(g.kickoff)} · ${fav} by ${Math.abs(g.spread ?? 0)} · total ${g.total ?? '-'} · expected points ${g.away} ${g.implied[g.away] ?? '-'}, ${g.home} ${g.implied[g.home] ?? '-'}
       · ${g.odds_fetched ? `<span class="fd">FanDuel lines</span> ${ago(g.odds_fetched)}` : 'lines are estimates until FanDuel posts'}</p>
+      <p class="small">Weather: <a href="#/game/${gid}/info"><b>${esc(wxLabel(g))}</b></a>${g.forecast && forecastText(g.forecast) ? ` <span class="muted">· ${esc(forecastText(g.forecast))}</span>` : ''}</p>
       ${g.note ? `<p class="note">${esc(g.note)}</p>` : ''}
     </section>
     <nav class="tabs">${TABS.map(([k, l]) => `<a href="#/game/${gid}/${k}" class="${k === tab ? 'on' : ''}">${l}</a>`).join('')}</nav>
@@ -328,11 +343,15 @@ async function teamsPage() {
 
 function infoTab(el, g, redraw) {
   const wx = weatherOf(g);
+  const mine = store.get(`wx2:${g.game_id}`, null);
   el.innerHTML = `
     <section class="pad">
       <h3>Weather</h3>
-      <p class="small muted">${esc(g.stadium || '')} ${g.roof ? `(${esc(g.roof)})` : ''}. Check the kickoff forecast on <a href="https://www.mysportsweather.com/nfl" target="_blank" rel="noopener">MySportsWeather</a>, then pick the condition. It applies the standard haircuts to every prop in this game.</p>
-      <select id="wx">${Object.entries(WEATHER).map(([k, v]) => `<option value="${k}" ${k === wx ? 'selected' : ''}>${v.label}</option>`).join('')}</select>
+      <p class="small">${esc(g.stadium || '')}${g.roof ? ` (${esc(g.roof)})` : ''}.
+      ${g.forecast && forecastText(g.forecast) ? `Kickoff forecast: <b>${esc(forecastText(g.forecast))}</b>.` : g.roof === 'dome' || g.roof === 'closed' ? 'Played indoors.' : 'The forecast shows up here once the game is within a week.'}</p>
+      <p class="small muted">${mine ? 'You picked this setting yourself on this device.' : g.wx_source === 'hand' ? 'Set by hand for everyone.' : g.wx_source === 'forecast' ? `Set automatically from the forecast (Open-Meteo), checked ${ago(g.forecast.fetched)}. It refreshes with every update, about every 3 hours.` : ''}
+      Heavy rain = 0.15 in or more over the game (or snow), strong wind = 15 mph or gusts of 30, very cold = 25°F or below. The setting applies the standard haircuts to every prop in this game. You can still change it for yourself:</p>
+      <select id="wx"><option value="">Automatic (${esc(WEATHER[g.weather || (g.roof === 'dome' || g.roof === 'closed' ? 'dome' : 'clear')]?.label || '')})</option>${Object.entries(WEATHER).map(([k, v]) => `<option value="${k}" ${mine && k === wx ? 'selected' : ''}>${v.label}</option>`).join('')}</select>
       <h3>QB situation</h3>
       <p class="small">${Object.entries(g.backup_qb).map(([t, b]) => `${t}: ${b ? '<b>backup QB likely</b> (−0.03 on receiving Overs)' : 'usual starter'}`).join(' · ')}</p>
       <h3>Injury report</h3>
@@ -341,7 +360,7 @@ function infoTab(el, g, redraw) {
       </tbody></table></div>
       <p class="small muted">From the official reports via nflverse, refreshed several times a day. Final statuses and inactives come about 90 minutes before kickoff.</p>
     </section>`;
-  $('#wx', el).addEventListener('change', e => { store.set(`wx:${g.game_id}`, e.target.value); setTimeout(redraw); });
+  $('#wx', el).addEventListener('change', e => { if (e.target.value) store.set(`wx2:${g.game_id}`, e.target.value); else localStorage.removeItem(`wx2:${g.game_id}`); setTimeout(redraw); });
 }
 
 // ---------- player page ----------
