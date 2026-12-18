@@ -59,3 +59,43 @@ def test_learning_matches_browser_formula():
     learn = {'b': beta[0], 'z': L.linear_part(sit, beta)}
     assert abs(learn_adj(learn, 0.62, 'Over') - L.adjust(0.62, sit, beta)) < 1e-9
     assert learn_adj(learn, 0.62, 'Under') == -learn_adj(learn, 0.62, 'Over')
+
+
+def test_weather_classify():
+    from pipeline.weather import classify
+    h = lambda **k: dict(dict(temperature_2m=50, apparent_temperature=48, precipitation=0, precipitation_probability=10, snowfall=0,
+                              wind_speed_10m=5, wind_gusts_10m=10), **k)
+    assert classify('outdoors', [h()] * 3)[0] == 'clear'
+    assert classify('outdoors', [h(precipitation=0.06)] * 3)[0] == 'rain'
+    assert classify('outdoors', [h(snowfall=0.2)] * 3)[0] == 'rain'
+    assert classify('outdoors', [h(wind_speed_10m=16)] * 3)[0] == 'wind'
+    assert classify('outdoors', [h(wind_gusts_10m=31)] * 3)[0] == 'wind'
+    assert classify('outdoors', [h(temperature_2m=20)] * 3)[0] == 'cold'
+    assert classify('outdoors', [h(temperature_2m=20, wind_speed_10m=20)] * 3)[0] == 'wind'  # bigger effect wins
+    assert classify('dome', [h(precipitation=1)] * 3)[0] == 'dome'
+    assert classify('outdoors', []) == (None, None)
+    setting, s = classify('outdoors', [h(wind_speed_10m=10), h(wind_speed_10m=20), h(wind_speed_10m=15)])
+    assert (setting, s['wind'], s['temp']) == ('wind', 15, 50)
+
+
+def test_weather_game_window_and_upcoming():
+    import datetime as dt
+    import pandas as pd
+    from pipeline.weather import ET, game_window, kickoff_et, upcoming
+    ko = kickoff_et('2026-12-21', '20:15')
+    hourly = {f'2026-12-21T{h}:00': {'h': h} for h in range(18, 24)}
+    assert [x['h'] for x in game_window(hourly, ko)] == [20, 21, 22]
+    games = pd.DataFrame(dict(game_id=['a', 'b', 'c'], gameday=['2026-12-21', '2027-01-10', '2026-12-14'],
+                              gametime=['20:15', '13:00', '13:00'], home_score=[None, None, 20]))
+    now = dt.datetime(2026, 12, 18, 12, tzinfo=ET)
+    assert list(upcoming(games, now).game_id) == ['a']
+
+
+def test_build_weather_priority():
+    from pipeline.build import Builder
+    b = Builder.__new__(Builder)
+    b.cfg = {'weather': {'g1': 'rain'}}
+    b.wx = {'games': {'g1': {'setting': 'clear'}, 'g2': {'setting': 'wind'}}}
+    assert b.weather('g1')['weather'] == 'rain' and b.weather('g1')['wx_source'] == 'hand'
+    assert b.weather('g2')['weather'] == 'wind' and b.weather('g2')['wx_source'] == 'forecast'
+    assert b.weather('g3')['weather'] is None

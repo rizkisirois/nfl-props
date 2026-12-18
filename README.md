@@ -21,6 +21,8 @@ From Week 15 of 2026 on, each game's picks and FanDuel lines are frozen in `stat
 
 A scheduled GitHub job runs every 3 hours. It downloads nflverse stats, snaps, play-by-play and injury reports, runs the models in `pipeline/`, and republishes the site on GitHub Pages. Once an Odds API key is added it also pulls FanDuel lines for games starting within the next 10 hours, once per game, which keeps it inside the free 500 credits a month (about 100 a week).
 
+**Weather is automatic.** Each run also reads the kickoff forecast at every stadium from [Open-Meteo](https://open-meteo.com/) (free, no key) for games within the next 7 days, and sets each game to Heavy rain (0.15 in or more over the first 3 hours, or 0.4 in of snow), Strong wind (15 mph average or 30 mph gusts), Very cold (25°F or below), Dome (indoors or roof closed) or Clear. The forecast is saved in `state/weather.json`; if a fetch fails, the game keeps its last forecast.
+
 ## One-time setup (about 5 minutes)
 
 1. **Turn on the website.** In this repository on GitHub, open **Settings → Pages**. Under **Build and deployment → Source**, choose **GitHub Actions**.
@@ -42,7 +44,7 @@ Edit `config/overrides.json` on GitHub (open it, click the pencil, then *Commit 
 { "out": ["Player Name"], "weather": { "2026_15_BAL_PIT": "rain" }, "notes": { "2026_15_BAL_PIT": "Starter QB a game-time decision" } }
 ```
 
-Weather options: `rain`, `wind`, `cold`, `dome`, `clear`. The site republishes a few minutes after you save.
+Weather options: `rain`, `wind`, `cold`, `dome`, `clear`. A weather entry here wins over the automatic forecast (use it if, say, a retractable roof is opened). The site republishes a few minutes after you save.
 
 ## For developers
 

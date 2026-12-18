@@ -83,13 +83,14 @@ def role_adj(rank, side):
 
 
 class Builder:
-    def __init__(self, data, out, config=None, odds=None, through_week=None, pbp=None):
+    def __init__(self, data, out, config=None, odds=None, through_week=None, pbp=None, weather=None):
         """through_week: replay a past week for the look-back (models see only games up to that week).
         pbp: play-by-play already loaded by the caller, so a replay of many weeks reads it once."""
         self.data, self.out = data, out
         self.beta = None  # look-back learning coefficients, set by run() when switched on
         self.cfg = json.load(open(config)) if config and os.path.exists(config) else {}
         self.odds = json.load(open(odds)) if odds and os.path.exists(odds) else {}
+        self.wx = json.load(open(weather)) if weather and os.path.exists(weather) else {}
         self.E = Engine(data, through_week=through_week)
         E = self.E
         P = pbp if pbp is not None else load_pbp(data, (E.PREV, E.CUR))
@@ -246,10 +247,20 @@ class Builder:
         return dict(game_id=gid, week=self.week, away=home.opp, home=home.team, kickoff=f'{g.gameday} {g.gametime}', implied=implied,
                     spread=r(home.spread, 1), total=r(home.total, 1), roof=g.roof if isinstance(g.roof, str) else None,
                     stadium=g.stadium if isinstance(g.stadium, str) else None,
-                    weather=self.cfg.get('weather', {}).get(gid), note=self.cfg.get('notes', {}).get(gid),
+                    **self.weather(gid), note=self.cfg.get('notes', {}).get(gid),
                     models=models, props=props, streaks=streaks, td=td, q1=q1,
                     injuries=self.injury_list(teams), backup_qb=ctx['backup_qb'],
                     odds_fetched=(self.odds.get('games', {}).get(gid) or {}).get('fetched'))
+
+    def weather(self, gid):
+        """Weather setting for a game: a hand override in config/overrides.json wins, then the kickoff forecast (pipeline.weather)."""
+        fc = self.wx.get('games', {}).get(gid)
+        hand = self.cfg.get('weather', {}).get(gid)
+        if hand:
+            return dict(weather=hand, wx_source='hand', forecast=fc)
+        if fc and fc.get('setting'):
+            return dict(weather=fc['setting'], wx_source='forecast', forecast=fc)
+        return dict(weather=None, wx_source=None, forecast=None)
 
     def _qb1(self, team):
         """The QB who started the team's latest game (most attempts in it)."""
@@ -372,7 +383,7 @@ class Builder:
         for _, x in T.iterrows():
             b = book.get(norm_name(x.player), {})
             out.append(dict(pid=x.pid, player=x.player, team=x.team, pos=x.pos, g=int(x.g), tds=int(x.tds), i10c=int(x.i10c), i10t=int(x.i10t),
-                            f=r(x.f, 2), lam=r(x.lamc), p_any=r(x.p_any, 4), p_first=r(x.p_first, 4), snap=x.snap, wk=x.wk, tdw=x.tdw,
+                            f=r(x.f, 2), lam=r(x.lamc), p_any=r(x.p_any, 4), p_first=r(x.p_first, 4), snap=r(x.snap, 2), wk=x.wk, tdw=x.tdw,
                             any_odds=b.get('anytime'), first_odds=b.get('first')))
         return out
 
@@ -505,7 +516,7 @@ class Builder:
                 write(os.path.join(self.out, 'game', f'{gid}.json'), g)
                 if picks:
                     self.save_picks(g, picks)
-                games.append({k: g[k] for k in ('game_id', 'week', 'away', 'home', 'kickoff', 'implied', 'spread', 'total', 'roof', 'stadium', 'weather', 'odds_fetched')}
+                games.append({k: g[k] for k in ('game_id', 'week', 'away', 'home', 'kickoff', 'implied', 'spread', 'total', 'roof', 'stadium', 'weather', 'wx_source', 'forecast', 'odds_fetched')}
                              | dict(n_props=len(g['props']), n_streaks=len(g['streaks'])))
                 print('game', gid, len(g['props']), 'props', len(g['streaks']), 'streaks', len(g['td']), 'td')
         write(os.path.join(self.out, 'games.json'), games)
@@ -517,7 +528,7 @@ class Builder:
         meta = dict(generated=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'), season=E.CUR, week=self.week,
                     data_through_week=self.last_played_week, odds_updated=self.odds.get('updated'),
                     odds_remaining=self.odds.get('remaining'), odds_enabled=bool(self.odds.get('enabled')),
-                    learning=bool(self.beta is not None),
+                    learning=bool(self.beta is not None), weather_updated=self.wx.get('updated'),
                     dates=self.team_dates())
         write(os.path.join(self.out, 'meta.json'), meta)
         print('done', meta)
@@ -574,10 +585,11 @@ def main(argv=None):
     ap.add_argument('--out', default='_site/data')
     ap.add_argument('--config', default='config/overrides.json')
     ap.add_argument('--odds', default='state/odds.json')
+    ap.add_argument('--weather', default='state/weather.json', help='kickoff forecasts written by pipeline.weather')
     ap.add_argument('--learn', default=None, help='learn.json written by pipeline.lookback')
     ap.add_argument('--picks', default=None, help='folder to freeze each game\'s picks before kickoff, e.g. state/picks')
     a = ap.parse_args(argv)
-    Builder(a.data, a.out, a.config, a.odds).run(a.learn, a.picks)
+    Builder(a.data, a.out, a.config, a.odds, weather=a.weather).run(a.learn, a.picks)
 
 
 if __name__ == '__main__':

@@ -2,7 +2,7 @@ name: Update data and publish app
 
 on:
   schedule:
-    # every 3 hours (times are UTC): stats, injury reports and FanDuel lines
+    # every 3 hours (times are UTC): stats, injury reports, kickoff weather forecasts and FanDuel lines
     - cron: '15 */3 * * *'
   workflow_dispatch:
     inputs:
@@ -51,19 +51,22 @@ jobs:
             python -m pipeline.odds --data data/raw --state state/odds.json
           fi
 
+      - name: Kickoff weather forecasts (Open-Meteo, free, no key)
+        run: python -m pipeline.weather --data data/raw --state state/weather.json || echo "weather fetch failed, keeping the last forecast"
+
       - name: Look-back (grade past weeks, learn from them)
         run: python -m pipeline.lookback --data data/raw --out _site/data --picks state/picks --cards state/cards
 
       - name: Run the models
-        run: python -m pipeline.build --data data/raw --out _site/data --config config/overrides.json --odds state/odds.json --learn _site/data/lookback/learn.json --picks state/picks
+        run: python -m pipeline.build --data data/raw --out _site/data --config config/overrides.json --odds state/odds.json --weather state/weather.json --learn _site/data/lookback/learn.json --picks state/picks
 
-      - name: Save FanDuel lines and this week's picks to the repo
+      - name: Save FanDuel lines, weather and this week's picks to the repo
         run: |
           if [ -n "$(git status --porcelain state/)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add state/
-            git commit -m "Update FanDuel lines and saved picks"
+            git commit -m "Update FanDuel lines, weather and saved picks"
             git pull --rebase --autostash || true
             git push || echo "push skipped"
           fi
