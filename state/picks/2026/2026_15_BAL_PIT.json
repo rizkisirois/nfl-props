@@ -1214,36 +1214,6 @@
 "guard":false
 },
 {
-"pid":"00-0039792",
-"player":"Devontez Walker",
-"team":"BAL",
-"opp":"PIT",
-"pos":"WR",
-"role":"WR3",
-"stat":"receiving_yards",
-"side":"Under",
-"line":15.5,
-"src":"est",
-"odds":null,
-"p":0.5018,
-"p_over":0.4982,
-"learn":0.0367,
-"dash":0.424,
-"sos":0.467,
-"h26":4,
-"n26":8,
-"hl":5,
-"nl":10,
-"avg":22.4,
-"flags":[],
-"status":null,
-"sit":{
-"st_receiving_yards":1.0,
-"lo_total":1.0
-},
-"guard":false
-},
-{
 "pid":"00-0040870",
 "player":"Ja'Kobi Lane",
 "team":"BAL",
@@ -1439,5 +1409,5 @@
 "guard":false
 }
 ],
-"saved":"2026-12-18T16:13+00:00"
+"saved":"2026-12-19T09:46+00:00"
 }
