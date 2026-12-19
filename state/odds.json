@@ -1,6 +1,6 @@
 {
  "enabled": true,
- "final_credit": 1.0,
+ "final_credit": 2.0,
  "final_month": "2026-12",
  "games": {
   "2026_15_ATL_WAS": {
@@ -709,9 +709,11 @@
    ]
   },
   "2026_15_CHI_BUF": {
+   "closing": true,
    "event_id": "784568b1df055bf7eb8780c110d5e910",
-   "fetched": "2026-12-19T18:47+00:00",
-   "fetches": 2,
+   "fetched": "2026-12-19T21:39+00:00",
+   "fetches": 3,
+   "final_done": true,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
@@ -834,11 +836,11 @@
      "under": -113
     },
     {
-     "line": 9.5,
-     "over": -120,
+     "line": 8.5,
+     "over": -113,
      "player": "James Cook",
      "stat": "receiving_yards",
-     "under": -106
+     "under": -113
     },
     {
      "line": 4.5,
@@ -870,10 +872,10 @@
     },
     {
      "line": 1.5,
-     "over": -114,
+     "over": -102,
      "player": "James Cook",
      "stat": "receptions",
-     "under": -114
+     "under": -130
     },
     {
      "line": 1.5,
@@ -993,6 +995,13 @@
      "player": "Kyle Monangai",
      "stat": "rushing_yards",
      "under": -113
+    },
+    {
+     "line": 2.5,
+     "over": 136,
+     "player": "Luther Burden III",
+     "stat": "rushing_yards",
+     "under": -174
     }
    ],
    "td": [
@@ -5330,7 +5339,7 @@
    ]
   }
  },
- "remaining": 359,
+ "remaining": 355,
  "remaining_month": "2026-12",
- "updated": "2026-12-19T18:47+00:00"
+ "updated": "2026-12-19T21:39+00:00"
 }

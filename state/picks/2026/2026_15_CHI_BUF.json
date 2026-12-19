@@ -347,14 +347,14 @@
 "role":"RB1",
 "stat":"receiving_yards",
 "side":"Under",
-"line":9.5,
+"line":8.5,
 "src":"FanDuel",
-"odds":-106,
-"p":0.5252,
-"p_over":0.4748,
-"learn":0.0136,
-"dash":0.476,
-"sos":0.408,
+"odds":-113,
+"p":0.5112,
+"p_over":0.4888,
+"learn":0.0193,
+"dash":0.441,
+"sos":0.377,
 "h26":8,
 "n26":13,
 "hl":6,
@@ -381,7 +381,7 @@
 "side":"Under",
 "line":1.5,
 "src":"FanDuel",
-"odds":-114,
+"odds":-130,
 "p":0.5131,
 "p_over":0.4869,
 "learn":-0.0114,
@@ -1433,5 +1433,5 @@
 "guard":false
 }
 ],
-"saved":"2026-12-19T18:48+00:00"
+"saved":"2026-12-19T21:40+00:00"
 }
