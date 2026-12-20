@@ -1,6 +1,6 @@
 {
  "enabled": true,
- "final_credit": 10.0,
+ "final_credit": 13.0,
  "final_month": "2026-12",
  "games": {
   "2026_15_ATL_WAS": {
@@ -1452,9 +1452,11 @@
    ]
   },
   "2026_15_DAL_LA": {
+   "closing": true,
    "event_id": "77396e9d565860fbfd05779028223a8a",
-   "fetched": "2026-12-19T18:47+00:00",
-   "fetches": 2,
+   "fetched": "2026-12-20T18:54+00:00",
+   "fetches": 3,
+   "final_done": true,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
@@ -1466,94 +1468,94 @@
    "props": [
     {
      "line": 228.5,
-     "over": -114,
+     "over": -113,
      "player": "Matthew Stafford",
      "stat": "passing_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 260.5,
-     "over": -114,
+     "line": 259.5,
+     "over": -113,
      "player": "Dak Prescott",
      "stat": "passing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 91.5,
-     "over": -114,
+     "over": -113,
      "player": "CeeDee Lamb",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 64.5,
-     "over": -114,
+     "line": 60.5,
+     "over": -113,
      "player": "George Pickens",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 15.5,
-     "over": -114,
+     "line": 16.5,
+     "over": -113,
      "player": "Kyren Williams",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 25.5,
-     "over": -114,
+     "line": 26.5,
+     "over": -113,
      "player": "Colby Parkinson",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 10.5,
-     "over": -114,
+     "over": -113,
      "player": "Javonte Williams",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 37.5,
-     "over": -114,
+     "line": 36.5,
+     "over": -113,
      "player": "Tyler Higbee",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 12.5,
-     "over": -114,
+     "line": 11.5,
+     "over": -113,
      "player": "Blake Corum",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 30.5,
-     "over": -114,
+     "over": -113,
      "player": "Ryan Flournoy",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 17.5,
-     "over": -114,
+     "line": 18.5,
+     "over": -113,
      "player": "Tutu Atwell",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 51.5,
-     "over": -114,
+     "over": -113,
      "player": "Konata Mumpfield",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 3.5,
-     "over": -122,
+     "over": -106,
      "player": "Tyler Higbee",
      "stat": "receptions",
-     "under": -108
+     "under": -125
     },
     {
      "line": 3.5,
@@ -1564,24 +1566,24 @@
     },
     {
      "line": 5.5,
-     "over": 104,
+     "over": 130,
      "player": "George Pickens",
      "stat": "receptions",
-     "under": -138
+     "under": -174
     },
     {
      "line": 2.5,
-     "over": 106,
+     "over": -118,
      "player": "Kyren Williams",
      "stat": "receptions",
-     "under": -140
+     "under": -112
     },
     {
      "line": 1.5,
-     "over": -148,
+     "over": -136,
      "player": "Blake Corum",
      "stat": "receptions",
-     "under": 112
+     "under": 102
     },
     {
      "line": 2.5,
@@ -1592,10 +1594,10 @@
     },
     {
      "line": 3.5,
-     "over": -102,
+     "over": 100,
      "player": "Colby Parkinson",
      "stat": "receptions",
-     "under": -130
+     "under": -132
     },
     {
      "line": 2.5,
@@ -1606,10 +1608,10 @@
     },
     {
      "line": 1.5,
-     "over": 112,
+     "over": 104,
      "player": "Tutu Atwell",
      "stat": "receptions",
-     "under": -148
+     "under": -138
     },
     {
      "line": 7.5,
@@ -1620,52 +1622,52 @@
     },
     {
      "line": 10.5,
-     "over": -114,
+     "over": -113,
      "player": "Dak Prescott",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 94.5,
-     "over": -114,
+     "line": 93.5,
+     "over": -113,
      "player": "Blake Corum",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 0.5,
-     "over": 112,
+     "over": 118,
      "player": "Matthew Stafford",
      "stat": "rushing_yards",
-     "under": -146
+     "under": -150
     },
     {
-     "line": 37.5,
-     "over": -114,
+     "line": 36.5,
+     "over": -113,
      "player": "Kyren Williams",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 61.5,
-     "over": -114,
+     "over": -113,
      "player": "Javonte Williams",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 7.5,
-     "over": -114,
+     "over": -113,
      "player": "Max Klare",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 12.5,
-     "over": -114,
+     "over": -113,
      "player": "CJ Daniels",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 1.5,
@@ -1680,6 +1682,13 @@
      "player": "Max Klare",
      "stat": "receptions",
      "under": 140
+    },
+    {
+     "line": 10.5,
+     "over": -113,
+     "player": "Jashaun Corbin",
+     "stat": "rushing_yards",
+     "under": -113
     }
    ],
    "td": [
@@ -1798,9 +1807,11 @@
    ]
   },
   "2026_15_DEN_LV": {
+   "closing": true,
    "event_id": "9f507007b9c0a7082c1471a5fa841336",
-   "fetched": "2026-12-19T18:47+00:00",
-   "fetches": 2,
+   "fetched": "2026-12-20T18:54+00:00",
+   "fetches": 3,
+   "final_done": true,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
@@ -1812,101 +1823,101 @@
    "props": [
     {
      "line": 233.5,
-     "over": -114,
+     "over": -113,
      "player": "Bo Nix",
      "stat": "passing_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 189.5,
-     "over": -114,
+     "line": 194.5,
+     "over": -113,
      "player": "Fernando Mendoza",
      "stat": "passing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 6.5,
-     "over": -114,
+     "over": -113,
      "player": "Adam Trautman",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 8.5,
      "over": -128,
      "player": "Jonah Coleman",
      "stat": "receiving_yards",
-     "under": -102
+     "under": 100
     },
     {
      "line": 19.5,
-     "over": -114,
+     "over": -113,
      "player": "Evan Engram",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 28.5,
-     "over": -114,
+     "over": -113,
      "player": "Ashton Jeanty",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 45.5,
-     "over": -114,
+     "over": -113,
      "player": "Jaylen Waddle",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 26.5,
-     "over": -114,
+     "over": -113,
      "player": "RJ Harvey",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 44.5,
-     "over": -114,
+     "line": 43.5,
+     "over": -113,
      "player": "Pat Bryant",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 21.5,
-     "over": -114,
+     "over": -113,
      "player": "Courtland Sutton",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 63.5,
-     "over": -114,
+     "over": -113,
      "player": "Brock Bowers",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 23.5,
-     "over": -114,
+     "line": 22.5,
+     "over": -113,
      "player": "Michael Mayer",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 28.5,
-     "over": -114,
+     "over": -113,
      "player": "Tre Tucker",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 1.5,
-     "over": 134,
+     "over": 148,
      "player": "Adam Trautman",
      "stat": "receptions",
-     "under": -180
+     "under": -200
     },
     {
      "line": 2.5,
@@ -1945,24 +1956,24 @@
     },
     {
      "line": 3.5,
-     "over": -122,
+     "over": -106,
      "player": "Pat Bryant",
      "stat": "receptions",
-     "under": -108
+     "under": -125
     },
     {
      "line": 1.5,
-     "over": 120,
+     "over": 116,
      "player": "Jonah Coleman",
      "stat": "receptions",
-     "under": -160
+     "under": -154
     },
     {
      "line": 2.5,
-     "over": -148,
+     "over": -128,
      "player": "Michael Mayer",
      "stat": "receptions",
-     "under": 112
+     "under": -104
     },
     {
      "line": 2.5,
@@ -1980,45 +1991,45 @@
     },
     {
      "line": 25.5,
-     "over": -114,
+     "over": -113,
      "player": "Mike Washington Jr.",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 43.5,
-     "over": -114,
+     "over": -113,
      "player": "Ashton Jeanty",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 17.5,
-     "over": -114,
+     "over": -113,
      "player": "Fernando Mendoza",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 71.5,
-     "over": -114,
+     "over": -113,
      "player": "Jonah Coleman",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 8.5,
-     "over": -114,
+     "over": -113,
      "player": "Bo Nix",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 15.5,
-     "over": -114,
+     "over": -113,
      "player": "RJ Harvey",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
     }
    ],
    "td": [
@@ -2146,8 +2157,8 @@
   },
   "2026_15_DET_MIN": {
    "event_id": "b34897a0368d570291d44e176c0c2331",
-   "fetched": "2026-12-19T18:47+00:00",
-   "fetches": 2,
+   "fetched": "2026-12-20T18:54+00:00",
+   "fetches": 3,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
@@ -2159,94 +2170,94 @@
    "props": [
     {
      "line": 238.5,
-     "over": -114,
+     "over": -113,
      "player": "Jared Goff",
      "stat": "passing_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 245.5,
-     "over": -114,
+     "line": 248.5,
+     "over": -113,
      "player": "Kirk Cousins",
      "stat": "passing_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 41.5,
-     "over": -114,
+     "line": 44.5,
+     "over": -113,
      "player": "Jordan Addison",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 88.5,
-     "over": -114,
+     "over": -113,
      "player": "Justin Jefferson",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 75.5,
-     "over": -114,
+     "over": -113,
      "player": "Amon-Ra St. Brown",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 13.5,
-     "over": -114,
+     "over": -113,
      "player": "Aaron Jones",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 50.5,
-     "over": -114,
+     "line": 48.5,
+     "over": -113,
      "player": "Jameson Williams",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 13.5,
-     "over": -114,
+     "line": 11.5,
+     "over": -113,
      "player": "Isaac TeSlaa",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 5.5,
-     "over": -102,
+     "line": 3.5,
+     "over": 114,
      "player": "Cody White",
      "stat": "receiving_yards",
-     "under": -128
+     "under": -146
     },
     {
      "line": 43.5,
-     "over": -114,
+     "over": -113,
      "player": "T.J. Hockenson",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 7.5,
-     "over": -114,
+     "over": -113,
      "player": "Ben Yurosek",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 25.5,
-     "over": -114,
+     "over": -113,
      "player": "Jahmyr Gibbs",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 38.5,
-     "over": -114,
+     "line": 36.5,
+     "over": -113,
      "player": "Sam LaPorta",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 4.5,
@@ -2264,31 +2275,31 @@
     },
     {
      "line": 3.5,
-     "over": -136,
+     "over": -118,
      "player": "Jameson Williams",
      "stat": "receptions",
-     "under": 102
+     "under": -112
     },
     {
      "line": 1.5,
-     "over": 140,
+     "over": 154,
      "player": "Isaac TeSlaa",
      "stat": "receptions",
-     "under": -188
+     "under": -210
     },
     {
      "line": 3.5,
-     "over": -114,
+     "over": -120,
      "player": "Jahmyr Gibbs",
      "stat": "receptions",
-     "under": -114
+     "under": -110
     },
     {
      "line": 3.5,
-     "over": -122,
+     "over": -108,
      "player": "Sam LaPorta",
      "stat": "receptions",
-     "under": -106
+     "under": -122
     },
     {
      "line": 2.5,
@@ -2306,10 +2317,10 @@
     },
     {
      "line": 3.5,
-     "over": -102,
+     "over": -110,
      "player": "Jordan Addison",
      "stat": "receptions",
-     "under": -130
+     "under": -120
     },
     {
      "line": 6.5,
@@ -2327,38 +2338,59 @@
     },
     {
      "line": 43.5,
-     "over": -114,
+     "over": -113,
      "player": "Jordan Mason",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 0.5,
      "over": -128,
      "player": "Kirk Cousins",
      "stat": "rushing_yards",
-     "under": -102
+     "under": 100
     },
     {
      "line": 2.5,
-     "over": -114,
+     "over": -113,
      "player": "Jared Goff",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 32.5,
-     "over": -114,
+     "over": -113,
      "player": "Aaron Jones",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 89.5,
-     "over": -114,
+     "line": 83.5,
+     "over": -113,
      "player": "Jahmyr Gibbs",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
+    },
+    {
+     "line": 2.5,
+     "over": -113,
+     "player": "Jordan Mason",
+     "stat": "receiving_yards",
+     "under": -113
+    },
+    {
+     "line": 0.5,
+     "over": -172,
+     "player": "Jordan Mason",
+     "stat": "receptions",
+     "under": 128
+    },
+    {
+     "line": 3.5,
+     "over": -120,
+     "player": "Jacob Saylors",
+     "stat": "rushing_yards",
+     "under": -106
     }
    ],
    "td": [
@@ -3589,8 +3621,8 @@
   },
   "2026_15_NE_KC": {
    "event_id": "b2759105c27a25289ea1938f290c50fd",
-   "fetched": "2026-12-19T18:47+00:00",
-   "fetches": 2,
+   "fetched": "2026-12-20T18:54+00:00",
+   "fetches": 3,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
@@ -3804,7 +3836,7 @@
      "under": -114
     },
     {
-     "line": 13.5,
+     "line": 11.5,
      "over": -114,
      "player": "Emmett Johnson",
      "stat": "rushing_yards",
@@ -3825,7 +3857,7 @@
      "under": -114
     },
     {
-     "line": 6.5,
+     "line": 7.5,
      "over": -120,
      "player": "Patrick Mahomes",
      "stat": "rushing_yards",
@@ -4329,9 +4361,11 @@
    ]
   },
   "2026_15_NYJ_ARI": {
+   "closing": true,
    "event_id": "d8cd12e7684fa2aa39f5b188ef6e62e0",
-   "fetched": "2026-12-19T18:47+00:00",
-   "fetches": 2,
+   "fetched": "2026-12-20T18:54+00:00",
+   "fetches": 3,
+   "final_done": true,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
@@ -4343,87 +4377,87 @@
    "props": [
     {
      "line": 199.5,
-     "over": -114,
+     "over": -113,
      "player": "Kedon Slovis",
      "stat": "passing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 229.5,
-     "over": -114,
+     "over": -113,
      "player": "Geno Smith",
      "stat": "passing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 21.5,
-     "over": -114,
+     "over": -113,
      "player": "Mason Taylor",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 64.5,
-     "over": -114,
+     "line": 60.5,
+     "over": -113,
      "player": "Trey McBride",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 58.5,
-     "over": -114,
+     "over": -113,
      "player": "Garrett Wilson",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 43.5,
-     "over": -114,
+     "over": -113,
      "player": "Harrison Wallace III",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 21.5,
-     "over": -114,
+     "over": -113,
      "player": "Reggie Virgil",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 19.5,
-     "over": -114,
+     "over": -113,
      "player": "Simi Fehoko",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 34.5,
-     "over": -114,
+     "over": -113,
      "player": "Omar Cooper Jr.",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 15.5,
-     "over": -114,
+     "over": -113,
      "player": "Kenyon Sadiq",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 8.5,
-     "over": -114,
+     "over": -113,
      "player": "Braelon Allen",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 39.5,
-     "over": -114,
+     "over": -113,
      "player": "Adonai Mitchell",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 2.5,
@@ -4433,11 +4467,11 @@
      "under": 118
     },
     {
-     "line": 7.5,
-     "over": 116,
+     "line": 6.5,
+     "over": -106,
      "player": "Trey McBride",
      "stat": "receptions",
-     "under": -154
+     "under": -125
     },
     {
      "line": 4.5,
@@ -4469,10 +4503,10 @@
     },
     {
      "line": 4.5,
-     "over": 134,
+     "over": 130,
      "player": "Harrison Wallace III",
      "stat": "receptions",
-     "under": -180
+     "under": -174
     },
     {
      "line": 2.5,
@@ -4497,45 +4531,87 @@
     },
     {
      "line": 9.5,
-     "over": -125,
+     "over": -104,
      "player": "Kedon Slovis",
      "stat": "rushing_yards",
-     "under": -104
+     "under": -122
     },
     {
-     "line": 57.5,
-     "over": -114,
+     "line": 56.5,
+     "over": -113,
      "player": "Braelon Allen",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 4.5,
-     "over": -102,
+     "over": 100,
      "player": "Geno Smith",
      "stat": "rushing_yards",
      "under": -128
     },
     {
      "line": 20.5,
-     "over": -114,
+     "over": -113,
      "player": "Breece Hall",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 2.5,
-     "over": -130,
+     "over": -128,
      "player": "Breece Hall",
      "stat": "receptions",
-     "under": -102
+     "under": -104
     },
     {
      "line": 48.5,
-     "over": -114,
+     "over": -113,
      "player": "Breece Hall",
      "stat": "rushing_yards",
+     "under": -113
+    },
+    {
+     "line": 7.5,
+     "over": -113,
+     "player": "Elijah Higgins",
+     "stat": "receiving_yards",
+     "under": -113
+    },
+    {
+     "line": 8.5,
+     "over": -113,
+     "player": "Tyler Allgeier",
+     "stat": "receiving_yards",
+     "under": -113
+    },
+    {
+     "line": 1.5,
+     "over": 148,
+     "player": "Elijah Higgins",
+     "stat": "receptions",
+     "under": -200
+    },
+    {
+     "line": 1.5,
+     "over": -114,
+     "player": "Tyler Allgeier",
+     "stat": "receptions",
      "under": -114
+    },
+    {
+     "line": 54.5,
+     "over": -113,
+     "player": "Tyler Allgeier",
+     "stat": "rushing_yards",
+     "under": -113
+    },
+    {
+     "line": 26.5,
+     "over": -113,
+     "player": "Bam Knight",
+     "stat": "rushing_yards",
+     "under": -113
     }
    ],
    "td": [
@@ -4654,7 +4730,7 @@
    ]
   }
  },
- "remaining": 323,
+ "remaining": 303,
  "remaining_month": "2026-12",
- "updated": "2026-12-20T15:44+00:00"
+ "updated": "2026-12-20T18:54+00:00"
 }
