@@ -2,164 +2,164 @@
  "games": {
   "2026_15_ATL_WAS": {
    "chance": 1,
-   "feels": 35,
-   "fetched": "2026-12-20T12:56+00:00",
+   "feels": 37,
+   "fetched": "2026-12-20T15:44+00:00",
    "gust": 13,
    "precip": 0.0,
    "roof": "outdoors",
    "setting": "clear",
    "snow": 0.0,
-   "temp": 42,
+   "temp": 44,
    "wind": 7
   },
   "2026_15_BAL_PIT": {
-   "chance": 5,
-   "feels": 34,
-   "fetched": "2026-12-20T12:56+00:00",
-   "gust": 18,
+   "chance": 4,
+   "feels": 36,
+   "fetched": "2026-12-20T15:44+00:00",
+   "gust": 22,
    "precip": 0.0,
    "roof": "outdoors",
    "setting": "clear",
    "snow": 0.0,
-   "temp": 42,
-   "wind": 8
+   "temp": 44,
+   "wind": 9
   },
   "2026_15_CIN_CAR": {
    "chance": 0,
-   "feels": 41,
-   "fetched": "2026-12-20T12:56+00:00",
-   "gust": 15,
+   "feels": 39,
+   "fetched": "2026-12-20T15:44+00:00",
+   "gust": 16,
    "precip": 0.0,
    "roof": "outdoors",
    "setting": "clear",
    "snow": 0.0,
-   "temp": 47,
+   "temp": 46,
    "wind": 8
   },
   "2026_15_CLE_NYG": {
    "chance": 0,
-   "feels": 32,
-   "fetched": "2026-12-20T12:56+00:00",
+   "feels": 33,
+   "fetched": "2026-12-20T15:44+00:00",
    "gust": 19,
    "precip": 0.0,
    "roof": "outdoors",
    "setting": "clear",
    "snow": 0.0,
-   "temp": 41,
+   "temp": 42,
    "wind": 10
   },
   "2026_15_DAL_LA": {
-   "chance": 2,
-   "feels": 66,
-   "fetched": "2026-12-20T12:56+00:00",
-   "gust": 12,
+   "chance": 1,
+   "feels": 67,
+   "fetched": "2026-12-20T15:44+00:00",
+   "gust": 13,
    "precip": 0.0,
    "roof": "dome",
    "setting": "dome",
    "snow": 0.0,
    "temp": 68,
-   "wind": 8
+   "wind": 9
   },
   "2026_15_DEN_LV": {
    "chance": 0,
-   "feels": 56,
-   "fetched": "2026-12-20T12:56+00:00",
-   "gust": 10,
+   "feels": 55,
+   "fetched": "2026-12-20T15:44+00:00",
+   "gust": 9,
    "precip": 0.0,
    "roof": "dome",
    "setting": "dome",
    "snow": 0.0,
-   "temp": 62,
+   "temp": 61,
    "wind": 4
   },
   "2026_15_DET_MIN": {
    "chance": 0,
-   "feels": 24,
-   "fetched": "2026-12-20T12:56+00:00",
-   "gust": 17,
+   "feels": 25,
+   "fetched": "2026-12-20T15:44+00:00",
+   "gust": 15,
    "precip": 0.0,
    "roof": "dome",
    "setting": "dome",
    "snow": 0.0,
    "temp": 32,
-   "wind": 5
+   "wind": 4
   },
   "2026_15_IND_TEN": {
    "chance": 0,
-   "feels": 46,
-   "fetched": "2026-12-20T12:56+00:00",
-   "gust": 15,
+   "feels": 47,
+   "fetched": "2026-12-20T15:44+00:00",
+   "gust": 16,
    "precip": 0.0,
    "roof": "outdoors",
    "setting": "clear",
    "snow": 0.0,
-   "temp": 53,
-   "wind": 9
+   "temp": 54,
+   "wind": 10
   },
   "2026_15_JAX_HOU": {
-   "chance": 25,
-   "feels": 64,
-   "fetched": "2026-12-20T12:56+00:00",
-   "gust": 15,
-   "precip": 0.06,
+   "chance": 37,
+   "feels": 63,
+   "fetched": "2026-12-20T15:44+00:00",
+   "gust": 18,
+   "precip": 0.0,
    "roof": "closed",
    "setting": "dome",
    "snow": 0.0,
-   "temp": 65,
-   "wind": 8
+   "temp": 64,
+   "wind": 9
   },
   "2026_15_MIA_GB": {
-   "chance": 26,
-   "feels": 30,
-   "fetched": "2026-12-20T12:56+00:00",
-   "gust": 26,
-   "precip": 0.02,
+   "chance": 39,
+   "feels": 32,
+   "fetched": "2026-12-20T15:44+00:00",
+   "gust": 24,
+   "precip": 0.0,
    "roof": "outdoors",
    "setting": "clear",
    "snow": 0.0,
-   "temp": 38,
-   "wind": 10
+   "temp": 40,
+   "wind": 8
   },
   "2026_15_NE_KC": {
    "chance": 0,
-   "feels": 45,
-   "fetched": "2026-12-20T12:56+00:00",
-   "gust": 41,
+   "feels": 48,
+   "fetched": "2026-12-20T15:44+00:00",
+   "gust": 42,
    "precip": 0.0,
    "roof": "outdoors",
    "setting": "wind",
    "snow": 0.0,
-   "temp": 54,
-   "wind": 19
+   "temp": 56,
+   "wind": 20
   },
   "2026_15_NO_TB": {
    "chance": 0,
-   "feels": 61,
-   "fetched": "2026-12-20T12:56+00:00",
-   "gust": 10,
+   "feels": 63,
+   "fetched": "2026-12-20T15:44+00:00",
+   "gust": 9,
    "precip": 0.0,
    "roof": "outdoors",
    "setting": "clear",
    "snow": 0.0,
-   "temp": 63,
-   "wind": 7
+   "temp": 64,
+   "wind": 6
   },
   "2026_15_NYJ_ARI": {
    "chance": 0,
-   "feels": 68,
-   "fetched": "2026-12-20T12:56+00:00",
-   "gust": 8,
+   "feels": 66,
+   "fetched": "2026-12-20T15:44+00:00",
+   "gust": 9,
    "precip": 0.0,
    "roof": "closed",
    "setting": "dome",
    "snow": 0.0,
-   "temp": 73,
-   "wind": 3
+   "temp": 72,
+   "wind": 4
   },
   "2026_16_BUF_DEN": {
    "chance": 0,
    "feels": 37,
-   "fetched": "2026-12-20T12:56+00:00",
+   "fetched": "2026-12-20T15:44+00:00",
    "gust": 2,
    "precip": 0.0,
    "roof": "outdoors",
@@ -169,9 +169,9 @@
    "wind": 2
   },
   "2026_16_CIN_IND": {
-   "chance": 10,
+   "chance": 5,
    "feels": 33,
-   "fetched": "2026-12-20T12:56+00:00",
+   "fetched": "2026-12-20T15:44+00:00",
    "gust": 15,
    "precip": 0.04,
    "roof": "closed",
@@ -183,7 +183,7 @@
   "2026_16_GB_CHI": {
    "chance": 1,
    "feels": 23,
-   "fetched": "2026-12-20T12:56+00:00",
+   "fetched": "2026-12-20T15:44+00:00",
    "gust": 35,
    "precip": 0.0,
    "roof": "outdoors",
@@ -193,9 +193,9 @@
    "wind": 15
   },
   "2026_16_HOU_PHI": {
-   "chance": 56,
+   "chance": 59,
    "feels": 62,
-   "fetched": "2026-12-20T12:56+00:00",
+   "fetched": "2026-12-20T15:44+00:00",
    "gust": 25,
    "precip": 0.02,
    "roof": "outdoors",
@@ -205,9 +205,9 @@
    "wind": 11
   },
   "2026_16_LA_SEA": {
-   "chance": 18,
+   "chance": 10,
    "feels": 37,
-   "fetched": "2026-12-20T12:56+00:00",
+   "fetched": "2026-12-20T15:44+00:00",
    "gust": 6,
    "precip": 0.0,
    "roof": "outdoors",
@@ -217,9 +217,9 @@
    "wind": 4
   },
   "2026_16_WAS_MIN": {
-   "chance": 2,
+   "chance": 0,
    "feels": 17,
-   "fetched": "2026-12-20T12:56+00:00",
+   "fetched": "2026-12-20T15:44+00:00",
    "gust": 31,
    "precip": 0.0,
    "roof": "dome",
@@ -229,5 +229,5 @@
    "wind": 7
   }
  },
- "updated": "2026-12-20T12:56+00:00"
+ "updated": "2026-12-20T15:44+00:00"
 }
