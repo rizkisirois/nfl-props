@@ -711,9 +711,272 @@
      "player": "Cameron Latu"
     }
    ]
+  },
+  "2026_16_HOU_PHI": {
+   "event_id": "3f226ec5402c6ec4d84a59be80c2fa67",
+   "fetched": "2026-12-21T03:59+00:00",
+   "fetches": 1,
+   "have": [
+    "player_anytime_td",
+    "player_pass_yds",
+    "player_reception_yds",
+    "player_receptions",
+    "player_rush_yds"
+   ],
+   "opened": true,
+   "props": [
+    {
+     "line": 233.5,
+     "over": -114,
+     "player": "C.J. Stroud",
+     "stat": "passing_yards",
+     "under": -114
+    },
+    {
+     "line": 192.5,
+     "over": -114,
+     "player": "Tanner McKee",
+     "stat": "passing_yards",
+     "under": -114
+    },
+    {
+     "line": 58.5,
+     "over": -114,
+     "player": "Nico Collins",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 29.5,
+     "over": -114,
+     "player": "Xavier Hutchinson",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 58.5,
+     "over": -114,
+     "player": "DeVonta Smith",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 29.5,
+     "over": -114,
+     "player": "Marvin Harrison Jr.",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 31.5,
+     "over": -114,
+     "player": "Tank Dell",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 24.5,
+     "over": -114,
+     "player": "Dalton Schultz",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 15.5,
+     "over": -114,
+     "player": "Woody Marks",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 2.5,
+     "over": -140,
+     "player": "Marvin Harrison Jr.",
+     "stat": "receptions",
+     "under": 106
+    },
+    {
+     "line": 3.5,
+     "over": 130,
+     "player": "Xavier Hutchinson",
+     "stat": "receptions",
+     "under": -174
+    },
+    {
+     "line": 2.5,
+     "over": -130,
+     "player": "Tank Dell",
+     "stat": "receptions",
+     "under": -102
+    },
+    {
+     "line": 2.5,
+     "over": -138,
+     "player": "Dalton Schultz",
+     "stat": "receptions",
+     "under": 104
+    },
+    {
+     "line": 4.5,
+     "over": -158,
+     "player": "Nico Collins",
+     "stat": "receptions",
+     "under": 118
+    },
+    {
+     "line": 5.5,
+     "over": 116,
+     "player": "DeVonta Smith",
+     "stat": "receptions",
+     "under": -154
+    },
+    {
+     "line": 2.5,
+     "over": -114,
+     "player": "Woody Marks",
+     "stat": "receptions",
+     "under": -114
+    },
+    {
+     "line": 13.5,
+     "over": -114,
+     "player": "C.J. Stroud",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 31.5,
+     "over": -114,
+     "player": "Woody Marks",
+     "stat": "rushing_yards",
+     "under": -114
+    }
+   ],
+   "td": [
+    {
+     "anytime": 160,
+     "player": "Woody Marks"
+    },
+    {
+     "anytime": 165,
+     "player": "Nico Collins"
+    },
+    {
+     "anytime": 230,
+     "player": "DeVonta Smith"
+    },
+    {
+     "anytime": 280,
+     "player": "Tank Bigsby"
+    },
+    {
+     "anytime": 350,
+     "player": "Tank Dell"
+    },
+    {
+     "anytime": 360,
+     "player": "Jawhar Jordan"
+    },
+    {
+     "anytime": 380,
+     "player": "Xavier Hutchinson"
+    },
+    {
+     "anytime": 390,
+     "player": "Dalton Schultz"
+    },
+    {
+     "anytime": 390,
+     "player": "Marvin Harrison Jr."
+    },
+    {
+     "anytime": 430,
+     "player": "Eli Stowers"
+    },
+    {
+     "anytime": 430,
+     "player": "Dallas Goedert"
+    },
+    {
+     "anytime": 440,
+     "player": "Will Shipley"
+    },
+    {
+     "anytime": 500,
+     "player": "Darius Cooper"
+    },
+    {
+     "anytime": 500,
+     "player": "Makai Lemon"
+    },
+    {
+     "anytime": 700,
+     "player": "Houston Texans Defense"
+    },
+    {
+     "anytime": 750,
+     "player": "C.J. Stroud"
+    },
+    {
+     "anytime": 850,
+     "player": "Cade Stover"
+    },
+    {
+     "anytime": 900,
+     "player": "Philadelphia Eagles Defense"
+    },
+    {
+     "anytime": 1000,
+     "player": "Foster Moreau"
+    },
+    {
+     "anytime": 1000,
+     "player": "Marlin Klein"
+    },
+    {
+     "anytime": 1100,
+     "player": "Elijah Moore"
+    },
+    {
+     "anytime": 1200,
+     "player": "Zach Ertz"
+    },
+    {
+     "anytime": 1400,
+     "player": "Kayshon Boutte"
+    },
+    {
+     "anytime": 1400,
+     "player": "Brevin Jordan"
+    },
+    {
+     "anytime": 1700,
+     "player": "Emari Demercado"
+    },
+    {
+     "anytime": 1700,
+     "player": "Tanner McKee"
+    },
+    {
+     "anytime": 2500,
+     "player": "Johnny Mundt"
+    },
+    {
+     "anytime": 2700,
+     "player": "Britain Covey"
+    },
+    {
+     "anytime": 2700,
+     "player": "Nikko Remigio"
+    },
+    {
+     "anytime": 3000,
+     "player": "Grant Calcaterra"
+    }
+   ]
   }
  },
- "remaining": 299,
+ "remaining": 294,
  "remaining_month": "2026-12",
- "updated": "2026-12-21T01:35+00:00"
+ "updated": "2026-12-21T03:59+00:00"
 }
