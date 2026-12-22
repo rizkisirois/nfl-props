@@ -395,6 +395,349 @@
     }
    ]
   },
+  "2026_16_CIN_IND": {
+   "event_id": "ca8982dccb6c3ae01525800317287f02",
+   "fetched": "2026-12-22T21:45+00:00",
+   "fetches": 1,
+   "have": [
+    "player_anytime_td",
+    "player_pass_yds",
+    "player_reception_yds",
+    "player_receptions",
+    "player_rush_yds"
+   ],
+   "opened": true,
+   "props": [
+    {
+     "line": 198.5,
+     "over": -114,
+     "player": "Anthony Richardson",
+     "stat": "passing_yards",
+     "under": -114
+    },
+    {
+     "line": 293.5,
+     "over": -114,
+     "player": "Joe Burrow",
+     "stat": "passing_yards",
+     "under": -114
+    },
+    {
+     "line": 33.5,
+     "over": -114,
+     "player": "Laquon Treadwell",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 14.5,
+     "over": -114,
+     "player": "Ashton Dulin",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 76.5,
+     "over": -114,
+     "player": "Tee Higgins",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 11.5,
+     "over": -114,
+     "player": "Jack Endries",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 22.5,
+     "over": -114,
+     "player": "Mike Gesicki",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 11.5,
+     "over": -120,
+     "player": "Andrei Iosivas",
+     "stat": "receiving_yards",
+     "under": -108
+    },
+    {
+     "line": 95.5,
+     "over": -114,
+     "player": "Ja'Marr Chase",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 10.5,
+     "over": -108,
+     "player": "Colbie Young",
+     "stat": "receiving_yards",
+     "under": -120
+    },
+    {
+     "line": 7.5,
+     "over": -114,
+     "player": "Dohnte Meyers",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 44.5,
+     "over": -114,
+     "player": "Tyler Warren",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 25.5,
+     "over": -114,
+     "player": "Jonathan Taylor",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 34.5,
+     "over": -114,
+     "player": "Anthony Gould",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 1.5,
+     "over": 134,
+     "player": "Ashton Dulin",
+     "stat": "receptions",
+     "under": -180
+    },
+    {
+     "line": 1.5,
+     "over": 148,
+     "player": "Andrei Iosivas",
+     "stat": "receptions",
+     "under": -200
+    },
+    {
+     "line": 1.5,
+     "over": -172,
+     "player": "Mike Gesicki",
+     "stat": "receptions",
+     "under": 128
+    },
+    {
+     "line": 2.5,
+     "over": -148,
+     "player": "Laquon Treadwell",
+     "stat": "receptions",
+     "under": 112
+    },
+    {
+     "line": 1.5,
+     "over": -118,
+     "player": "Jack Endries",
+     "stat": "receptions",
+     "under": -112
+    },
+    {
+     "line": 4.5,
+     "over": -130,
+     "player": "Tyler Warren",
+     "stat": "receptions",
+     "under": -102
+    },
+    {
+     "line": 6.5,
+     "over": -188,
+     "player": "Ja'Marr Chase",
+     "stat": "receptions",
+     "under": 140
+    },
+    {
+     "line": 0.5,
+     "over": -225,
+     "player": "Dohnte Meyers",
+     "stat": "receptions",
+     "under": 164
+    },
+    {
+     "line": 1.5,
+     "over": 144,
+     "player": "Colbie Young",
+     "stat": "receptions",
+     "under": -194
+    },
+    {
+     "line": 2.5,
+     "over": -130,
+     "player": "Anthony Gould",
+     "stat": "receptions",
+     "under": -102
+    },
+    {
+     "line": 4.5,
+     "over": -158,
+     "player": "Tee Higgins",
+     "stat": "receptions",
+     "under": 118
+    },
+    {
+     "line": 3.5,
+     "over": -114,
+     "player": "Jonathan Taylor",
+     "stat": "receptions",
+     "under": -114
+    },
+    {
+     "line": 45.5,
+     "over": -114,
+     "player": "Anthony Richardson",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 7.5,
+     "over": -114,
+     "player": "Joe Burrow",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 24.5,
+     "over": -114,
+     "player": "Seth McGowan",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 59.5,
+     "over": -114,
+     "player": "Jonathan Taylor",
+     "stat": "rushing_yards",
+     "under": -114
+    }
+   ],
+   "td": [
+    {
+     "anytime": -210,
+     "player": "Ja'Marr Chase"
+    },
+    {
+     "anytime": -170,
+     "player": "Chase Brown"
+    },
+    {
+     "anytime": -170,
+     "player": "Jonathan Taylor"
+    },
+    {
+     "anytime": -170,
+     "player": "Samaje Perine"
+    },
+    {
+     "anytime": -125,
+     "player": "Tee Higgins"
+    },
+    {
+     "anytime": 145,
+     "player": "Anthony Richardson"
+    },
+    {
+     "anytime": 190,
+     "player": "Tyler Warren"
+    },
+    {
+     "anytime": 280,
+     "player": "Mike Gesicki"
+    },
+    {
+     "anytime": 300,
+     "player": "Seth McGowan"
+    },
+    {
+     "anytime": 360,
+     "player": "Laquon Treadwell"
+    },
+    {
+     "anytime": 370,
+     "player": "Joe Burrow"
+    },
+    {
+     "anytime": 450,
+     "player": "Anthony Gould"
+    },
+    {
+     "anytime": 450,
+     "player": "Jack Endries"
+    },
+    {
+     "anytime": 500,
+     "player": "Tahj Brooks"
+    },
+    {
+     "anytime": 550,
+     "player": "Andrei Iosivas"
+    },
+    {
+     "anytime": 700,
+     "player": "Dohnte Meyers"
+    },
+    {
+     "anytime": 750,
+     "player": "Ashton Dulin"
+    },
+    {
+     "anytime": 800,
+     "player": "Colbie Young"
+    },
+    {
+     "anytime": 850,
+     "player": "Mitchell Tinsley"
+    },
+    {
+     "anytime": 850,
+     "player": "Indianapolis Colts Defense"
+    },
+    {
+     "anytime": 850,
+     "player": "Drew Sample"
+    },
+    {
+     "anytime": 1000,
+     "player": "Cincinnati Bengals Defense"
+    },
+    {
+     "anytime": 1200,
+     "player": "Deion Burks"
+    },
+    {
+     "anytime": 1700,
+     "player": "Drew Ogletree"
+    },
+    {
+     "anytime": 1700,
+     "player": "Pharaoh Brown"
+    },
+    {
+     "anytime": 1900,
+     "player": "DJ Giddens"
+    },
+    {
+     "anytime": 3000,
+     "player": "Cam Grandy"
+    },
+    {
+     "anytime": 3000,
+     "player": "Harrison Bryant"
+    },
+    {
+     "anytime": 3000,
+     "player": "Quez Watkins"
+    }
+   ]
+  },
   "2026_16_GB_CHI": {
    "event_id": "2828c07018dfafbe96aba205809cc7ac",
    "fetched": "2026-12-22T18:59+00:00",
@@ -1242,7 +1585,7 @@
    ]
   }
  },
- "remaining": 263,
+ "remaining": 258,
  "remaining_month": "2026-12",
- "updated": "2026-12-22T18:59+00:00"
+ "updated": "2026-12-22T21:45+00:00"
 }
