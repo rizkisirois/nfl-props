@@ -1342,9 +1342,278 @@
      "player": "Grant Calcaterra"
     }
    ]
+  },
+  "2026_16_LA_SEA": {
+   "event_id": "f1af9705dbd2bbe4f1555f080ad06ba2",
+   "fetched": "2026-12-22T03:56+00:00",
+   "fetches": 1,
+   "have": [
+    "player_anytime_td",
+    "player_pass_yds",
+    "player_reception_yds",
+    "player_receptions",
+    "player_rush_yds"
+   ],
+   "opened": true,
+   "props": [
+    {
+     "line": 223.5,
+     "over": -114,
+     "player": "Sam Darnold",
+     "stat": "passing_yards",
+     "under": -114
+    },
+    {
+     "line": 207.5,
+     "over": -114,
+     "player": "Matthew Stafford",
+     "stat": "passing_yards",
+     "under": -114
+    },
+    {
+     "line": 4.5,
+     "over": -102,
+     "player": "Tory Horton",
+     "stat": "receiving_yards",
+     "under": -128
+    },
+    {
+     "line": 23.5,
+     "over": -114,
+     "player": "Cooper Kupp",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 15.5,
+     "over": -114,
+     "player": "Rashid Shaheed",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 96.5,
+     "over": -114,
+     "player": "Jaxon Smith-Njigba",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 20.5,
+     "over": -114,
+     "player": "AJ Barner",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 14.5,
+     "over": -114,
+     "player": "Kyren Williams",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 10.5,
+     "over": -114,
+     "player": "Blake Corum",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 2.5,
+     "over": -122,
+     "player": "Cooper Kupp",
+     "stat": "receptions",
+     "under": -106
+    },
+    {
+     "line": 1.5,
+     "over": -138,
+     "player": "Rashid Shaheed",
+     "stat": "receptions",
+     "under": 104
+    },
+    {
+     "line": 1.5,
+     "over": -108,
+     "player": "Blake Corum",
+     "stat": "receptions",
+     "under": -122
+    },
+    {
+     "line": 2.5,
+     "over": -114,
+     "player": "AJ Barner",
+     "stat": "receptions",
+     "under": -114
+    },
+    {
+     "line": 2.5,
+     "over": -114,
+     "player": "Kyren Williams",
+     "stat": "receptions",
+     "under": -114
+    },
+    {
+     "line": 6.5,
+     "over": -122,
+     "player": "Jaxon Smith-Njigba",
+     "stat": "receptions",
+     "under": -108
+    },
+    {
+     "line": 0.5,
+     "over": -148,
+     "player": "Tory Horton",
+     "stat": "receptions",
+     "under": 112
+    },
+    {
+     "line": 4.5,
+     "over": -114,
+     "player": "Sam Darnold",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 23.5,
+     "over": -114,
+     "player": "Kyren Williams",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 76.5,
+     "over": -114,
+     "player": "Blake Corum",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 0.5,
+     "over": -102,
+     "player": "Matthew Stafford",
+     "stat": "rushing_yards",
+     "under": -128
+    }
+   ],
+   "td": [
+    {
+     "anytime": -120,
+     "player": "Emanuel Wilson"
+    },
+    {
+     "anytime": -120,
+     "player": "Zach Charbonnet"
+    },
+    {
+     "anytime": -115,
+     "player": "Jaxon Smith-Njigba"
+    },
+    {
+     "anytime": 105,
+     "player": "Blake Corum"
+    },
+    {
+     "anytime": 160,
+     "player": "AJ Barner"
+    },
+    {
+     "anytime": 200,
+     "player": "Davante Adams"
+    },
+    {
+     "anytime": 260,
+     "player": "Kyren Williams"
+    },
+    {
+     "anytime": 300,
+     "player": "Konata Mumpfield"
+    },
+    {
+     "anytime": 300,
+     "player": "Colby Parkinson"
+    },
+    {
+     "anytime": 370,
+     "player": "Cooper Kupp"
+    },
+    {
+     "anytime": 420,
+     "player": "Tyler Higbee"
+    },
+    {
+     "anytime": 490,
+     "player": "Rashid Shaheed"
+    },
+    {
+     "anytime": 650,
+     "player": "Seattle Seahawks Defense"
+    },
+    {
+     "anytime": 900,
+     "player": "Los Angeles Rams Defense"
+    },
+    {
+     "anytime": 950,
+     "player": "Velus Jones Jr."
+    },
+    {
+     "anytime": 1000,
+     "player": "Max Klare"
+    },
+    {
+     "anytime": 1200,
+     "player": "Tory Horton"
+    },
+    {
+     "anytime": 1200,
+     "player": "CJ Daniels"
+    },
+    {
+     "anytime": 1300,
+     "player": "Xavier Smith"
+    },
+    {
+     "anytime": 1300,
+     "player": "Tutu Atwell"
+    },
+    {
+     "anytime": 1600,
+     "player": "Sam Darnold"
+    },
+    {
+     "anytime": 1700,
+     "player": "Eric Saubert"
+    },
+    {
+     "anytime": 2200,
+     "player": "Matthew Stafford"
+    },
+    {
+     "anytime": 2200,
+     "player": "Brady Russell"
+    },
+    {
+     "anytime": 3000,
+     "player": "Brennan Presley"
+    },
+    {
+     "anytime": 3500,
+     "player": "Nick Kallerup"
+    },
+    {
+     "anytime": 3500,
+     "player": "Jack Stoll"
+    },
+    {
+     "anytime": 4000,
+     "player": "Ronnie Rivers"
+    }
+   ]
   }
  },
- "remaining": 276,
+ "remaining": 271,
  "remaining_month": "2026-12",
- "updated": "2026-12-21T21:49+00:00"
+ "updated": "2026-12-22T03:56+00:00"
 }
