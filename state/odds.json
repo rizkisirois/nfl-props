@@ -1054,8 +1054,8 @@
   },
   "2026_16_HOU_PHI": {
    "event_id": "3f226ec5402c6ec4d84a59be80c2fa67",
-   "fetched": "2026-12-22T07:12+00:00",
-   "fetches": 2,
+   "fetched": "2026-12-23T07:12+00:00",
+   "fetches": 3,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
@@ -1066,42 +1066,42 @@
    "opened": true,
    "props": [
     {
-     "line": 228.5,
+     "line": 218.5,
      "over": -114,
      "player": "C.J. Stroud",
      "stat": "passing_yards",
      "under": -114
     },
     {
-     "line": 189.5,
+     "line": 180.5,
      "over": -114,
      "player": "Tanner McKee",
      "stat": "passing_yards",
      "under": -114
     },
     {
-     "line": 58.5,
+     "line": 51.5,
      "over": -114,
      "player": "Nico Collins",
      "stat": "receiving_yards",
      "under": -114
     },
     {
-     "line": 29.5,
+     "line": 27.5,
      "over": -114,
      "player": "Xavier Hutchinson",
      "stat": "receiving_yards",
      "under": -114
     },
     {
-     "line": 57.5,
+     "line": 55.5,
      "over": -114,
      "player": "DeVonta Smith",
      "stat": "receiving_yards",
      "under": -114
     },
     {
-     "line": 29.5,
+     "line": 26.5,
      "over": -114,
      "player": "Marvin Harrison Jr.",
      "stat": "receiving_yards",
@@ -1109,20 +1109,20 @@
     },
     {
      "line": 31.5,
-     "over": -114,
+     "over": -110,
      "player": "Tank Dell",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -118
     },
     {
-     "line": 24.5,
+     "line": 21.5,
      "over": -114,
      "player": "Dalton Schultz",
      "stat": "receiving_yards",
      "under": -114
     },
     {
-     "line": 15.5,
+     "line": 13.5,
      "over": -114,
      "player": "Woody Marks",
      "stat": "receiving_yards",
@@ -1130,17 +1130,17 @@
     },
     {
      "line": 2.5,
-     "over": -140,
+     "over": -114,
      "player": "Marvin Harrison Jr.",
      "stat": "receptions",
-     "under": 106
+     "under": -114
     },
     {
-     "line": 3.5,
-     "over": 130,
+     "line": 2.5,
+     "over": -166,
      "player": "Xavier Hutchinson",
      "stat": "receptions",
-     "under": -174
+     "under": 124
     },
     {
      "line": 2.5,
@@ -1158,36 +1158,50 @@
     },
     {
      "line": 4.5,
-     "over": -158,
+     "over": -102,
      "player": "Nico Collins",
      "stat": "receptions",
-     "under": 118
+     "under": -130
     },
     {
-     "line": 5.5,
-     "over": 124,
+     "line": 4.5,
+     "over": -152,
      "player": "DeVonta Smith",
      "stat": "receptions",
-     "under": -166
+     "under": 114
     },
     {
      "line": 2.5,
-     "over": -114,
+     "over": 112,
      "player": "Woody Marks",
      "stat": "receptions",
-     "under": -114
+     "under": -148
     },
     {
-     "line": 13.5,
+     "line": 12.5,
      "over": -114,
      "player": "C.J. Stroud",
      "stat": "rushing_yards",
      "under": -114
     },
     {
-     "line": 31.5,
+     "line": 36.5,
      "over": -114,
      "player": "Woody Marks",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 33.5,
+     "over": -114,
+     "player": "Jawhar Jordan",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 7.5,
+     "over": -114,
+     "player": "Tanner McKee",
      "stat": "rushing_yards",
      "under": -114
     }
@@ -1931,7 +1945,7 @@
    ]
   }
  },
- "remaining": 245,
+ "remaining": 241,
  "remaining_month": "2026-12",
- "updated": "2026-12-23T03:57+00:00"
+ "updated": "2026-12-23T07:12+00:00"
 }
