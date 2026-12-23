@@ -2,7 +2,7 @@
 "game_id":"2026_16_HOU_PHI",
 "week":16,
 "kickoff":"2026-12-24 20:15",
-"weather":"rain",
+"weather":"clear",
 "props":[
 {
 "pid":"00-0030061",
@@ -1478,5 +1478,5 @@
 "guard":false
 }
 ],
-"saved":"2026-12-23T07:15+00:00"
+"saved":"2026-12-23T21:47+00:00"
 }
