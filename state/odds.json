@@ -1317,8 +1317,8 @@
   },
   "2026_16_LA_SEA": {
    "event_id": "f1af9705dbd2bbe4f1555f080ad06ba2",
-   "fetched": "2026-12-22T03:56+00:00",
-   "fetches": 1,
+   "fetched": "2026-12-23T03:57+00:00",
+   "fetches": 2,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
@@ -1350,7 +1350,7 @@
      "under": -128
     },
     {
-     "line": 23.5,
+     "line": 21.5,
      "over": -114,
      "player": "Cooper Kupp",
      "stat": "receiving_yards",
@@ -1371,7 +1371,7 @@
      "under": -114
     },
     {
-     "line": 20.5,
+     "line": 19.5,
      "over": -114,
      "player": "AJ Barner",
      "stat": "receiving_yards",
@@ -1385,7 +1385,7 @@
      "under": -114
     },
     {
-     "line": 10.5,
+     "line": 11.5,
      "over": -114,
      "player": "Blake Corum",
      "stat": "receiving_yards",
@@ -1393,10 +1393,10 @@
     },
     {
      "line": 2.5,
-     "over": -122,
+     "over": 106,
      "player": "Cooper Kupp",
      "stat": "receptions",
-     "under": -106
+     "under": -140
     },
     {
      "line": 1.5,
@@ -1407,17 +1407,17 @@
     },
     {
      "line": 1.5,
-     "over": -108,
+     "over": -130,
      "player": "Blake Corum",
      "stat": "receptions",
-     "under": -122
+     "under": -102
     },
     {
      "line": 2.5,
-     "over": -114,
+     "over": -102,
      "player": "AJ Barner",
      "stat": "receptions",
-     "under": -114
+     "under": -130
     },
     {
      "line": 2.5,
@@ -1442,10 +1442,10 @@
     },
     {
      "line": 4.5,
-     "over": -114,
+     "over": -113,
      "player": "Sam Darnold",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -115
     },
     {
      "line": 23.5,
@@ -1467,6 +1467,20 @@
      "player": "Matthew Stafford",
      "stat": "rushing_yards",
      "under": -128
+    },
+    {
+     "line": 43.5,
+     "over": -114,
+     "player": "Davante Adams",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 3.5,
+     "over": -148,
+     "player": "Davante Adams",
+     "stat": "receptions",
+     "under": 112
     }
    ],
    "td": [
@@ -1917,7 +1931,7 @@
    ]
   }
  },
- "remaining": 249,
+ "remaining": 245,
  "remaining_month": "2026-12",
- "updated": "2026-12-23T01:11+00:00"
+ "updated": "2026-12-23T03:57+00:00"
 }
