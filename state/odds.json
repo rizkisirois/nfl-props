@@ -5,8 +5,8 @@
  "games": {
   "2026_16_BUF_DEN": {
    "event_id": "126f27c71e8130ef87de0d137e833d9b",
-   "fetched": "2026-12-21T21:49+00:00",
-   "fetches": 1,
+   "fetched": "2026-12-23T01:11+00:00",
+   "fetches": 2,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
@@ -17,7 +17,7 @@
    "opened": true,
    "props": [
     {
-     "line": 226.5,
+     "line": 228.5,
      "over": -114,
      "player": "Bo Nix",
      "stat": "passing_yards",
@@ -31,7 +31,7 @@
      "under": -114
     },
     {
-     "line": 48.5,
+     "line": 51.5,
      "over": -114,
      "player": "Khalil Shakir",
      "stat": "receiving_yards",
@@ -101,7 +101,7 @@
      "under": -114
     },
     {
-     "line": 29.5,
+     "line": 30.5,
      "over": -114,
      "player": "RJ Harvey",
      "stat": "receiving_yards",
@@ -129,7 +129,7 @@
      "under": -114
     },
     {
-     "line": 16.5,
+     "line": 15.5,
      "over": -114,
      "player": "Ty Johnson",
      "stat": "receiving_yards",
@@ -144,10 +144,10 @@
     },
     {
      "line": 3.5,
-     "over": -125,
+     "over": -162,
      "player": "RJ Harvey",
      "stat": "receptions",
-     "under": -106
+     "under": 122
     },
     {
      "line": 1.5,
@@ -158,10 +158,10 @@
     },
     {
      "line": 4.5,
-     "over": 124,
+     "over": -112,
      "player": "Khalil Shakir",
      "stat": "receptions",
-     "under": -166
+     "under": -118
     },
     {
      "line": 2.5,
@@ -235,10 +235,10 @@
     },
     {
      "line": 1.5,
-     "over": -205,
+     "over": -188,
      "player": "Ty Johnson",
      "stat": "receptions",
-     "under": 152
+     "under": 140
     },
     {
      "line": 8.5,
@@ -255,7 +255,7 @@
      "under": -114
     },
     {
-     "line": 57.5,
+     "line": 55.5,
      "over": -114,
      "player": "Jonah Coleman",
      "stat": "rushing_yards",
@@ -269,7 +269,7 @@
      "under": -114
     },
     {
-     "line": 85.5,
+     "line": 88.5,
      "over": -114,
      "player": "James Cook",
      "stat": "rushing_yards",
@@ -1583,9 +1583,341 @@
      "player": "Ronnie Rivers"
     }
    ]
+  },
+  "2026_16_WAS_MIN": {
+   "event_id": "cf5cefa5556bcd0156bd394171ef6c8e",
+   "fetched": "2026-12-23T01:11+00:00",
+   "fetches": 1,
+   "have": [
+    "player_anytime_td",
+    "player_pass_yds",
+    "player_reception_yds",
+    "player_receptions",
+    "player_rush_yds"
+   ],
+   "opened": true,
+   "props": [
+    {
+     "line": 241.5,
+     "over": -114,
+     "player": "Kirk Cousins",
+     "stat": "passing_yards",
+     "under": -114
+    },
+    {
+     "line": 193.5,
+     "over": -114,
+     "player": "Jayden Daniels",
+     "stat": "passing_yards",
+     "under": -114
+    },
+    {
+     "line": 7.5,
+     "over": -114,
+     "player": "Austin Ekeler",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 77.5,
+     "over": -114,
+     "player": "Justin Jefferson",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 5.5,
+     "over": -114,
+     "player": "Rachaad White",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 45.5,
+     "over": -114,
+     "player": "Jordan Addison",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 42.5,
+     "over": -114,
+     "player": "Antonio Williams",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 11.5,
+     "over": -114,
+     "player": "Myles Price",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 16.5,
+     "over": -114,
+     "player": "Aaron Jones",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 27.5,
+     "over": -114,
+     "player": "Chig Okonkwo",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 46.5,
+     "over": -114,
+     "player": "T.J. Hockenson",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 1.5,
+     "over": 108,
+     "player": "Jordan Mason",
+     "stat": "receiving_yards",
+     "under": -140
+    },
+    {
+     "line": 6.5,
+     "over": -130,
+     "player": "Justin Jefferson",
+     "stat": "receptions",
+     "under": -102
+    },
+    {
+     "line": 3.5,
+     "over": -166,
+     "player": "Antonio Williams",
+     "stat": "receptions",
+     "under": 124
+    },
+    {
+     "line": 1.5,
+     "over": -106,
+     "player": "Austin Ekeler",
+     "stat": "receptions",
+     "under": -125
+    },
+    {
+     "line": 1.5,
+     "over": -138,
+     "player": "Myles Price",
+     "stat": "receptions",
+     "under": 104
+    },
+    {
+     "line": 4.5,
+     "over": -122,
+     "player": "T.J. Hockenson",
+     "stat": "receptions",
+     "under": -108
+    },
+    {
+     "line": 2.5,
+     "over": -108,
+     "player": "Aaron Jones",
+     "stat": "receptions",
+     "under": -122
+    },
+    {
+     "line": 3.5,
+     "over": -178,
+     "player": "Jordan Addison",
+     "stat": "receptions",
+     "under": 132
+    },
+    {
+     "line": 3.5,
+     "over": 114,
+     "player": "Chig Okonkwo",
+     "stat": "receptions",
+     "under": -152
+    },
+    {
+     "line": 1.5,
+     "over": 130,
+     "player": "Rachaad White",
+     "stat": "receptions",
+     "under": -174
+    },
+    {
+     "line": 0.5,
+     "over": -138,
+     "player": "Jordan Mason",
+     "stat": "receptions",
+     "under": 104
+    },
+    {
+     "line": 49.5,
+     "over": -114,
+     "player": "Jacory Croskey-Merritt",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 39.5,
+     "over": -114,
+     "player": "Jordan Mason",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 4.5,
+     "over": -114,
+     "player": "Rachaad White",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 15.5,
+     "over": -114,
+     "player": "Austin Ekeler",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 0.5,
+     "over": -108,
+     "player": "Kirk Cousins",
+     "stat": "rushing_yards",
+     "under": -120
+    },
+    {
+     "line": 28.5,
+     "over": -114,
+     "player": "Jayden Daniels",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 35.5,
+     "over": -114,
+     "player": "Aaron Jones",
+     "stat": "rushing_yards",
+     "under": -114
+    }
+   ],
+   "td": [
+    {
+     "anytime": -130,
+     "player": "Justin Jefferson"
+    },
+    {
+     "anytime": 105,
+     "player": "Jacory Croskey-Merritt"
+    },
+    {
+     "anytime": 140,
+     "player": "Aaron Jones"
+    },
+    {
+     "anytime": 160,
+     "player": "Jordan Mason"
+    },
+    {
+     "anytime": 195,
+     "player": "T.J. Hockenson"
+    },
+    {
+     "anytime": 195,
+     "player": "Jordan Addison"
+    },
+    {
+     "anytime": 320,
+     "player": "Stefon Diggs"
+    },
+    {
+     "anytime": 380,
+     "player": "Jayden Daniels"
+    },
+    {
+     "anytime": 380,
+     "player": "Antonio Williams"
+    },
+    {
+     "anytime": 420,
+     "player": "Chig Okonkwo"
+    },
+    {
+     "anytime": 550,
+     "player": "Myles Price"
+    },
+    {
+     "anytime": 600,
+     "player": "Austin Ekeler"
+    },
+    {
+     "anytime": 700,
+     "player": "Van Jefferson"
+    },
+    {
+     "anytime": 700,
+     "player": "Minnesota Vikings Defense"
+    },
+    {
+     "anytime": 850,
+     "player": "Ben Yurosek"
+    },
+    {
+     "anytime": 900,
+     "player": "Jaden Bradley"
+    },
+    {
+     "anytime": 1000,
+     "player": "Rachaad White"
+    },
+    {
+     "anytime": 1200,
+     "player": "Cody White"
+    },
+    {
+     "anytime": 1200,
+     "player": "Washington Commanders Defense"
+    },
+    {
+     "anytime": 1500,
+     "player": "Kirk Cousins"
+    },
+    {
+     "anytime": 2200,
+     "player": "Colson Yankoff"
+    },
+    {
+     "anytime": 2200,
+     "player": "Ben Sinnott"
+    },
+    {
+     "anytime": 2200,
+     "player": "John Bates"
+    },
+    {
+     "anytime": 2700,
+     "player": "Devin Culp"
+    },
+    {
+     "anytime": 2700,
+     "player": "Jeshaun Jones"
+    },
+    {
+     "anytime": 2700,
+     "player": "Tai Felton"
+    },
+    {
+     "anytime": 3000,
+     "player": "DeeJay Dallas"
+    },
+    {
+     "anytime": 3500,
+     "player": "Max Bredeson"
+    }
+   ]
   }
  },
- "remaining": 258,
+ "remaining": 249,
  "remaining_month": "2026-12",
- "updated": "2026-12-22T21:45+00:00"
+ "updated": "2026-12-23T01:11+00:00"
 }
