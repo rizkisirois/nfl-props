@@ -1,9 +1,9 @@
 {
  "games": {
   "2026_16_ARI_NO": {
-   "chance": 10,
+   "chance": 7,
    "feels": 48,
-   "fetched": "2026-12-24T18:55+00:00",
+   "fetched": "2026-12-24T21:45+00:00",
    "gust": 16,
    "precip": 0.0,
    "roof": "dome",
@@ -13,21 +13,21 @@
    "wind": 11
   },
   "2026_16_BUF_DEN": {
-   "chance": 0,
-   "feels": 48,
-   "fetched": "2026-12-24T18:55+00:00",
+   "chance": 1,
+   "feels": 49,
+   "fetched": "2026-12-24T21:45+00:00",
    "gust": 22,
    "precip": 0.0,
    "roof": "outdoors",
    "setting": "clear",
    "snow": 0.0,
-   "temp": 57,
-   "wind": 9
+   "temp": 56,
+   "wind": 8
   },
   "2026_16_CAR_PIT": {
-   "chance": 27,
+   "chance": 29,
    "feels": 32,
-   "fetched": "2026-12-24T18:55+00:00",
+   "fetched": "2026-12-24T21:45+00:00",
    "gust": 12,
    "precip": 0.07,
    "roof": "outdoors",
@@ -37,9 +37,9 @@
    "wind": 4
   },
   "2026_16_CIN_IND": {
-   "chance": 3,
+   "chance": 2,
    "feels": 35,
-   "fetched": "2026-12-24T18:55+00:00",
+   "fetched": "2026-12-24T21:45+00:00",
    "gust": 29,
    "precip": 0.0,
    "roof": "closed",
@@ -49,9 +49,9 @@
    "wind": 9
   },
   "2026_16_CLE_BAL": {
-   "chance": 11,
+   "chance": 21,
    "feels": 36,
-   "fetched": "2026-12-24T18:55+00:00",
+   "fetched": "2026-12-24T21:45+00:00",
    "gust": 23,
    "precip": 0.0,
    "roof": "outdoors",
@@ -63,31 +63,31 @@
   "2026_16_GB_CHI": {
    "chance": 1,
    "feels": 14,
-   "fetched": "2026-12-24T18:55+00:00",
-   "gust": 30,
+   "fetched": "2026-12-24T21:45+00:00",
+   "gust": 28,
    "precip": 0.0,
    "roof": "outdoors",
-   "setting": "wind",
+   "setting": "clear",
    "snow": 0.0,
-   "temp": 26,
-   "wind": 15
+   "temp": 27,
+   "wind": 14
   },
   "2026_16_HOU_PHI": {
    "chance": 96,
-   "feels": 61,
-   "fetched": "2026-12-24T18:55+00:00",
-   "gust": 30,
-   "precip": 0.35,
+   "feels": 63,
+   "fetched": "2026-12-24T21:45+00:00",
+   "gust": 24,
+   "precip": 0.34,
    "roof": "outdoors",
    "setting": "rain",
    "snow": 0.0,
-   "temp": 61,
+   "temp": 63,
    "wind": 11
   },
   "2026_16_JAX_DAL": {
    "chance": 0,
    "feels": 46,
-   "fetched": "2026-12-24T18:55+00:00",
+   "fetched": "2026-12-24T21:45+00:00",
    "gust": 22,
    "precip": 0.0,
    "roof": "closed",
@@ -97,9 +97,9 @@
    "wind": 8
   },
   "2026_16_LAC_MIA": {
-   "chance": 40,
+   "chance": 20,
    "feels": 76,
-   "fetched": "2026-12-24T18:55+00:00",
+   "fetched": "2026-12-24T21:45+00:00",
    "gust": 8,
    "precip": 0.0,
    "roof": "outdoors",
@@ -109,21 +109,21 @@
    "wind": 8
   },
   "2026_16_LA_SEA": {
-   "chance": 2,
+   "chance": 1,
    "feels": 36,
-   "fetched": "2026-12-24T18:55+00:00",
-   "gust": 16,
+   "fetched": "2026-12-24T21:45+00:00",
+   "gust": 23,
    "precip": 0.0,
    "roof": "outdoors",
    "setting": "clear",
    "snow": 0.0,
    "temp": 42,
-   "wind": 5
+   "wind": 7
   },
   "2026_16_NE_NYJ": {
-   "chance": 9,
+   "chance": 10,
    "feels": 40,
-   "fetched": "2026-12-24T18:55+00:00",
+   "fetched": "2026-12-24T21:45+00:00",
    "gust": 18,
    "precip": 0.0,
    "roof": "outdoors",
@@ -135,7 +135,7 @@
   "2026_16_NYG_DET": {
    "chance": 1,
    "feels": 30,
-   "fetched": "2026-12-24T18:55+00:00",
+   "fetched": "2026-12-24T21:45+00:00",
    "gust": 4,
    "precip": 0.0,
    "roof": "dome",
@@ -147,7 +147,7 @@
   "2026_16_SF_KC": {
    "chance": 0,
    "feels": 40,
-   "fetched": "2026-12-24T18:55+00:00",
+   "fetched": "2026-12-24T21:45+00:00",
    "gust": 19,
    "precip": 0.0,
    "roof": "outdoors",
@@ -157,9 +157,9 @@
    "wind": 8
   },
   "2026_16_TB_ATL": {
-   "chance": 49,
+   "chance": 45,
    "feels": 38,
-   "fetched": "2026-12-24T18:55+00:00",
+   "fetched": "2026-12-24T21:45+00:00",
    "gust": 20,
    "precip": 0.0,
    "roof": "closed",
@@ -171,7 +171,7 @@
   "2026_16_TEN_LV": {
    "chance": 0,
    "feels": 48,
-   "fetched": "2026-12-24T18:55+00:00",
+   "fetched": "2026-12-24T21:45+00:00",
    "gust": 9,
    "precip": 0.0,
    "roof": "dome",
@@ -183,7 +183,7 @@
   "2026_16_WAS_MIN": {
    "chance": 0,
    "feels": 10,
-   "fetched": "2026-12-24T18:55+00:00",
+   "fetched": "2026-12-24T21:45+00:00",
    "gust": 11,
    "precip": 0.0,
    "roof": "dome",
@@ -193,5 +193,5 @@
    "wind": 4
   }
  },
- "updated": "2026-12-24T18:55+00:00"
+ "updated": "2026-12-24T21:45+00:00"
 }

@@ -1,12 +1,12 @@
 {
  "enabled": true,
- "final_credit": 15.0,
+ "final_credit": 16.0,
  "final_month": "2026-12",
  "games": {
   "2026_16_ARI_NO": {
    "event_id": "8fd00347b6d77ce384d83cba814430d7",
-   "fetched": "2026-12-23T18:58+00:00",
-   "fetches": 1,
+   "fetched": "2026-12-24T21:45+00:00",
+   "fetches": 2,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
@@ -38,7 +38,7 @@
      "under": -114
     },
     {
-     "line": 35.5,
+     "line": 36.5,
      "over": -114,
      "player": "Juwan Johnson",
      "stat": "receiving_yards",
@@ -81,17 +81,17 @@
     },
     {
      "line": 3.5,
-     "over": -136,
+     "over": -122,
      "player": "Jordyn Tyson",
      "stat": "receptions",
-     "under": 102
+     "under": -108
     },
     {
      "line": 3.5,
-     "over": -102,
+     "over": -122,
      "player": "Juwan Johnson",
      "stat": "receptions",
-     "under": -130
+     "under": -106
     },
     {
      "line": 6.5,
@@ -115,18 +115,46 @@
      "under": -108
     },
     {
-     "line": 52.5,
+     "line": 49.5,
      "over": -114,
      "player": "Travis Etienne Jr.",
      "stat": "rushing_yards",
      "under": -114
     },
     {
-     "line": 20.5,
+     "line": 18.5,
      "over": -114,
      "player": "Spencer Rattler",
      "stat": "rushing_yards",
      "under": -114
+    },
+    {
+     "line": 12.5,
+     "over": -114,
+     "player": "Travis Etienne Jr.",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 26.5,
+     "over": -114,
+     "player": "Devaughn Vele",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 2.5,
+     "over": -102,
+     "player": "Devaughn Vele",
+     "stat": "receptions",
+     "under": -130
+    },
+    {
+     "line": 2.5,
+     "over": 106,
+     "player": "Travis Etienne Jr.",
+     "stat": "receptions",
+     "under": -140
     }
    ],
    "td": [
@@ -640,8 +668,8 @@
   },
   "2026_16_CAR_PIT": {
    "event_id": "74cb0e112d069cdbda1671ae85531f43",
-   "fetched": "2026-12-23T18:58+00:00",
-   "fetches": 1,
+   "fetched": "2026-12-24T21:45+00:00",
+   "fetches": 2,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
@@ -659,28 +687,28 @@
      "under": -114
     },
     {
-     "line": 180.5,
+     "line": 174.5,
      "over": -114,
      "player": "Will Howard",
      "stat": "passing_yards",
      "under": -114
     },
     {
-     "line": 44.5,
+     "line": 43.5,
      "over": -114,
      "player": "DK Metcalf",
      "stat": "receiving_yards",
      "under": -114
     },
     {
-     "line": 46.5,
+     "line": 43.5,
      "over": -114,
      "player": "Jalen Coker",
      "stat": "receiving_yards",
      "under": -114
     },
     {
-     "line": 67.5,
+     "line": 70.5,
      "over": -114,
      "player": "Tetairoa McMillan",
      "stat": "receiving_yards",
@@ -694,7 +722,7 @@
      "under": -114
     },
     {
-     "line": 9.5,
+     "line": 8.5,
      "over": -114,
      "player": "Michael Pittman Jr.",
      "stat": "receiving_yards",
@@ -715,7 +743,7 @@
      "under": -114
     },
     {
-     "line": 29.5,
+     "line": 28.5,
      "over": -114,
      "player": "Germie Bernard",
      "stat": "receiving_yards",
@@ -744,10 +772,10 @@
     },
     {
      "line": 3.5,
-     "over": 122,
+     "over": 134,
      "player": "Germie Bernard",
      "stat": "receptions",
-     "under": -162
+     "under": -180
     },
     {
      "line": 2.5,
@@ -771,32 +799,32 @@
      "under": -108
     },
     {
-     "line": 4.5,
-     "over": -172,
+     "line": 5.5,
+     "over": -108,
      "player": "Tetairoa McMillan",
      "stat": "receptions",
-     "under": 128
+     "under": -122
     },
     {
      "line": 1.5,
-     "over": 134,
+     "over": 154,
      "player": "Michael Pittman Jr.",
      "stat": "receptions",
-     "under": -180
-    },
-    {
-     "line": 3.5,
-     "over": -148,
-     "player": "Jalen Coker",
-     "stat": "receptions",
-     "under": 112
+     "under": -210
     },
     {
      "line": 3.5,
      "over": -118,
-     "player": "DK Metcalf",
+     "player": "Jalen Coker",
      "stat": "receptions",
      "under": -112
+    },
+    {
+     "line": 3.5,
+     "over": -106,
+     "player": "DK Metcalf",
+     "stat": "receptions",
+     "under": -125
     },
     {
      "line": 2.5,
@@ -827,14 +855,14 @@
      "under": -102
     },
     {
-     "line": 85.5,
+     "line": 80.5,
      "over": -114,
      "player": "Chuba Hubbard",
      "stat": "rushing_yards",
      "under": -114
     },
     {
-     "line": 16.5,
+     "line": 17.5,
      "over": -114,
      "player": "Will Howard",
      "stat": "rushing_yards",
@@ -848,14 +876,14 @@
      "under": -114
     },
     {
-     "line": 35.5,
+     "line": 38.5,
      "over": -114,
      "player": "Rico Dowdle",
      "stat": "rushing_yards",
      "under": -114
     },
     {
-     "line": 63.5,
+     "line": 54.5,
      "over": -114,
      "player": "Jaylen Warren",
      "stat": "rushing_yards",
@@ -1322,8 +1350,8 @@
   },
   "2026_16_CLE_BAL": {
    "event_id": "0f23afce92c2f0af28973c0a7533763e",
-   "fetched": "2026-12-23T18:58+00:00",
-   "fetches": 1,
+   "fetched": "2026-12-24T21:45+00:00",
+   "fetches": 2,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
@@ -1341,14 +1369,14 @@
      "under": -114
     },
     {
-     "line": 230.5,
+     "line": 228.5,
      "over": -114,
      "player": "Jacoby Brissett",
      "stat": "passing_yards",
      "under": -114
     },
     {
-     "line": 18.5,
+     "line": 17.5,
      "over": -114,
      "player": "Justice Hill",
      "stat": "receiving_yards",
@@ -1376,14 +1404,14 @@
      "under": -114
     },
     {
-     "line": 51.5,
+     "line": 52.5,
      "over": -114,
      "player": "Harold Fannin Jr.",
      "stat": "receiving_yards",
      "under": -114
     },
     {
-     "line": 34.5,
+     "line": 38.5,
      "over": -114,
      "player": "Denzel Boston",
      "stat": "receiving_yards",
@@ -1398,24 +1426,24 @@
     },
     {
      "line": 4.5,
-     "over": -130,
+     "over": -154,
      "player": "Harold Fannin Jr.",
      "stat": "receptions",
-     "under": -102
+     "under": 116
+    },
+    {
+     "line": 2.5,
+     "over": -132,
+     "player": "Justice Hill",
+     "stat": "receptions",
+     "under": 100
     },
     {
      "line": 2.5,
      "over": -148,
-     "player": "Justice Hill",
-     "stat": "receptions",
-     "under": 112
-    },
-    {
-     "line": 2.5,
-     "over": -154,
      "player": "Mark Andrews",
      "stat": "receptions",
-     "under": 116
+     "under": 112
     },
     {
      "line": 5.5,
@@ -1426,13 +1454,13 @@
     },
     {
      "line": 2.5,
-     "over": -140,
+     "over": -172,
      "player": "Denzel Boston",
      "stat": "receptions",
-     "under": 106
+     "under": 128
     },
     {
-     "line": 60.5,
+     "line": 59.5,
      "over": -114,
      "player": "Derrick Henry",
      "stat": "rushing_yards",
@@ -1453,11 +1481,116 @@
      "under": -114
     },
     {
-     "line": 6.5,
-     "over": -106,
+     "line": 5.5,
+     "over": -114,
      "player": "Jacoby Brissett",
      "stat": "rushing_yards",
-     "under": -122
+     "under": -114
+    },
+    {
+     "line": 11.5,
+     "over": -114,
+     "player": "Matthew Hibner",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 6.5,
+     "over": -114,
+     "player": "Quinshon Judkins",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 8.5,
+     "over": -114,
+     "player": "Derrick Henry",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 19.5,
+     "over": -114,
+     "player": "Dylan Sampson",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 18.5,
+     "over": -114,
+     "player": "Jerry Jeudy",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 33.5,
+     "over": -114,
+     "player": "Ja'Kobi Lane",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 1.5,
+     "over": 120,
+     "player": "Matthew Hibner",
+     "stat": "receptions",
+     "under": -160
+    },
+    {
+     "line": 1.5,
+     "over": -114,
+     "player": "Derrick Henry",
+     "stat": "receptions",
+     "under": -114
+    },
+    {
+     "line": 2.5,
+     "over": -125,
+     "player": "Dylan Sampson",
+     "stat": "receptions",
+     "under": -106
+    },
+    {
+     "line": 1.5,
+     "over": 134,
+     "player": "Quinshon Judkins",
+     "stat": "receptions",
+     "under": -180
+    },
+    {
+     "line": 1.5,
+     "over": -172,
+     "player": "Jerry Jeudy",
+     "stat": "receptions",
+     "under": 128
+    },
+    {
+     "line": 2.5,
+     "over": -114,
+     "player": "Ja'Kobi Lane",
+     "stat": "receptions",
+     "under": -114
+    },
+    {
+     "line": 40.5,
+     "over": -114,
+     "player": "Quinshon Judkins",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 13.5,
+     "over": -114,
+     "player": "Dylan Sampson",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 10.5,
+     "over": -114,
+     "player": "Raheim Sanders",
+     "stat": "rushing_yards",
+     "under": -114
     }
    ],
    "td": [
@@ -1930,9 +2063,11 @@
    ]
   },
   "2026_16_HOU_PHI": {
+   "closing": true,
    "event_id": "3f226ec5402c6ec4d84a59be80c2fa67",
-   "fetched": "2026-12-24T07:12+00:00",
-   "fetches": 4,
+   "fetched": "2026-12-24T21:45+00:00",
+   "fetches": 5,
+   "final_done": true,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
@@ -1943,7 +2078,7 @@
    "opened": true,
    "props": [
     {
-     "line": 216.5,
+     "line": 213.5,
      "over": -113,
      "player": "C.J. Stroud",
      "stat": "passing_yards",
@@ -1971,25 +2106,25 @@
      "under": -113
     },
     {
-     "line": 54.5,
+     "line": 55.5,
      "over": -113,
      "player": "DeVonta Smith",
      "stat": "receiving_yards",
      "under": -113
     },
     {
-     "line": 26.5,
+     "line": 28.5,
      "over": -113,
      "player": "Marvin Harrison Jr.",
      "stat": "receiving_yards",
      "under": -113
     },
     {
-     "line": 31.5,
-     "over": -111,
+     "line": 29.5,
+     "over": -113,
      "player": "Tank Dell",
      "stat": "receiving_yards",
-     "under": -115
+     "under": -113
     },
     {
      "line": 21.5,
@@ -2007,10 +2142,10 @@
     },
     {
      "line": 2.5,
-     "over": -114,
+     "over": -130,
      "player": "Marvin Harrison Jr.",
      "stat": "receptions",
-     "under": -114
+     "under": -102
     },
     {
      "line": 3.5,
@@ -2021,10 +2156,10 @@
     },
     {
      "line": 2.5,
-     "over": -130,
+     "over": -114,
      "player": "Tank Dell",
      "stat": "receptions",
-     "under": -102
+     "under": -114
     },
     {
      "line": 2.5,
@@ -2035,10 +2170,10 @@
     },
     {
      "line": 4.5,
-     "over": 102,
+     "over": -102,
      "player": "Nico Collins",
      "stat": "receptions",
-     "under": -136
+     "under": -130
     },
     {
      "line": 4.5,
@@ -2049,10 +2184,10 @@
     },
     {
      "line": 2.5,
-     "over": 116,
+     "over": 114,
      "player": "Woody Marks",
      "stat": "receptions",
-     "under": -154
+     "under": -152
     },
     {
      "line": 12.5,
@@ -2062,7 +2197,7 @@
      "under": -113
     },
     {
-     "line": 38.5,
+     "line": 52.5,
      "over": -113,
      "player": "Woody Marks",
      "stat": "rushing_yards",
@@ -2077,13 +2212,13 @@
     },
     {
      "line": 7.5,
-     "over": -113,
+     "over": -106,
      "player": "Tanner McKee",
      "stat": "rushing_yards",
-     "under": -113
+     "under": -120
     },
     {
-     "line": 26.5,
+     "line": 27.5,
      "over": -113,
      "player": "Makai Lemon",
      "stat": "receiving_yards",
@@ -2104,7 +2239,7 @@
      "under": -113
     },
     {
-     "line": 25.5,
+     "line": 27.5,
      "over": -113,
      "player": "Dallas Goedert",
      "stat": "receiving_yards",
@@ -2133,17 +2268,17 @@
     },
     {
      "line": 3.5,
-     "over": 116,
+     "over": 104,
      "player": "Makai Lemon",
      "stat": "receptions",
-     "under": -154
+     "under": -138
     },
     {
      "line": 2.5,
-     "over": 142,
+     "over": 148,
      "player": "Tank Bigsby",
      "stat": "receptions",
-     "under": -192
+     "under": -200
     },
     {
      "line": 1.5,
@@ -2154,20 +2289,20 @@
     },
     {
      "line": 3.5,
-     "over": 116,
+     "over": 124,
      "player": "Dallas Goedert",
      "stat": "receptions",
-     "under": -154
+     "under": -166
     },
     {
      "line": 1.5,
-     "over": 102,
+     "over": 106,
      "player": "Eli Stowers",
      "stat": "receptions",
-     "under": -136
+     "under": -140
     },
     {
-     "line": 54.5,
+     "line": 55.5,
      "over": -113,
      "player": "Tank Bigsby",
      "stat": "rushing_yards",
@@ -3981,8 +4116,8 @@
   },
   "2026_16_TB_ATL": {
    "event_id": "bd13d00f06ad222b0a1b6ea4d0add763",
-   "fetched": "2026-12-23T18:58+00:00",
-   "fetches": 1,
+   "fetched": "2026-12-24T21:45+00:00",
+   "fetches": 2,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
@@ -4007,14 +4142,14 @@
      "under": -114
     },
     {
-     "line": 34.5,
+     "line": 36.5,
      "over": -114,
      "player": "Emeka Egbuka",
      "stat": "receiving_yards",
      "under": -114
     },
     {
-     "line": 16.5,
+     "line": 18.5,
      "over": -114,
      "player": "Josh Williams",
      "stat": "receiving_yards",
@@ -4028,14 +4163,14 @@
      "under": -114
     },
     {
-     "line": 29.5,
+     "line": 26.5,
      "over": -114,
      "player": "Jalen McMillan",
      "stat": "receiving_yards",
      "under": -114
     },
     {
-     "line": 10.5,
+     "line": 7.5,
      "over": -114,
      "player": "Tez Johnson",
      "stat": "receiving_yards",
@@ -4050,24 +4185,24 @@
     },
     {
      "line": 2.5,
-     "over": -158,
+     "over": -114,
      "player": "Jalen McMillan",
      "stat": "receptions",
-     "under": 118
+     "under": -114
     },
     {
      "line": 2.5,
-     "over": 112,
+     "over": -112,
      "player": "Josh Williams",
      "stat": "receptions",
-     "under": -148
+     "under": -118
     },
     {
      "line": 3.5,
-     "over": -130,
+     "over": -128,
      "player": "Emeka Egbuka",
      "stat": "receptions",
-     "under": -102
+     "under": -104
     },
     {
      "line": 3.5,
@@ -4078,17 +4213,17 @@
     },
     {
      "line": 3.5,
-     "over": 108,
+     "over": 118,
      "player": "Ted Hurst III",
      "stat": "receptions",
-     "under": -144
+     "under": -158
     },
     {
      "line": 0.5,
-     "over": -235,
+     "over": -158,
      "player": "Tez Johnson",
      "stat": "receptions",
-     "under": 172
+     "under": 118
     },
     {
      "line": 11.5,
@@ -4117,6 +4252,20 @@
      "player": "Daniel Jones",
      "stat": "rushing_yards",
      "under": -114
+    },
+    {
+     "line": 11.5,
+     "over": -114,
+     "player": "Chris Godwin",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 1.5,
+     "over": -128,
+     "player": "Chris Godwin",
+     "stat": "receptions",
+     "under": -104
     }
    ],
    "td": [
@@ -4841,7 +4990,7 @@
    ]
   }
  },
- "remaining": 172,
+ "remaining": 152,
  "remaining_month": "2026-12",
- "updated": "2026-12-24T07:12+00:00"
+ "updated": "2026-12-24T21:45+00:00"
 }

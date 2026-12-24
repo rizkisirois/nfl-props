@@ -2,7 +2,7 @@
 "game_id":"2026_16_GB_CHI",
 "week":16,
 "kickoff":"2026-12-25 13:00",
-"weather":"wind",
+"weather":"clear",
 "props":[
 {
 "pid":"00-0032464",
@@ -1408,5 +1408,5 @@
 "guard":false
 }
 ],
-"saved":"2026-12-23T21:47+00:00"
+"saved":"2026-12-24T21:48+00:00"
 }
