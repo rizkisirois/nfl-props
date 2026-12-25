@@ -1,6 +1,6 @@
 {
  "enabled": true,
- "final_credit": 16.0,
+ "final_credit": 17.0,
  "final_month": "2026-12",
  "games": {
   "2026_16_ARI_NO": {
@@ -1693,9 +1693,11 @@
    ]
   },
   "2026_16_GB_CHI": {
+   "closing": true,
    "event_id": "2828c07018dfafbe96aba205809cc7ac",
-   "fetched": "2026-12-25T03:58+00:00",
-   "fetches": 4,
+   "fetched": "2026-12-25T15:50+00:00",
+   "fetches": 5,
+   "final_done": true,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
@@ -1713,7 +1715,7 @@
      "under": -113
     },
     {
-     "line": 261.5,
+     "line": 266.5,
      "over": -113,
      "player": "Jordan Love",
      "stat": "passing_yards",
@@ -1727,14 +1729,14 @@
      "under": -113
     },
     {
-     "line": 15.5,
+     "line": 16.5,
      "over": -113,
      "player": "D'Andre Swift",
      "stat": "receiving_yards",
      "under": -113
     },
     {
-     "line": 51.5,
+     "line": 53.5,
      "over": -113,
      "player": "Luther Burden III",
      "stat": "receiving_yards",
@@ -1783,7 +1785,7 @@
      "under": -113
     },
     {
-     "line": 16.5,
+     "line": 13.5,
      "over": -113,
      "player": "Jonnu Smith",
      "stat": "receiving_yards",
@@ -1847,10 +1849,10 @@
     },
     {
      "line": 1.5,
-     "over": -148,
+     "over": -122,
      "player": "Jonnu Smith",
      "stat": "receptions",
-     "under": 112
+     "under": -108
     },
     {
      "line": 2.5,
@@ -1867,11 +1869,11 @@
      "under": -113
     },
     {
-     "line": 4.5,
-     "over": -120,
+     "line": 6.5,
+     "over": -113,
      "player": "Jordan Love",
      "stat": "rushing_yards",
-     "under": -106
+     "under": -113
     },
     {
      "line": 45.5,
@@ -1881,14 +1883,14 @@
      "under": -113
     },
     {
-     "line": 54.5,
+     "line": 55.5,
      "over": -113,
      "player": "Josh Jacobs",
      "stat": "rushing_yards",
      "under": -113
     },
     {
-     "line": 46.5,
+     "line": 47.5,
      "over": -113,
      "player": "D'Andre Swift",
      "stat": "rushing_yards",
@@ -4942,7 +4944,7 @@
    ]
   }
  },
- "remaining": 143,
+ "remaining": 139,
  "remaining_month": "2026-12",
- "updated": "2026-12-25T07:14+00:00"
+ "updated": "2026-12-25T15:50+00:00"
 }
