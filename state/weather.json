@@ -3,43 +3,43 @@
   "2026_16_ARI_NO": {
    "chance": 0,
    "feels": 51,
-   "fetched": "2026-12-27T09:46+00:00",
-   "gust": 26,
+   "fetched": "2026-12-27T12:56+00:00",
+   "gust": 24,
    "precip": 0.0,
    "roof": "dome",
    "setting": "dome",
    "snow": 0.0,
    "temp": 56,
-   "wind": 14
+   "wind": 13
   },
   "2026_16_CAR_PIT": {
-   "chance": 7,
-   "feels": 43,
-   "fetched": "2026-12-27T09:46+00:00",
-   "gust": 11,
-   "precip": 0.0,
-   "roof": "outdoors",
-   "setting": "clear",
-   "snow": 0.0,
-   "temp": 48,
-   "wind": 4
-  },
-  "2026_16_CLE_BAL": {
-   "chance": 11,
-   "feels": 41,
-   "fetched": "2026-12-27T09:46+00:00",
-   "gust": 5,
+   "chance": 8,
+   "feels": 40,
+   "fetched": "2026-12-27T12:56+00:00",
+   "gust": 8,
    "precip": 0.0,
    "roof": "outdoors",
    "setting": "clear",
    "snow": 0.0,
    "temp": 46,
+   "wind": 4
+  },
+  "2026_16_CLE_BAL": {
+   "chance": 9,
+   "feels": 40,
+   "fetched": "2026-12-27T12:56+00:00",
+   "gust": 5,
+   "precip": 0.0,
+   "roof": "outdoors",
+   "setting": "clear",
+   "snow": 0.0,
+   "temp": 44,
    "wind": 2
   },
   "2026_16_JAX_DAL": {
    "chance": 0,
    "feels": 43,
-   "fetched": "2026-12-27T09:46+00:00",
+   "fetched": "2026-12-27T12:56+00:00",
    "gust": 4,
    "precip": 0.0,
    "roof": "closed",
@@ -49,33 +49,33 @@
    "wind": 2
   },
   "2026_16_LAC_MIA": {
-   "chance": 15,
-   "feels": 85,
-   "fetched": "2026-12-27T09:46+00:00",
+   "chance": 13,
+   "feels": 83,
+   "fetched": "2026-12-27T12:56+00:00",
+   "gust": 11,
+   "precip": 0.0,
+   "roof": "outdoors",
+   "setting": "clear",
+   "snow": 0.0,
+   "temp": 80,
+   "wind": 7
+  },
+  "2026_16_NE_NYJ": {
+   "chance": 5,
+   "feels": 42,
+   "fetched": "2026-12-27T12:56+00:00",
    "gust": 10,
    "precip": 0.0,
    "roof": "outdoors",
    "setting": "clear",
    "snow": 0.0,
-   "temp": 81,
-   "wind": 6
-  },
-  "2026_16_NE_NYJ": {
-   "chance": 7,
-   "feels": 43,
-   "fetched": "2026-12-27T09:46+00:00",
-   "gust": 8,
-   "precip": 0.0,
-   "roof": "outdoors",
-   "setting": "clear",
-   "snow": 0.0,
-   "temp": 48,
-   "wind": 3
+   "temp": 47,
+   "wind": 2
   },
   "2026_16_NYG_DET": {
    "chance": 0,
    "feels": 24,
-   "fetched": "2026-12-27T09:46+00:00",
+   "fetched": "2026-12-27T12:56+00:00",
    "gust": 14,
    "precip": 0.0,
    "roof": "dome",
@@ -86,76 +86,76 @@
   },
   "2026_16_SF_KC": {
    "chance": 0,
-   "feels": 41,
-   "fetched": "2026-12-27T09:46+00:00",
-   "gust": 5,
+   "feels": 42,
+   "fetched": "2026-12-27T12:56+00:00",
+   "gust": 3,
    "precip": 0.0,
    "roof": "outdoors",
    "setting": "clear",
    "snow": 0.0,
    "temp": 46,
-   "wind": 2
+   "wind": 1
   },
   "2026_16_TB_ATL": {
-   "chance": 28,
+   "chance": 35,
    "feels": 39,
-   "fetched": "2026-12-27T09:46+00:00",
-   "gust": 10,
+   "fetched": "2026-12-27T12:56+00:00",
+   "gust": 11,
    "precip": 0.02,
    "roof": "closed",
    "setting": "dome",
    "snow": 0.0,
    "temp": 44,
-   "wind": 4
+   "wind": 3
   },
   "2026_16_TEN_LV": {
    "chance": 0,
    "feels": 52,
-   "fetched": "2026-12-27T09:46+00:00",
+   "fetched": "2026-12-27T12:56+00:00",
    "gust": 10,
    "precip": 0.0,
    "roof": "dome",
    "setting": "dome",
    "snow": 0.0,
-   "temp": 60,
-   "wind": 5
+   "temp": 59,
+   "wind": 4
   },
   "2026_17_BAL_CIN": {
    "chance": 6,
-   "feels": 36,
-   "fetched": "2026-12-27T09:46+00:00",
+   "feels": 38,
+   "fetched": "2026-12-27T12:56+00:00",
    "gust": 21,
    "precip": 0.0,
    "roof": "outdoors",
    "setting": "clear",
    "snow": 0.0,
-   "temp": 40,
-   "wind": 4
+   "temp": 43,
+   "wind": 5
   },
   "2026_17_KC_LAC": {
    "chance": 4,
-   "feels": 53,
-   "fetched": "2026-12-27T09:46+00:00",
+   "feels": 50,
+   "fetched": "2026-12-27T12:56+00:00",
    "gust": 4,
    "precip": 0.0,
    "roof": "dome",
    "setting": "dome",
    "snow": 0.0,
    "temp": 60,
-   "wind": 6
+   "wind": 11
   },
   "2026_17_WAS_JAX": {
    "chance": 0,
-   "feels": 64,
-   "fetched": "2026-12-27T09:46+00:00",
+   "feels": 67,
+   "fetched": "2026-12-27T12:56+00:00",
    "gust": 2,
    "precip": 0.0,
    "roof": "outdoors",
    "setting": "clear",
    "snow": 0.0,
-   "temp": 69,
-   "wind": 1
+   "temp": 70,
+   "wind": 2
   }
  },
- "updated": "2026-12-27T09:46+00:00"
+ "updated": "2026-12-27T12:56+00:00"
 }
