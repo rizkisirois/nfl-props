@@ -2589,8 +2589,8 @@
   },
   "2026_16_TB_ATL": {
    "event_id": "bd13d00f06ad222b0a1b6ea4d0add763",
-   "fetched": "2026-12-24T21:45+00:00",
-   "fetches": 2,
+   "fetched": "2026-12-27T03:55+00:00",
+   "fetches": 3,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
@@ -2601,60 +2601,60 @@
    "opened": true,
    "props": [
     {
-     "line": 205.5,
-     "over": -114,
+     "line": 200.5,
+     "over": -113,
      "player": "Daniel Jones",
      "stat": "passing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 213.5,
-     "over": -114,
+     "over": -113,
      "player": "Baker Mayfield",
      "stat": "passing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 36.5,
-     "over": -114,
+     "over": -113,
      "player": "Emeka Egbuka",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 18.5,
-     "over": -114,
+     "over": -113,
      "player": "Josh Williams",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 27.5,
-     "over": -114,
+     "line": 25.5,
+     "over": -113,
      "player": "Cade Otton",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 26.5,
-     "over": -114,
+     "over": -113,
      "player": "Jalen McMillan",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 7.5,
-     "over": -114,
+     "over": -102,
      "player": "Tez Johnson",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -125
     },
     {
-     "line": 38.5,
-     "over": -114,
+     "line": 36.5,
+     "over": -113,
      "player": "Ted Hurst III",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 2.5,
@@ -2679,10 +2679,10 @@
     },
     {
      "line": 3.5,
-     "over": 136,
+     "over": 140,
      "player": "Cade Otton",
      "stat": "receptions",
-     "under": -182
+     "under": -188
     },
     {
      "line": 3.5,
@@ -2693,45 +2693,45 @@
     },
     {
      "line": 0.5,
-     "over": -158,
+     "over": -148,
      "player": "Tez Johnson",
      "stat": "receptions",
-     "under": 118
+     "under": 112
     },
     {
      "line": 11.5,
-     "over": -114,
+     "over": -113,
      "player": "Josh Williams",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 14.5,
-     "over": -114,
+     "over": -113,
      "player": "Baker Mayfield",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 75.5,
-     "over": -114,
+     "over": -113,
      "player": "Sean Tucker",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 8.5,
-     "over": -114,
+     "over": -113,
      "player": "Daniel Jones",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 11.5,
-     "over": -114,
+     "over": -113,
      "player": "Chris Godwin",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 1.5,
@@ -2739,6 +2739,62 @@
      "player": "Chris Godwin",
      "stat": "receptions",
      "under": -104
+    },
+    {
+     "line": 35.5,
+     "over": -113,
+     "player": "Zachariah Branch",
+     "stat": "receiving_yards",
+     "under": -113
+    },
+    {
+     "line": 42.5,
+     "over": -113,
+     "player": "Jahan Dotson",
+     "stat": "receiving_yards",
+     "under": -113
+    },
+    {
+     "line": 43.5,
+     "over": -113,
+     "player": "Kyle Pitts",
+     "stat": "receiving_yards",
+     "under": -113
+    },
+    {
+     "line": 4.5,
+     "over": -112,
+     "player": "Kyle Pitts",
+     "stat": "receptions",
+     "under": -118
+    },
+    {
+     "line": 3.5,
+     "over": 144,
+     "player": "Jahan Dotson",
+     "stat": "receptions",
+     "under": -194
+    },
+    {
+     "line": 3.5,
+     "over": -106,
+     "player": "Zachariah Branch",
+     "stat": "receptions",
+     "under": -125
+    },
+    {
+     "line": 59.5,
+     "over": -113,
+     "player": "Brian Robinson Jr.",
+     "stat": "rushing_yards",
+     "under": -113
+    },
+    {
+     "line": 9.5,
+     "over": -113,
+     "player": "Khalil Herbert",
+     "stat": "rushing_yards",
+     "under": -113
     }
    ],
    "td": [
@@ -3535,7 +3591,7 @@
    ]
   }
  },
- "remaining": 107,
+ "remaining": 103,
  "remaining_month": "2026-12",
- "updated": "2026-12-27T01:06+00:00"
+ "updated": "2026-12-27T03:55+00:00"
 }
