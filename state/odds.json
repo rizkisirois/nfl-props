@@ -3,383 +3,6 @@
  "final_credit": 30.0,
  "final_month": "2026-12",
  "games": {
-  "2026_16_JAX_DAL": {
-   "closing": true,
-   "event_id": "b1c4ec04c3398a9efa25492000858384",
-   "fetched": "2026-12-27T21:39+00:00",
-   "fetches": 3,
-   "final_done": true,
-   "have": [
-    "player_anytime_td",
-    "player_pass_yds",
-    "player_reception_yds",
-    "player_receptions",
-    "player_rush_yds"
-   ],
-   "opened": true,
-   "props": [
-    {
-     "line": 257.5,
-     "over": -113,
-     "player": "Trevor Lawrence",
-     "stat": "passing_yards",
-     "under": -113
-    },
-    {
-     "line": 263.5,
-     "over": -113,
-     "player": "Dak Prescott",
-     "stat": "passing_yards",
-     "under": -113
-    },
-    {
-     "line": 7.5,
-     "over": -106,
-     "player": "Nate Boerkircher",
-     "stat": "receiving_yards",
-     "under": -120
-    },
-    {
-     "line": 5.5,
-     "over": -113,
-     "player": "KaVontae Turpin",
-     "stat": "receiving_yards",
-     "under": -113
-    },
-    {
-     "line": 17.5,
-     "over": -113,
-     "player": "Brevyn Spann-Ford",
-     "stat": "receiving_yards",
-     "under": -113
-    },
-    {
-     "line": 29.5,
-     "over": -113,
-     "player": "Brenton Strange",
-     "stat": "receiving_yards",
-     "under": -113
-    },
-    {
-     "line": 79.5,
-     "over": -113,
-     "player": "Parker Washington",
-     "stat": "receiving_yards",
-     "under": -113
-    },
-    {
-     "line": 16.5,
-     "over": -113,
-     "player": "Josh Cameron",
-     "stat": "receiving_yards",
-     "under": -113
-    },
-    {
-     "line": 72.5,
-     "over": -113,
-     "player": "George Pickens",
-     "stat": "receiving_yards",
-     "under": -113
-    },
-    {
-     "line": 29.5,
-     "over": -113,
-     "player": "Ryan Flournoy",
-     "stat": "receiving_yards",
-     "under": -113
-    },
-    {
-     "line": 12.5,
-     "over": -113,
-     "player": "Javonte Williams",
-     "stat": "receiving_yards",
-     "under": -113
-    },
-    {
-     "line": 45.5,
-     "over": -113,
-     "player": "Jakobi Meyers",
-     "stat": "receiving_yards",
-     "under": -113
-    },
-    {
-     "line": 13.5,
-     "over": -113,
-     "player": "Brian Thomas Jr",
-     "stat": "receiving_yards",
-     "under": -113
-    },
-    {
-     "line": 13.5,
-     "over": -113,
-     "player": "Bhayshul Tuten",
-     "stat": "receiving_yards",
-     "under": -113
-    },
-    {
-     "line": 85.5,
-     "over": -113,
-     "player": "CeeDee Lamb",
-     "stat": "receiving_yards",
-     "under": -113
-    },
-    {
-     "line": 0.5,
-     "over": -166,
-     "player": "KaVontae Turpin",
-     "stat": "receptions",
-     "under": 124
-    },
-    {
-     "line": 0.5,
-     "over": -188,
-     "player": "Nate Boerkircher",
-     "stat": "receptions",
-     "under": 140
-    },
-    {
-     "line": 3.5,
-     "over": -144,
-     "player": "Jakobi Meyers",
-     "stat": "receptions",
-     "under": 108
-    },
-    {
-     "line": 1.5,
-     "over": -152,
-     "player": "Bhayshul Tuten",
-     "stat": "receptions",
-     "under": 114
-    },
-    {
-     "line": 6.5,
-     "over": -166,
-     "player": "CeeDee Lamb",
-     "stat": "receptions",
-     "under": 124
-    },
-    {
-     "line": 2.5,
-     "over": 120,
-     "player": "Brevyn Spann-Ford",
-     "stat": "receptions",
-     "under": -160
-    },
-    {
-     "line": 5.5,
-     "over": 120,
-     "player": "Parker Washington",
-     "stat": "receptions",
-     "under": -160
-    },
-    {
-     "line": 2.5,
-     "over": -148,
-     "player": "Brenton Strange",
-     "stat": "receptions",
-     "under": 112
-    },
-    {
-     "line": 5.5,
-     "over": -102,
-     "player": "George Pickens",
-     "stat": "receptions",
-     "under": -130
-    },
-    {
-     "line": 1.5,
-     "over": 128,
-     "player": "Brian Thomas Jr",
-     "stat": "receptions",
-     "under": -172
-    },
-    {
-     "line": 1.5,
-     "over": -118,
-     "player": "Josh Cameron",
-     "stat": "receptions",
-     "under": -112
-    },
-    {
-     "line": 2.5,
-     "over": -200,
-     "player": "Ryan Flournoy",
-     "stat": "receptions",
-     "under": 148
-    },
-    {
-     "line": 2.5,
-     "over": -106,
-     "player": "Javonte Williams",
-     "stat": "receptions",
-     "under": -125
-    },
-    {
-     "line": 69.5,
-     "over": -113,
-     "player": "Bhayshul Tuten",
-     "stat": "rushing_yards",
-     "under": -113
-    },
-    {
-     "line": 11.5,
-     "over": -113,
-     "player": "Trevor Lawrence",
-     "stat": "rushing_yards",
-     "under": -113
-    },
-    {
-     "line": 12.5,
-     "over": -113,
-     "player": "Dak Prescott",
-     "stat": "rushing_yards",
-     "under": -113
-    },
-    {
-     "line": 31.5,
-     "over": -113,
-     "player": "J.K. Dobbins",
-     "stat": "rushing_yards",
-     "under": -113
-    },
-    {
-     "line": 53.5,
-     "over": -113,
-     "player": "Javonte Williams",
-     "stat": "rushing_yards",
-     "under": -113
-    },
-    {
-     "line": 9.5,
-     "over": -113,
-     "player": "Chris Rodriguez Jr.",
-     "stat": "rushing_yards",
-     "under": -113
-    }
-   ],
-   "td": [
-    {
-     "anytime": -195,
-     "player": "Bhayshul Tuten"
-    },
-    {
-     "anytime": -195,
-     "player": "Javonte Williams"
-    },
-    {
-     "anytime": -110,
-     "player": "CeeDee Lamb"
-    },
-    {
-     "anytime": 120,
-     "player": "Parker Washington"
-    },
-    {
-     "anytime": 135,
-     "player": "George Pickens"
-    },
-    {
-     "anytime": 170,
-     "player": "Jakobi Meyers"
-    },
-    {
-     "anytime": 270,
-     "player": "J.K. Dobbins"
-    },
-    {
-     "anytime": 320,
-     "player": "Dak Prescott"
-    },
-    {
-     "anytime": 330,
-     "player": "Ryan Flournoy"
-    },
-    {
-     "anytime": 340,
-     "player": "Brenton Strange"
-    },
-    {
-     "anytime": 410,
-     "player": "Trevor Lawrence"
-    },
-    {
-     "anytime": 410,
-     "player": "Josh Cameron"
-    },
-    {
-     "anytime": 470,
-     "player": "Brian Thomas Jr"
-    },
-    {
-     "anytime": 490,
-     "player": "Brevyn Spann-Ford"
-    },
-    {
-     "anytime": 500,
-     "player": "Chris Rodriguez Jr."
-    },
-    {
-     "anytime": 600,
-     "player": "Nate Boerkircher"
-    },
-    {
-     "anytime": 650,
-     "player": "Jacksonville Jaguars Defense"
-    },
-    {
-     "anytime": 750,
-     "player": "Dallas Cowboys Defense"
-    },
-    {
-     "anytime": 750,
-     "player": "CJ Williams"
-    },
-    {
-     "anytime": 750,
-     "player": "Travis Hunter"
-    },
-    {
-     "anytime": 1000,
-     "player": "Ameer Abdullah"
-    },
-    {
-     "anytime": 1000,
-     "player": "LeQuint Allen Jr."
-    },
-    {
-     "anytime": 1200,
-     "player": "KaVontae Turpin"
-    },
-    {
-     "anytime": 1600,
-     "player": "Luke Schoonmaker"
-    },
-    {
-     "anytime": 1700,
-     "player": "Camden Brown"
-    },
-    {
-     "anytime": 1700,
-     "player": "Jonathan Mingo"
-    },
-    {
-     "anytime": 1700,
-     "player": "James Mitchell"
-    },
-    {
-     "anytime": 2000,
-     "player": "Quintin Morris"
-    },
-    {
-     "anytime": 2000,
-     "player": "Tanner Koziol"
-    },
-    {
-     "anytime": 2200,
-     "player": "Hunter Luepke"
-    }
-   ]
-  },
   "2026_16_NYG_DET": {
    "event_id": "ca92c191ebf7361ea56f9bbc09a5f51b",
    "fetched": "2026-12-27T18:50+00:00",
@@ -662,13 +285,16 @@
   },
   "2026_17_BAL_CIN": {
    "event_id": "be268ce293cf4fad1c0c867a3ca4c257",
-   "fetched": "2026-12-28T04:02+00:00",
-   "fetches": 1,
+   "fetched": "2026-12-28T07:35+00:00",
+   "fetches": 2,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
+    "player_reception_yds",
+    "player_receptions",
     "player_rush_yds"
    ],
+   "opened": true,
    "props": [
     {
      "line": 277.5,
@@ -725,6 +351,118 @@
      "player": "Derrick Henry",
      "stat": "rushing_yards",
      "under": -114
+    },
+    {
+     "line": 40.5,
+     "over": -114,
+     "player": "Ja'Kobi Lane",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 15.5,
+     "over": -114,
+     "player": "Justice Hill",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 84.5,
+     "over": -114,
+     "player": "Ja'Marr Chase",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 63.5,
+     "over": -114,
+     "player": "Tee Higgins",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 25.5,
+     "over": -114,
+     "player": "Mark Andrews",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 76.5,
+     "over": -114,
+     "player": "Zay Flowers",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 23.5,
+     "over": -114,
+     "player": "Mike Gesicki",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 16.5,
+     "over": -114,
+     "player": "Chase Brown",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 2.5,
+     "over": 116,
+     "player": "Mike Gesicki",
+     "stat": "receptions",
+     "under": -154
+    },
+    {
+     "line": 3.5,
+     "over": 134,
+     "player": "Chase Brown",
+     "stat": "receptions",
+     "under": -180
+    },
+    {
+     "line": 3.5,
+     "over": -114,
+     "player": "Ja'Kobi Lane",
+     "stat": "receptions",
+     "under": -114
+    },
+    {
+     "line": 3.5,
+     "over": 112,
+     "player": "Mark Andrews",
+     "stat": "receptions",
+     "under": -148
+    },
+    {
+     "line": 2.5,
+     "over": 102,
+     "player": "Justice Hill",
+     "stat": "receptions",
+     "under": -136
+    },
+    {
+     "line": 6.5,
+     "over": -148,
+     "player": "Ja'Marr Chase",
+     "stat": "receptions",
+     "under": 112
+    },
+    {
+     "line": 4.5,
+     "over": -108,
+     "player": "Tee Higgins",
+     "stat": "receptions",
+     "under": -122
+    },
+    {
+     "line": 6.5,
+     "over": 120,
+     "player": "Zay Flowers",
+     "stat": "receptions",
+     "under": -160
     }
    ],
    "td": [
@@ -847,7 +585,7 @@
    ]
   }
  },
- "remaining": 56,
+ "remaining": 54,
  "remaining_month": "2026-12",
- "updated": "2026-12-28T04:02+00:00"
+ "updated": "2026-12-28T07:35+00:00"
 }
