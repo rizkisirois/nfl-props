@@ -659,9 +659,195 @@
      "player": "Chris Manhertz"
     }
    ]
+  },
+  "2026_17_BAL_CIN": {
+   "event_id": "be268ce293cf4fad1c0c867a3ca4c257",
+   "fetched": "2026-12-28T04:02+00:00",
+   "fetches": 1,
+   "have": [
+    "player_anytime_td",
+    "player_pass_yds",
+    "player_rush_yds"
+   ],
+   "props": [
+    {
+     "line": 277.5,
+     "over": -114,
+     "player": "Joe Burrow",
+     "stat": "passing_yards",
+     "under": -114
+    },
+    {
+     "line": 239.5,
+     "over": -114,
+     "player": "Jacoby Brissett",
+     "stat": "passing_yards",
+     "under": -114
+    },
+    {
+     "line": 34.5,
+     "over": -114,
+     "player": "Samaje Perine",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 43.5,
+     "over": -114,
+     "player": "Chase Brown",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 6.5,
+     "over": -114,
+     "player": "Joe Burrow",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 39.5,
+     "over": -114,
+     "player": "Justice Hill",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 6.5,
+     "over": -114,
+     "player": "Jacoby Brissett",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 49.5,
+     "over": -114,
+     "player": "Derrick Henry",
+     "stat": "rushing_yards",
+     "under": -114
+    }
+   ],
+   "td": [
+    {
+     "anytime": -135,
+     "player": "Ja'Marr Chase"
+    },
+    {
+     "anytime": -115,
+     "player": "Chase Brown"
+    },
+    {
+     "anytime": 105,
+     "player": "Derrick Henry"
+    },
+    {
+     "anytime": 120,
+     "player": "Tee Higgins"
+    },
+    {
+     "anytime": 140,
+     "player": "Samaje Perine"
+    },
+    {
+     "anytime": 170,
+     "player": "Zay Flowers"
+    },
+    {
+     "anytime": 180,
+     "player": "Justice Hill"
+    },
+    {
+     "anytime": 270,
+     "player": "Andrei Iosivas"
+    },
+    {
+     "anytime": 280,
+     "player": "Mike Gesicki"
+    },
+    {
+     "anytime": 350,
+     "player": "Mark Andrews"
+    },
+    {
+     "anytime": 350,
+     "player": "Ja'Kobi Lane"
+    },
+    {
+     "anytime": 550,
+     "player": "Cincinnati Bengals Defense"
+    },
+    {
+     "anytime": 550,
+     "player": "Joe Burrow"
+    },
+    {
+     "anytime": 600,
+     "player": "Baltimore Ravens Defense"
+    },
+    {
+     "anytime": 650,
+     "player": "Jack Endries"
+    },
+    {
+     "anytime": 700,
+     "player": "Drew Sample"
+    },
+    {
+     "anytime": 700,
+     "player": "Matthew Hibner"
+    },
+    {
+     "anytime": 750,
+     "player": "Josh Cuevas"
+    },
+    {
+     "anytime": 850,
+     "player": "Elijah Sarratt"
+    },
+    {
+     "anytime": 1000,
+     "player": "Jacoby Brissett"
+    },
+    {
+     "anytime": 1000,
+     "player": "Devin Duvernay"
+    },
+    {
+     "anytime": 1100,
+     "player": "Dohnte Meyers"
+    },
+    {
+     "anytime": 1700,
+     "player": "Colbie Young"
+    },
+    {
+     "anytime": 1700,
+     "player": "Mitchell Tinsley"
+    },
+    {
+     "anytime": 2000,
+     "player": "Cam Grandy"
+    },
+    {
+     "anytime": 2000,
+     "player": "Tahj Brooks"
+    },
+    {
+     "anytime": 2200,
+     "player": "Adam Randall"
+    },
+    {
+     "anytime": 2200,
+     "player": "Rasheen Ali"
+    },
+    {
+     "anytime": 2200,
+     "player": "Nick Vannett"
+    }
+   ]
   }
  },
- "remaining": 59,
+ "remaining": 56,
  "remaining_month": "2026-12",
- "updated": "2026-12-28T01:15+00:00"
+ "updated": "2026-12-28T04:02+00:00"
 }
