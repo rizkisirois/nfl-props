@@ -5,8 +5,8 @@
  "games": {
   "2026_16_NYG_DET": {
    "event_id": "ca92c191ebf7361ea56f9bbc09a5f51b",
-   "fetched": "2026-12-27T18:50+00:00",
-   "fetches": 2,
+   "fetched": "2026-12-28T18:57+00:00",
+   "fetches": 3,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
@@ -18,87 +18,87 @@
    "props": [
     {
      "line": 257.5,
-     "over": -114,
+     "over": -113,
      "player": "Jared Goff",
      "stat": "passing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 223.5,
-     "over": -114,
+     "over": -113,
      "player": "J.J. McCarthy",
      "stat": "passing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 52.5,
-     "over": -114,
+     "over": -113,
      "player": "Isaiah Likely",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 39.5,
-     "over": -114,
+     "line": 38.5,
+     "over": -113,
      "player": "Malachi Fields",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 7.5,
-     "over": -120,
+     "line": 8.5,
+     "over": -113,
      "player": "Tyrone Tracy Jr.",
      "stat": "receiving_yards",
-     "under": -108
+     "under": -113
     },
     {
-     "line": 72.5,
-     "over": -114,
+     "line": 67.5,
+     "over": -113,
      "player": "Amon-Ra St. Brown",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 69.5,
-     "over": -114,
+     "line": 74.5,
+     "over": -113,
      "player": "Malik Nabers",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 35.5,
-     "over": -114,
+     "over": -113,
      "player": "Jahmyr Gibbs",
      "stat": "receiving_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 9.5,
-     "over": -108,
+     "line": 7.5,
+     "over": -113,
      "player": "Cam Skattebo",
      "stat": "receiving_yards",
-     "under": -120
+     "under": -113
     },
     {
      "line": 6.5,
-     "over": 102,
+     "over": 116,
      "player": "Amon-Ra St. Brown",
      "stat": "receptions",
-     "under": -136
+     "under": -154
     },
     {
      "line": 4.5,
-     "over": -122,
+     "over": -148,
      "player": "Isaiah Likely",
      "stat": "receptions",
-     "under": -108
+     "under": 112
     },
     {
      "line": 1.5,
-     "over": 102,
+     "over": 112,
      "player": "Cam Skattebo",
      "stat": "receptions",
-     "under": -136
+     "under": -148
     },
     {
      "line": 2.5,
@@ -109,10 +109,10 @@
     },
     {
      "line": 5.5,
-     "over": -125,
+     "over": -192,
      "player": "Malik Nabers",
      "stat": "receptions",
-     "under": -106
+     "under": 142
     },
     {
      "line": 4.5,
@@ -123,45 +123,80 @@
     },
     {
      "line": 1.5,
-     "over": 116,
+     "over": 102,
      "player": "Tyrone Tracy Jr.",
      "stat": "receptions",
-     "under": -154
+     "under": -136
     },
     {
-     "line": 49.5,
-     "over": -114,
+     "line": 44.5,
+     "over": -113,
      "player": "Cam Skattebo",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 12.5,
-     "over": -114,
+     "line": 13.5,
+     "over": -113,
      "player": "J.J. McCarthy",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
     },
     {
      "line": 22.5,
-     "over": -114,
+     "over": -113,
      "player": "Tyrone Tracy Jr.",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
     },
     {
-     "line": 3.5,
-     "over": -120,
+     "line": 2.5,
+     "over": -113,
      "player": "Jared Goff",
      "stat": "rushing_yards",
-     "under": -108
+     "under": -113
     },
     {
      "line": 103.5,
-     "over": -114,
+     "over": -113,
      "player": "Jahmyr Gibbs",
      "stat": "rushing_yards",
-     "under": -114
+     "under": -113
+    },
+    {
+     "line": 63.5,
+     "over": -113,
+     "player": "Jameson Williams",
+     "stat": "receiving_yards",
+     "under": -113
+    },
+    {
+     "line": 41.5,
+     "over": -113,
+     "player": "Sam LaPorta",
+     "stat": "receiving_yards",
+     "under": -113
+    },
+    {
+     "line": 4.5,
+     "over": -102,
+     "player": "Jalin Hyatt",
+     "stat": "receiving_yards",
+     "under": -125
+    },
+    {
+     "line": 4.5,
+     "over": 124,
+     "player": "Jameson Williams",
+     "stat": "receptions",
+     "under": -166
+    },
+    {
+     "line": 4.5,
+     "over": 108,
+     "player": "Sam LaPorta",
+     "stat": "receptions",
+     "under": -144
     }
    ],
    "td": [
@@ -585,7 +620,7 @@
    ]
   }
  },
- "remaining": 54,
+ "remaining": 50,
  "remaining_month": "2026-12",
- "updated": "2026-12-28T07:35+00:00"
+ "updated": "2026-12-28T18:57+00:00"
 }
