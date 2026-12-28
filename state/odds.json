@@ -1,12 +1,14 @@
 {
  "enabled": true,
- "final_credit": 30.0,
+ "final_credit": 31.0,
  "final_month": "2026-12",
  "games": {
   "2026_16_NYG_DET": {
+   "closing": true,
    "event_id": "ca92c191ebf7361ea56f9bbc09a5f51b",
-   "fetched": "2026-12-28T18:57+00:00",
-   "fetches": 3,
+   "fetched": "2026-12-28T21:46+00:00",
+   "fetches": 4,
+   "final_done": true,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
@@ -24,7 +26,7 @@
      "under": -113
     },
     {
-     "line": 223.5,
+     "line": 224.5,
      "over": -113,
      "player": "J.J. McCarthy",
      "stat": "passing_yards",
@@ -38,7 +40,7 @@
      "under": -113
     },
     {
-     "line": 38.5,
+     "line": 37.5,
      "over": -113,
      "player": "Malachi Fields",
      "stat": "receiving_yards",
@@ -102,17 +104,17 @@
     },
     {
      "line": 2.5,
-     "over": -144,
+     "over": -130,
      "player": "Malachi Fields",
      "stat": "receptions",
-     "under": 108
+     "under": -102
     },
     {
-     "line": 5.5,
-     "over": -192,
+     "line": 6.5,
+     "over": 112,
      "player": "Malik Nabers",
      "stat": "receptions",
-     "under": 142
+     "under": -148
     },
     {
      "line": 4.5,
@@ -123,10 +125,10 @@
     },
     {
      "line": 1.5,
-     "over": 102,
+     "over": -112,
      "player": "Tyrone Tracy Jr.",
      "stat": "receptions",
-     "under": -136
+     "under": -118
     },
     {
      "line": 44.5,
@@ -136,7 +138,7 @@
      "under": -113
     },
     {
-     "line": 13.5,
+     "line": 14.5,
      "over": -113,
      "player": "J.J. McCarthy",
      "stat": "rushing_yards",
@@ -164,14 +166,14 @@
      "under": -113
     },
     {
-     "line": 63.5,
+     "line": 68.5,
      "over": -113,
      "player": "Jameson Williams",
      "stat": "receiving_yards",
      "under": -113
     },
     {
-     "line": 41.5,
+     "line": 46.5,
      "over": -113,
      "player": "Sam LaPorta",
      "stat": "receiving_yards",
@@ -186,17 +188,17 @@
     },
     {
      "line": 4.5,
-     "over": 124,
+     "over": -112,
      "player": "Jameson Williams",
      "stat": "receptions",
-     "under": -166
+     "under": -118
     },
     {
      "line": 4.5,
-     "over": 108,
+     "over": -106,
      "player": "Sam LaPorta",
      "stat": "receptions",
-     "under": -144
+     "under": -125
     }
    ],
    "td": [
@@ -620,7 +622,7 @@
    ]
   }
  },
- "remaining": 50,
+ "remaining": 46,
  "remaining_month": "2026-12",
- "updated": "2026-12-28T18:57+00:00"
+ "updated": "2026-12-28T21:46+00:00"
 }
