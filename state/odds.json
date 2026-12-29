@@ -303,9 +303,260 @@
      "player": "Nick Vannett"
     }
    ]
+  },
+  "2026_17_WAS_JAX": {
+   "event_id": "c96a3e9e40569b4ed5a546dff131c61d",
+   "fetched": "2026-12-29T21:48+00:00",
+   "fetches": 1,
+   "have": [
+    "player_anytime_td",
+    "player_pass_yds",
+    "player_reception_yds",
+    "player_receptions",
+    "player_rush_yds"
+   ],
+   "opened": true,
+   "props": [
+    {
+     "line": 212.5,
+     "over": -114,
+     "player": "Jayden Daniels",
+     "stat": "passing_yards",
+     "under": -114
+    },
+    {
+     "line": 240.5,
+     "over": -114,
+     "player": "Trevor Lawrence",
+     "stat": "passing_yards",
+     "under": -114
+    },
+    {
+     "line": 75.5,
+     "over": -114,
+     "player": "Parker Washington",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 45.5,
+     "over": -114,
+     "player": "Jakobi Meyers",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 32.5,
+     "over": -114,
+     "player": "Chig Okonkwo",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 42.5,
+     "over": -114,
+     "player": "Stefon Diggs",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 49.5,
+     "over": -114,
+     "player": "Antonio Williams",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 4.5,
+     "over": -148,
+     "player": "Parker Washington",
+     "stat": "receptions",
+     "under": 112
+    },
+    {
+     "line": 4.5,
+     "over": 144,
+     "player": "Jakobi Meyers",
+     "stat": "receptions",
+     "under": -194
+    },
+    {
+     "line": 4.5,
+     "over": -102,
+     "player": "Antonio Williams",
+     "stat": "receptions",
+     "under": -130
+    },
+    {
+     "line": 3.5,
+     "over": 102,
+     "player": "Chig Okonkwo",
+     "stat": "receptions",
+     "under": -136
+    },
+    {
+     "line": 4.5,
+     "over": 108,
+     "player": "Stefon Diggs",
+     "stat": "receptions",
+     "under": -144
+    },
+    {
+     "line": 33.5,
+     "over": -114,
+     "player": "J.K. Dobbins",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 49.5,
+     "over": -114,
+     "player": "Bhayshul Tuten",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 29.5,
+     "over": -114,
+     "player": "Jayden Daniels",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 12.5,
+     "over": -114,
+     "player": "Trevor Lawrence",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 53.5,
+     "over": -114,
+     "player": "Jacory Croskey-Merritt",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 14.5,
+     "over": -114,
+     "player": "Austin Ekeler",
+     "stat": "rushing_yards",
+     "under": -114
+    }
+   ],
+   "td": [
+    {
+     "anytime": -135,
+     "player": "Bhayshul Tuten"
+    },
+    {
+     "anytime": 115,
+     "player": "Jacory Croskey-Merritt"
+    },
+    {
+     "anytime": 125,
+     "player": "Parker Washington"
+    },
+    {
+     "anytime": 165,
+     "player": "Jakobi Meyers"
+    },
+    {
+     "anytime": 210,
+     "player": "Josh Cameron"
+    },
+    {
+     "anytime": 210,
+     "player": "Brenton Strange"
+    },
+    {
+     "anytime": 240,
+     "player": "Stefon Diggs"
+    },
+    {
+     "anytime": 260,
+     "player": "Antonio Williams"
+    },
+    {
+     "anytime": 290,
+     "player": "J.K. Dobbins"
+    },
+    {
+     "anytime": 330,
+     "player": "Chig Okonkwo"
+    },
+    {
+     "anytime": 410,
+     "player": "Jayden Daniels"
+    },
+    {
+     "anytime": 600,
+     "player": "Chris Rodriguez Jr."
+    },
+    {
+     "anytime": 600,
+     "player": "Nate Boerkircher"
+    },
+    {
+     "anytime": 650,
+     "player": "Trevor Lawrence"
+    },
+    {
+     "anytime": 650,
+     "player": "CJ Williams"
+    },
+    {
+     "anytime": 650,
+     "player": "Austin Ekeler"
+    },
+    {
+     "anytime": 750,
+     "player": "Washington Commanders Defense"
+    },
+    {
+     "anytime": 800,
+     "player": "Jacksonville Jaguars Defense"
+    },
+    {
+     "anytime": 800,
+     "player": "Van Jefferson"
+    },
+    {
+     "anytime": 1100,
+     "player": "Rachaad White"
+    },
+    {
+     "anytime": 1100,
+     "player": "Ben Sinnott"
+    },
+    {
+     "anytime": 1200,
+     "player": "Quintin Morris"
+    },
+    {
+     "anytime": 1200,
+     "player": "Tanner Koziol"
+    },
+    {
+     "anytime": 1200,
+     "player": "Jaden Bradley"
+    },
+    {
+     "anytime": 1500,
+     "player": "Ameer Abdullah"
+    },
+    {
+     "anytime": 1900,
+     "player": "Colson Yankoff"
+    },
+    {
+     "anytime": 1900,
+     "player": "John Bates"
+    }
+   ]
   }
  },
- "remaining": 42,
+ "remaining": 37,
  "remaining_month": "2026-12",
- "updated": "2026-12-29T09:57+00:00"
+ "updated": "2026-12-29T21:48+00:00"
 }
