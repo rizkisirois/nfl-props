@@ -5,8 +5,8 @@
  "games": {
   "2026_17_BAL_CIN": {
    "event_id": "be268ce293cf4fad1c0c867a3ca4c257",
-   "fetched": "2026-12-28T07:35+00:00",
-   "fetches": 2,
+   "fetched": "2026-12-29T09:57+00:00",
+   "fetches": 3,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
@@ -24,7 +24,7 @@
      "under": -114
     },
     {
-     "line": 239.5,
+     "line": 236.5,
      "over": -114,
      "player": "Jacoby Brissett",
      "stat": "passing_yards",
@@ -52,21 +52,21 @@
      "under": -114
     },
     {
-     "line": 39.5,
+     "line": 37.5,
      "over": -114,
      "player": "Justice Hill",
      "stat": "rushing_yards",
      "under": -114
     },
     {
-     "line": 6.5,
+     "line": 7.5,
      "over": -114,
      "player": "Jacoby Brissett",
      "stat": "rushing_yards",
      "under": -114
     },
     {
-     "line": 49.5,
+     "line": 47.5,
      "over": -114,
      "player": "Derrick Henry",
      "stat": "rushing_yards",
@@ -87,21 +87,21 @@
      "under": -114
     },
     {
-     "line": 84.5,
+     "line": 85.5,
      "over": -114,
      "player": "Ja'Marr Chase",
      "stat": "receiving_yards",
      "under": -114
     },
     {
-     "line": 63.5,
+     "line": 65.5,
      "over": -114,
      "player": "Tee Higgins",
      "stat": "receiving_yards",
      "under": -114
     },
     {
-     "line": 25.5,
+     "line": 24.5,
      "over": -114,
      "player": "Mark Andrews",
      "stat": "receiving_yards",
@@ -115,14 +115,14 @@
      "under": -114
     },
     {
-     "line": 23.5,
+     "line": 22.5,
      "over": -114,
      "player": "Mike Gesicki",
      "stat": "receiving_yards",
      "under": -114
     },
     {
-     "line": 16.5,
+     "line": 18.5,
      "over": -114,
      "player": "Chase Brown",
      "stat": "receiving_yards",
@@ -130,17 +130,17 @@
     },
     {
      "line": 2.5,
-     "over": 116,
+     "over": 122,
      "player": "Mike Gesicki",
      "stat": "receptions",
-     "under": -154
+     "under": -162
     },
     {
      "line": 3.5,
-     "over": 134,
+     "over": 124,
      "player": "Chase Brown",
      "stat": "receptions",
-     "under": -180
+     "under": -166
     },
     {
      "line": 3.5,
@@ -151,10 +151,10 @@
     },
     {
      "line": 3.5,
-     "over": 112,
+     "over": 120,
      "player": "Mark Andrews",
      "stat": "receptions",
-     "under": -148
+     "under": -160
     },
     {
      "line": 2.5,
@@ -165,17 +165,17 @@
     },
     {
      "line": 6.5,
-     "over": -148,
+     "over": -158,
      "player": "Ja'Marr Chase",
      "stat": "receptions",
-     "under": 112
+     "under": 118
     },
     {
      "line": 4.5,
-     "over": -108,
+     "over": -114,
      "player": "Tee Higgins",
      "stat": "receptions",
-     "under": -122
+     "under": -114
     },
     {
      "line": 6.5,
@@ -305,7 +305,7 @@
    ]
   }
  },
- "remaining": 46,
+ "remaining": 42,
  "remaining_month": "2026-12",
- "updated": "2026-12-29T05:05+00:00"
+ "updated": "2026-12-29T09:57+00:00"
 }
