@@ -304,6 +304,362 @@
     }
    ]
   },
+  "2026_17_KC_LAC": {
+   "event_id": "67d842cb73300ef923959105698b63bb",
+   "fetched": "2026-12-30T01:06+00:00",
+   "fetches": 1,
+   "have": [
+    "player_anytime_td",
+    "player_pass_yds",
+    "player_reception_yds",
+    "player_receptions",
+    "player_rush_yds"
+   ],
+   "opened": true,
+   "props": [
+    {
+     "line": 223.5,
+     "over": -114,
+     "player": "Justin Herbert",
+     "stat": "passing_yards",
+     "under": -114
+    },
+    {
+     "line": 242.5,
+     "over": -114,
+     "player": "Patrick Mahomes",
+     "stat": "passing_yards",
+     "under": -114
+    },
+    {
+     "line": 47.5,
+     "over": -114,
+     "player": "Quentin Johnston",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 25.5,
+     "over": -114,
+     "player": "David Njoku",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 43.5,
+     "over": -114,
+     "player": "Rashee Rice",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 56.5,
+     "over": -114,
+     "player": "Ladd McConkey",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 9.5,
+     "over": -114,
+     "player": "Xavier Worthy",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 11.5,
+     "over": -114,
+     "player": "Emmett Johnson",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 15.5,
+     "over": -114,
+     "player": "Kenneth Walker III",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 14.5,
+     "over": -114,
+     "player": "Cyrus Allen",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 37.5,
+     "over": -114,
+     "player": "Josh Downs",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 21.5,
+     "over": -114,
+     "player": "Charlie Kolar",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 14.5,
+     "over": -114,
+     "player": "Noah Gray",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 57.5,
+     "over": -114,
+     "player": "Travis Kelce",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 8.5,
+     "over": -114,
+     "player": "Omarion Hampton",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 2.5,
+     "over": -162,
+     "player": "David Njoku",
+     "stat": "receptions",
+     "under": 122
+    },
+    {
+     "line": 1.5,
+     "over": 118,
+     "player": "Cyrus Allen",
+     "stat": "receptions",
+     "under": -158
+    },
+    {
+     "line": 1.5,
+     "over": 102,
+     "player": "Emmett Johnson",
+     "stat": "receptions",
+     "under": -136
+    },
+    {
+     "line": 3.5,
+     "over": -136,
+     "player": "Quentin Johnston",
+     "stat": "receptions",
+     "under": 102
+    },
+    {
+     "line": 2.5,
+     "over": 100,
+     "player": "Charlie Kolar",
+     "stat": "receptions",
+     "under": -132
+    },
+    {
+     "line": 4.5,
+     "over": -114,
+     "player": "Travis Kelce",
+     "stat": "receptions",
+     "under": -114
+    },
+    {
+     "line": 4.5,
+     "over": 108,
+     "player": "Rashee Rice",
+     "stat": "receptions",
+     "under": -144
+    },
+    {
+     "line": 1.5,
+     "over": -114,
+     "player": "Noah Gray",
+     "stat": "receptions",
+     "under": -114
+    },
+    {
+     "line": 2.5,
+     "over": -112,
+     "player": "Kenneth Walker III",
+     "stat": "receptions",
+     "under": -118
+    },
+    {
+     "line": 4.5,
+     "over": -122,
+     "player": "Ladd McConkey",
+     "stat": "receptions",
+     "under": -106
+    },
+    {
+     "line": 1.5,
+     "over": -148,
+     "player": "Omarion Hampton",
+     "stat": "receptions",
+     "under": 112
+    },
+    {
+     "line": 1.5,
+     "over": 162,
+     "player": "Xavier Worthy",
+     "stat": "receptions",
+     "under": -220
+    },
+    {
+     "line": 3.5,
+     "over": 106,
+     "player": "Josh Downs",
+     "stat": "receptions",
+     "under": -140
+    },
+    {
+     "line": 9.5,
+     "over": -114,
+     "player": "Patrick Mahomes",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 83.5,
+     "over": -114,
+     "player": "Kenneth Walker III",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 16.5,
+     "over": -114,
+     "player": "Emmett Johnson",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 60.5,
+     "over": -114,
+     "player": "Omarion Hampton",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 23.5,
+     "over": -114,
+     "player": "Justin Herbert",
+     "stat": "rushing_yards",
+     "under": -114
+    }
+   ],
+   "td": [
+    {
+     "anytime": -230,
+     "player": "Kenneth Walker III"
+    },
+    {
+     "anytime": 135,
+     "player": "Travis Kelce"
+    },
+    {
+     "anytime": 140,
+     "player": "Omarion Hampton"
+    },
+    {
+     "anytime": 210,
+     "player": "Ladd McConkey"
+    },
+    {
+     "anytime": 220,
+     "player": "Rashee Rice"
+    },
+    {
+     "anytime": 240,
+     "player": "Josh Downs"
+    },
+    {
+     "anytime": 310,
+     "player": "Quentin Johnston"
+    },
+    {
+     "anytime": 350,
+     "player": "David Njoku"
+    },
+    {
+     "anytime": 480,
+     "player": "Cyrus Allen"
+    },
+    {
+     "anytime": 600,
+     "player": "Justin Herbert"
+    },
+    {
+     "anytime": 600,
+     "player": "Noah Gray"
+    },
+    {
+     "anytime": 600,
+     "player": "Charlie Kolar"
+    },
+    {
+     "anytime": 600,
+     "player": "Emmett Johnson"
+    },
+    {
+     "anytime": 700,
+     "player": "Patrick Mahomes"
+    },
+    {
+     "anytime": 700,
+     "player": "Kansas City Chiefs Defense"
+    },
+    {
+     "anytime": 750,
+     "player": "Xavier Worthy"
+    },
+    {
+     "anytime": 900,
+     "player": "Derius Davis"
+    },
+    {
+     "anytime": 1100,
+     "player": "Oronde Gadsden II"
+    },
+    {
+     "anytime": 1100,
+     "player": "Los Angeles Chargers Defense"
+    },
+    {
+     "anytime": 1700,
+     "player": "Keaton Mitchell"
+    },
+    {
+     "anytime": 1700,
+     "player": "Jake Briningstool"
+    },
+    {
+     "anytime": 1700,
+     "player": "Andrew Armstrong"
+    },
+    {
+     "anytime": 1700,
+     "player": "Kimani Vidal"
+    },
+    {
+     "anytime": 1900,
+     "player": "KeAndre Lambert-Smith"
+    },
+    {
+     "anytime": 4500,
+     "player": "Greg Desrosiers Jr."
+    },
+    {
+     "anytime": 4500,
+     "player": "Scott Matlock"
+    },
+    {
+     "anytime": 6000,
+     "player": "Jaydn Ott"
+    }
+   ]
+  },
   "2026_17_WAS_JAX": {
    "event_id": "c96a3e9e40569b4ed5a546dff131c61d",
    "fetched": "2026-12-29T21:48+00:00",
@@ -556,7 +912,7 @@
    ]
   }
  },
- "remaining": 37,
+ "remaining": 32,
  "remaining_month": "2026-12",
- "updated": "2026-12-29T21:48+00:00"
+ "updated": "2026-12-30T01:06+00:00"
 }
