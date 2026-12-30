@@ -660,6 +660,195 @@
     }
    ]
   },
+  "2026_17_NO_ATL": {
+   "event_id": "e5dd9cc3fd5452d55c250949e946743d",
+   "fetched": "2026-12-30T18:58+00:00",
+   "fetches": 1,
+   "have": [
+    "player_anytime_td",
+    "player_pass_yds",
+    "player_reception_yds",
+    "player_receptions",
+    "player_rush_yds"
+   ],
+   "opened": true,
+   "props": [
+    {
+     "line": 218.5,
+     "over": -114,
+     "player": "Daniel Jones",
+     "stat": "passing_yards",
+     "under": -114
+    },
+    {
+     "line": 238.5,
+     "over": -114,
+     "player": "Spencer Rattler",
+     "stat": "passing_yards",
+     "under": -114
+    },
+    {
+     "line": 70.5,
+     "over": -114,
+     "player": "Drake London",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 31.5,
+     "over": -114,
+     "player": "Kyle Pitts",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 70.5,
+     "over": -114,
+     "player": "Chris Olave",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 22.5,
+     "over": -114,
+     "player": "Bijan Robinson",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 3.5,
+     "over": -114,
+     "player": "Kyle Pitts",
+     "stat": "receptions",
+     "under": -114
+    },
+    {
+     "line": 5.5,
+     "over": -102,
+     "player": "Drake London",
+     "stat": "receptions",
+     "under": -130
+    },
+    {
+     "line": 5.5,
+     "over": -114,
+     "player": "Chris Olave",
+     "stat": "receptions",
+     "under": -114
+    },
+    {
+     "line": 3.5,
+     "over": -106,
+     "player": "Bijan Robinson",
+     "stat": "receptions",
+     "under": -125
+    },
+    {
+     "line": 72.5,
+     "over": -114,
+     "player": "Bijan Robinson",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 5.5,
+     "over": -128,
+     "player": "Daniel Jones",
+     "stat": "rushing_yards",
+     "under": -102
+    }
+   ],
+   "td": [
+    {
+     "anytime": -170,
+     "player": "Bijan Robinson"
+    },
+    {
+     "anytime": 145,
+     "player": "Chris Olave"
+    },
+    {
+     "anytime": 155,
+     "player": "Audric Estime"
+    },
+    {
+     "anytime": 160,
+     "player": "Travis Etienne Jr."
+    },
+    {
+     "anytime": 170,
+     "player": "Drake London"
+    },
+    {
+     "anytime": 230,
+     "player": "Kyle Pitts"
+    },
+    {
+     "anytime": 370,
+     "player": "Jahan Dotson"
+    },
+    {
+     "anytime": 370,
+     "player": "Zachariah Branch"
+    },
+    {
+     "anytime": 390,
+     "player": "Brian Robinson Jr."
+    },
+    {
+     "anytime": 460,
+     "player": "Spencer Rattler"
+    },
+    {
+     "anytime": 600,
+     "player": "Daniel Jones"
+    },
+    {
+     "anytime": 600,
+     "player": "Alvin Kamara"
+    },
+    {
+     "anytime": 650,
+     "player": "Atlanta Falcons Defense"
+    },
+    {
+     "anytime": 650,
+     "player": "New Orleans Saints Defense"
+    },
+    {
+     "anytime": 800,
+     "player": "Charlie Woerner"
+    },
+    {
+     "anytime": 800,
+     "player": "Chris Blair"
+    },
+    {
+     "anytime": 1400,
+     "player": "Olamide Zaccheaus"
+    },
+    {
+     "anytime": 1700,
+     "player": "Jam Miller"
+    },
+    {
+     "anytime": 1700,
+     "player": "Khalil Herbert"
+    },
+    {
+     "anytime": 1800,
+     "player": "Nick Muse"
+    },
+    {
+     "anytime": 1800,
+     "player": "Austin Hooper"
+    },
+    {
+     "anytime": 2700,
+     "player": "Zamir White"
+    }
+   ]
+  },
   "2026_17_WAS_JAX": {
    "event_id": "c96a3e9e40569b4ed5a546dff131c61d",
    "fetched": "2026-12-29T21:48+00:00",
@@ -912,7 +1101,7 @@
    ]
   }
  },
- "remaining": 32,
+ "remaining": 27,
  "remaining_month": "2026-12",
- "updated": "2026-12-30T01:06+00:00"
+ "updated": "2026-12-30T18:58+00:00"
 }
