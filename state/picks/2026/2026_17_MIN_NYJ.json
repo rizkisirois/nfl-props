@@ -2,7 +2,7 @@
 "game_id":"2026_17_MIN_NYJ",
 "week":17,
 "kickoff":"2027-01-03 13:00",
-"weather":"wind",
+"weather":"clear",
 "props":[
 {
 "pid":"00-0037740",
@@ -1258,5 +1258,5 @@
 "guard":false
 }
 ],
-"saved":"2026-12-30T01:08+00:00"
+"saved":"2026-12-30T07:16+00:00"
 }
