@@ -1,12 +1,13 @@
 {
  "enabled": true,
- "final_credit": 31.0,
+ "final_credit": 30.5,
  "final_month": "2026-12",
  "games": {
   "2026_17_BAL_CIN": {
    "event_id": "be268ce293cf4fad1c0c867a3ca4c257",
    "fetched": "2026-12-29T09:57+00:00",
    "fetches": 3,
+   "final_done": true,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
