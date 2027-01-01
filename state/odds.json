@@ -1552,8 +1552,8 @@
   },
   "2026_17_KC_LAC": {
    "event_id": "67d842cb73300ef923959105698b63bb",
-   "fetched": "2027-01-01T01:13+00:00",
-   "fetches": 2,
+   "fetched": "2027-01-01T18:40+00:00",
+   "fetches": 3,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
@@ -1578,7 +1578,7 @@
      "under": -114
     },
     {
-     "line": 47.5,
+     "line": 43.5,
      "over": -114,
      "player": "Quentin Johnston",
      "stat": "receiving_yards",
@@ -1634,7 +1634,7 @@
      "under": -114
     },
     {
-     "line": 39.5,
+     "line": 38.5,
      "over": -114,
      "player": "Josh Downs",
      "stat": "receiving_yards",
@@ -1691,10 +1691,10 @@
     },
     {
      "line": 3.5,
-     "over": -136,
+     "over": -114,
      "player": "Quentin Johnston",
      "stat": "receptions",
-     "under": 102
+     "under": -114
     },
     {
      "line": 2.5,
@@ -1754,10 +1754,10 @@
     },
     {
      "line": 3.5,
-     "over": 112,
+     "over": 120,
      "player": "Josh Downs",
      "stat": "receptions",
-     "under": -148
+     "under": -160
     },
     {
      "line": 9.5,
@@ -1800,51 +1800,65 @@
      "player": "Keaton Mitchell",
      "stat": "rushing_yards",
      "under": -114
+    },
+    {
+     "line": 8.5,
+     "over": -114,
+     "player": "Oronde Gadsden II",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 1.5,
+     "over": 168,
+     "player": "Oronde Gadsden II",
+     "stat": "receptions",
+     "under": -230
     }
    ],
    "td": [
     {
-     "anytime": -230,
+     "anytime": -240,
      "player": "Kenneth Walker III"
     },
     {
-     "anytime": 135,
+     "anytime": 130,
      "player": "Travis Kelce"
     },
     {
-     "anytime": 140,
+     "anytime": 145,
      "player": "Omarion Hampton"
     },
     {
-     "anytime": 210,
+     "anytime": 220,
      "player": "Ladd McConkey"
     },
     {
-     "anytime": 220,
+     "anytime": 210,
      "player": "Rashee Rice"
     },
     {
-     "anytime": 240,
+     "anytime": 220,
      "player": "Josh Downs"
     },
     {
-     "anytime": 310,
+     "anytime": 320,
      "player": "Quentin Johnston"
     },
     {
-     "anytime": 350,
+     "anytime": 370,
      "player": "David Njoku"
     },
     {
-     "anytime": 480,
+     "anytime": 410,
      "player": "Cyrus Allen"
     },
     {
-     "anytime": 600,
+     "anytime": 500,
      "player": "Justin Herbert"
     },
     {
-     "anytime": 600,
+     "anytime": 500,
      "player": "Noah Gray"
     },
     {
@@ -1852,15 +1866,15 @@
      "player": "Charlie Kolar"
     },
     {
-     "anytime": 600,
+     "anytime": 550,
      "player": "Emmett Johnson"
     },
     {
-     "anytime": 700,
+     "anytime": 650,
      "player": "Patrick Mahomes"
     },
     {
-     "anytime": 700,
+     "anytime": 850,
      "player": "Kansas City Chiefs Defense"
     },
     {
@@ -1868,19 +1882,19 @@
      "player": "Xavier Worthy"
     },
     {
-     "anytime": 900,
+     "anytime": 1000,
      "player": "Derius Davis"
     },
     {
-     "anytime": 1100,
+     "anytime": 1000,
      "player": "Oronde Gadsden II"
     },
     {
-     "anytime": 1100,
+     "anytime": 750,
      "player": "Los Angeles Chargers Defense"
     },
     {
-     "anytime": 1700,
+     "anytime": 2000,
      "player": "Keaton Mitchell"
     },
     {
@@ -1888,27 +1902,27 @@
      "player": "Jake Briningstool"
     },
     {
-     "anytime": 1700,
+     "anytime": 1000,
      "player": "Andrew Armstrong"
     },
     {
-     "anytime": 1700,
+     "anytime": 1600,
      "player": "Kimani Vidal"
     },
     {
-     "anytime": 1900,
+     "anytime": 1400,
      "player": "KeAndre Lambert-Smith"
     },
     {
-     "anytime": 4500,
+     "anytime": 3500,
      "player": "Greg Desrosiers Jr."
     },
     {
-     "anytime": 4500,
+     "anytime": 3500,
      "player": "Scott Matlock"
     },
     {
-     "anytime": 6000,
+     "anytime": 5500,
      "player": "Jaydn Ott"
     }
    ]
@@ -4500,7 +4514,7 @@
    ]
   }
  },
- "remaining": 423,
+ "remaining": 418,
  "remaining_month": "2027-01",
- "updated": "2027-01-01T18:35+00:00"
+ "updated": "2027-01-01T18:40+00:00"
 }
