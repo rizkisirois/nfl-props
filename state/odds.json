@@ -4134,8 +4134,8 @@
   },
   "2026_17_WAS_JAX": {
    "event_id": "c96a3e9e40569b4ed5a546dff131c61d",
-   "fetched": "2027-01-01T01:13+00:00",
-   "fetches": 2,
+   "fetched": "2027-01-01T18:35+00:00",
+   "fetches": 3,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
@@ -4146,14 +4146,14 @@
    "opened": true,
    "props": [
     {
-     "line": 204.5,
+     "line": 205.5,
      "over": -114,
      "player": "Jayden Daniels",
      "stat": "passing_yards",
      "under": -114
     },
     {
-     "line": 233.5,
+     "line": 235.5,
      "over": -114,
      "player": "Trevor Lawrence",
      "stat": "passing_yards",
@@ -4167,7 +4167,7 @@
      "under": -114
     },
     {
-     "line": 47.5,
+     "line": 46.5,
      "over": -114,
      "player": "Jakobi Meyers",
      "stat": "receiving_yards",
@@ -4181,14 +4181,14 @@
      "under": -114
     },
     {
-     "line": 43.5,
+     "line": 45.5,
      "over": -114,
      "player": "Stefon Diggs",
      "stat": "receiving_yards",
      "under": -114
     },
     {
-     "line": 52.5,
+     "line": 54.5,
      "over": -114,
      "player": "Antonio Williams",
      "stat": "receiving_yards",
@@ -4203,31 +4203,31 @@
     },
     {
      "line": 4.5,
-     "over": 140,
+     "over": 148,
      "player": "Jakobi Meyers",
      "stat": "receptions",
-     "under": -188
+     "under": -200
     },
     {
      "line": 4.5,
-     "over": -114,
+     "over": -120,
      "player": "Antonio Williams",
      "stat": "receptions",
-     "under": -114
+     "under": -110
     },
     {
      "line": 3.5,
-     "over": 112,
+     "over": 102,
      "player": "Chig Okonkwo",
      "stat": "receptions",
-     "under": -148
+     "under": -136
     },
     {
      "line": 4.5,
-     "over": 104,
+     "over": -110,
      "player": "Stefon Diggs",
      "stat": "receptions",
-     "under": -138
+     "under": -120
     },
     {
      "line": 36.5,
@@ -4272,7 +4272,7 @@
      "under": -114
     },
     {
-     "line": 34.5,
+     "line": 33.5,
      "over": -114,
      "player": "Brenton Strange",
      "stat": "receiving_yards",
@@ -4315,10 +4315,10 @@
     },
     {
      "line": 3.5,
-     "over": 124,
+     "over": 134,
      "player": "Brenton Strange",
      "stat": "receptions",
-     "under": -166
+     "under": -180
     },
     {
      "line": 1.5,
@@ -4340,35 +4340,77 @@
      "player": "Bhayshul Tuten",
      "stat": "receptions",
      "under": -102
+    },
+    {
+     "line": 4.5,
+     "over": -108,
+     "player": "Rachaad White",
+     "stat": "receiving_yards",
+     "under": -120
+    },
+    {
+     "line": 23.5,
+     "over": -114,
+     "player": "Josh Cameron",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 6.5,
+     "over": -114,
+     "player": "Nate Boerkircher",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 0.5,
+     "over": -205,
+     "player": "Rachaad White",
+     "stat": "receptions",
+     "under": 152
+    },
+    {
+     "line": 2.5,
+     "over": 118,
+     "player": "Josh Cameron",
+     "stat": "receptions",
+     "under": -158
+    },
+    {
+     "line": 0.5,
+     "over": -250,
+     "player": "Nate Boerkircher",
+     "stat": "receptions",
+     "under": 182
     }
    ],
    "td": [
     {
-     "anytime": -135,
+     "anytime": -110,
      "player": "Bhayshul Tuten"
     },
     {
-     "anytime": 115,
+     "anytime": 120,
      "player": "Jacory Croskey-Merritt"
     },
     {
-     "anytime": 125,
+     "anytime": 160,
      "player": "Parker Washington"
     },
     {
-     "anytime": 165,
+     "anytime": 190,
      "player": "Jakobi Meyers"
     },
     {
-     "anytime": 210,
+     "anytime": 370,
      "player": "Josh Cameron"
     },
     {
-     "anytime": 210,
+     "anytime": 260,
      "player": "Brenton Strange"
     },
     {
-     "anytime": 240,
+     "anytime": 280,
      "player": "Stefon Diggs"
     },
     {
@@ -4376,31 +4418,31 @@
      "player": "Antonio Williams"
     },
     {
-     "anytime": 290,
+     "anytime": 300,
      "player": "J.K. Dobbins"
     },
     {
-     "anytime": 330,
+     "anytime": 350,
      "player": "Chig Okonkwo"
     },
     {
-     "anytime": 410,
+     "anytime": 430,
      "player": "Jayden Daniels"
     },
     {
-     "anytime": 600,
+     "anytime": 850,
      "player": "Chris Rodriguez Jr."
     },
     {
-     "anytime": 600,
+     "anytime": 750,
      "player": "Nate Boerkircher"
     },
     {
-     "anytime": 650,
+     "anytime": 700,
      "player": "Trevor Lawrence"
     },
     {
-     "anytime": 650,
+     "anytime": 1200,
      "player": "CJ Williams"
     },
     {
@@ -4408,7 +4450,7 @@
      "player": "Austin Ekeler"
     },
     {
-     "anytime": 750,
+     "anytime": 800,
      "player": "Washington Commanders Defense"
     },
     {
@@ -4416,45 +4458,49 @@
      "player": "Jacksonville Jaguars Defense"
     },
     {
-     "anytime": 800,
+     "anytime": 1000,
      "player": "Van Jefferson"
     },
     {
-     "anytime": 1100,
+     "anytime": 1200,
      "player": "Rachaad White"
     },
     {
-     "anytime": 1100,
+     "anytime": 1200,
      "player": "Ben Sinnott"
     },
     {
-     "anytime": 1200,
+     "anytime": 2000,
      "player": "Quintin Morris"
     },
     {
-     "anytime": 1200,
+     "anytime": 2000,
      "player": "Tanner Koziol"
     },
     {
-     "anytime": 1200,
+     "anytime": 2000,
      "player": "Jaden Bradley"
     },
     {
-     "anytime": 1500,
+     "anytime": 1600,
      "player": "Ameer Abdullah"
     },
     {
-     "anytime": 1900,
+     "anytime": 2000,
      "player": "Colson Yankoff"
     },
     {
-     "anytime": 1900,
+     "anytime": 2000,
      "player": "John Bates"
+    },
+    {
+     "anytime": 950,
+     "player": "Travis Hunter"
     }
    ]
   }
  },
- "remaining": 428,
+ "remaining": 423,
  "remaining_month": "2027-01",
- "updated": "2027-01-01T07:18+00:00"
+ "updated": "2027-01-01T18:35+00:00"
 }
