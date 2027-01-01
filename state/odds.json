@@ -1206,6 +1206,305 @@
     }
    ]
   },
+  "2026_17_HOU_GB": {
+   "event_id": "37bc346543da471e067b695b862ccfe9",
+   "fetched": "2027-01-01T03:59+00:00",
+   "fetches": 1,
+   "have": [
+    "player_anytime_td",
+    "player_pass_yds",
+    "player_reception_yds",
+    "player_receptions",
+    "player_rush_yds"
+   ],
+   "opened": true,
+   "props": [
+    {
+     "line": 250.5,
+     "over": -114,
+     "player": "Jordan Love",
+     "stat": "passing_yards",
+     "under": -114
+    },
+    {
+     "line": 232.5,
+     "over": -114,
+     "player": "C.J. Stroud",
+     "stat": "passing_yards",
+     "under": -114
+    },
+    {
+     "line": 49.5,
+     "over": -114,
+     "player": "Nico Collins",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 66.5,
+     "over": -114,
+     "player": "Christian Watson",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 12.5,
+     "over": -114,
+     "player": "Josh Jacobs",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 40.5,
+     "over": -114,
+     "player": "Savion Williams",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 21.5,
+     "over": -114,
+     "player": "Jonnu Smith",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 37.5,
+     "over": -114,
+     "player": "Marvin Harrison Jr.",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 11.5,
+     "over": -114,
+     "player": "Woody Marks",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 29.5,
+     "over": -114,
+     "player": "Xavier Hutchinson",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 19.5,
+     "over": -114,
+     "player": "Dalton Schultz",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 56.5,
+     "over": -114,
+     "player": "Matthew Golden",
+     "stat": "receiving_yards",
+     "under": -114
+    },
+    {
+     "line": 2.5,
+     "over": -130,
+     "player": "Dalton Schultz",
+     "stat": "receptions",
+     "under": -102
+    },
+    {
+     "line": 2.5,
+     "over": -136,
+     "player": "Jonnu Smith",
+     "stat": "receptions",
+     "under": 102
+    },
+    {
+     "line": 3.5,
+     "over": -108,
+     "player": "Savion Williams",
+     "stat": "receptions",
+     "under": -122
+    },
+    {
+     "line": 2.5,
+     "over": 116,
+     "player": "Woody Marks",
+     "stat": "receptions",
+     "under": -154
+    },
+    {
+     "line": 2.5,
+     "over": 106,
+     "player": "Josh Jacobs",
+     "stat": "receptions",
+     "under": -140
+    },
+    {
+     "line": 2.5,
+     "over": -188,
+     "player": "Xavier Hutchinson",
+     "stat": "receptions",
+     "under": 140
+    },
+    {
+     "line": 3.5,
+     "over": -102,
+     "player": "Marvin Harrison Jr.",
+     "stat": "receptions",
+     "under": -130
+    },
+    {
+     "line": 3.5,
+     "over": -172,
+     "player": "Matthew Golden",
+     "stat": "receptions",
+     "under": 128
+    },
+    {
+     "line": 4.5,
+     "over": -114,
+     "player": "Christian Watson",
+     "stat": "receptions",
+     "under": -114
+    },
+    {
+     "line": 4.5,
+     "over": 102,
+     "player": "Nico Collins",
+     "stat": "receptions",
+     "under": -136
+    },
+    {
+     "line": 5.5,
+     "over": -102,
+     "player": "Jordan Love",
+     "stat": "rushing_yards",
+     "under": -128
+    },
+    {
+     "line": 63.5,
+     "over": -114,
+     "player": "Josh Jacobs",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 45.5,
+     "over": -114,
+     "player": "Woody Marks",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 10.5,
+     "over": -114,
+     "player": "C.J. Stroud",
+     "stat": "rushing_yards",
+     "under": -114
+    }
+   ],
+   "td": [
+    {
+     "anytime": -125,
+     "player": "Josh Jacobs"
+    },
+    {
+     "anytime": 105,
+     "player": "Christian Watson"
+    },
+    {
+     "anytime": 120,
+     "player": "Matthew Golden"
+    },
+    {
+     "anytime": 170,
+     "player": "Woody Marks"
+    },
+    {
+     "anytime": 250,
+     "player": "Nico Collins"
+    },
+    {
+     "anytime": 300,
+     "player": "Emari Demercado"
+    },
+    {
+     "anytime": 330,
+     "player": "Marvin Harrison Jr."
+    },
+    {
+     "anytime": 340,
+     "player": "Xavier Hutchinson"
+    },
+    {
+     "anytime": 400,
+     "player": "Savion Williams"
+    },
+    {
+     "anytime": 470,
+     "player": "Dalton Schultz"
+    },
+    {
+     "anytime": 480,
+     "player": "Kayshon Boutte"
+    },
+    {
+     "anytime": 480,
+     "player": "Tank Dell"
+    },
+    {
+     "anytime": 600,
+     "player": "Jordan Love"
+    },
+    {
+     "anytime": 600,
+     "player": "Jonnu Smith"
+    },
+    {
+     "anytime": 800,
+     "player": "Houston Texans Defense"
+    },
+    {
+     "anytime": 800,
+     "player": "Green Bay Packers Defense"
+    },
+    {
+     "anytime": 950,
+     "player": "C.J. Stroud"
+    },
+    {
+     "anytime": 1100,
+     "player": "Marlin Klein"
+    },
+    {
+     "anytime": 1100,
+     "player": "Foster Moreau"
+    },
+    {
+     "anytime": 1600,
+     "player": "Mark Redman"
+    },
+    {
+     "anytime": 1700,
+     "player": "Bo Melton"
+    },
+    {
+     "anytime": 2700,
+     "player": "Skyy Moore"
+    },
+    {
+     "anytime": 3000,
+     "player": "Cade Stover"
+    },
+    {
+     "anytime": 3000,
+     "player": "Brevin Jordan"
+    },
+    {
+     "anytime": 3500,
+     "player": "J. Michael Sturdivant"
+    }
+   ]
+  },
   "2026_17_IND_CLE": {
    "event_id": "f2e03f9b857485bb13211ee0f5eb5935",
    "fetched": "2027-01-01T01:13+00:00",
@@ -4457,7 +4756,7 @@
    ]
   }
  },
- "remaining": 433,
+ "remaining": 428,
  "remaining_month": "2027-01",
- "updated": "2027-01-01T01:13+00:00"
+ "updated": "2027-01-01T03:59+00:00"
 }
