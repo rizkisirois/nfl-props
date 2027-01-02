@@ -1004,8 +1004,8 @@
   },
   "2026_17_HOU_GB": {
    "event_id": "37bc346543da471e067b695b862ccfe9",
-   "fetched": "2027-01-01T03:59+00:00",
-   "fetches": 1,
+   "fetched": "2027-01-02T07:00+00:00",
+   "fetches": 2,
    "have": [
     "player_anytime_td",
     "player_pass_yds",
@@ -1016,7 +1016,7 @@
    "opened": true,
    "props": [
     {
-     "line": 250.5,
+     "line": 255.5,
      "over": -114,
      "player": "Jordan Love",
      "stat": "passing_yards",
@@ -1030,7 +1030,7 @@
      "under": -114
     },
     {
-     "line": 49.5,
+     "line": 58.5,
      "over": -114,
      "player": "Nico Collins",
      "stat": "receiving_yards",
@@ -1058,7 +1058,7 @@
      "under": -114
     },
     {
-     "line": 21.5,
+     "line": 20.5,
      "over": -114,
      "player": "Jonnu Smith",
      "stat": "receiving_yards",
@@ -1093,7 +1093,7 @@
      "under": -114
     },
     {
-     "line": 56.5,
+     "line": 64.5,
      "over": -114,
      "player": "Matthew Golden",
      "stat": "receiving_yards",
@@ -1108,10 +1108,10 @@
     },
     {
      "line": 2.5,
-     "over": -136,
+     "over": -128,
      "player": "Jonnu Smith",
      "stat": "receptions",
-     "under": 102
+     "under": -104
     },
     {
      "line": 3.5,
@@ -1129,10 +1129,10 @@
     },
     {
      "line": 2.5,
-     "over": 106,
+     "over": -106,
      "player": "Josh Jacobs",
      "stat": "receptions",
-     "under": -140
+     "under": -125
     },
     {
      "line": 2.5,
@@ -1143,17 +1143,17 @@
     },
     {
      "line": 3.5,
-     "over": -102,
+     "over": 106,
      "player": "Marvin Harrison Jr.",
      "stat": "receptions",
-     "under": -130
+     "under": -140
     },
     {
-     "line": 3.5,
-     "over": -172,
+     "line": 4.5,
+     "over": 116,
      "player": "Matthew Golden",
      "stat": "receptions",
-     "under": 128
+     "under": -154
     },
     {
      "line": 4.5,
@@ -1164,10 +1164,10 @@
     },
     {
      "line": 4.5,
-     "over": 102,
+     "over": -118,
      "player": "Nico Collins",
      "stat": "receptions",
-     "under": -136
+     "under": -112
     },
     {
      "line": 5.5,
@@ -1177,14 +1177,14 @@
      "under": -128
     },
     {
-     "line": 63.5,
+     "line": 58.5,
      "over": -114,
      "player": "Josh Jacobs",
      "stat": "rushing_yards",
      "under": -114
     },
     {
-     "line": 45.5,
+     "line": 42.5,
      "over": -114,
      "player": "Woody Marks",
      "stat": "rushing_yards",
@@ -1194,6 +1194,13 @@
      "line": 10.5,
      "over": -114,
      "player": "C.J. Stroud",
+     "stat": "rushing_yards",
+     "under": -114
+    },
+    {
+     "line": 4.5,
+     "over": -114,
+     "player": "Savion Williams",
      "stat": "rushing_yards",
      "under": -114
     }
@@ -5067,7 +5074,7 @@
    ]
   }
  },
- "remaining": 370,
+ "remaining": 366,
  "remaining_month": "2027-01",
- "updated": "2027-01-02T03:53+00:00"
+ "updated": "2027-01-02T07:00+00:00"
 }
